@@ -1081,20 +1081,22 @@ created for Waffle House.
 </p>
 </div>
 
-<div id="waffleProject" class="project reveal">
+<div id="projectsContainer" class="flex flex-col gap-14 md:gap-20">
+<div id="waffleProject" class="project reveal" data-project-idx="1">
 <div class="project-image">
 <!-- YOUR UPLOADED WAFFLE HOUSE IMAGE -->
 <img
     id="waffleImage"
     src="73136.png"
     alt="Waffle House Project"
+    class="project-parallax-img"
 >
 
 <div class="project-overlay"></div>
 
 <div class="absolute top-7 left-7">
 <span class="project-tag px-4 py-2 rounded-full text-[10px] tracking-[.25em] uppercase font-semibold">
-Featured Project
+Project 01 • Featured Project
 </span>
 </div>
 
@@ -1148,6 +1150,7 @@ can explore the website and place orders.
 >
     Visit Live Website ↗
 </a>
+</div>
 </div>
 </div>
 </div>
@@ -1757,34 +1760,19 @@ window.addEventListener("scroll",()=>{
     }
 },{passive:true});
 
-/* WAFFLE HOUSE IMAGE PARALLAX */
-const waffleImage=document.getElementById("waffleImage");
-
+/* PROJECT IMAGES PARALLAX (ALL PROJECTS) */
 function waffleParallax(){
-    if(!waffleImage) return;
-    const rect=waffleImage.getBoundingClientRect();
-
-    if(
-        rect.top < window.innerHeight &&
-        rect.bottom > 0
-    ){
-        const progress=
-        (window.innerHeight-rect.top)/
-        (window.innerHeight+rect.height);
-
-        const movement=(progress-.5)*45;
-
-        waffleImage.style.transform=
-        `scale(1.08) translateY(${movement}px)`;
-    }
+    document.querySelectorAll('.project-parallax-img, #waffleImage').forEach(function(img) {
+        var rect = img.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+            var progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+            var movement = (progress - 0.5) * 45;
+            img.style.transform = 'scale(1.08) translateY(' + movement + 'px)';
+        }
+    });
 }
 
-window.addEventListener(
-    "scroll",
-    waffleParallax,
-    {passive:true}
-);
-
+window.addEventListener("scroll", waffleParallax, {passive:true});
 waffleParallax();
 
 /* PROJECT 3D EFFECT */
@@ -1830,44 +1818,169 @@ document
     });
 });
 
-/* DYNAMIC FEATURED PROJECT SYNC */
-(function() {
+/* DYNAMIC PROJECTS COLLECTION RENDERER (ALL PROJECTS) */
+function formatProjectNumber(num) {
+    return num < 10 ? '0' + num : String(num);
+}
+
+function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+}
+
+function attachProjectCardEffects() {
+    // 1. Attach 3D tilt interaction to all project cards
+    document.querySelectorAll('.project').forEach(function(card) {
+        if (card.dataset.tiltAttached) return;
+        card.dataset.tiltAttached = 'true';
+
+        card.addEventListener('mousemove', function(e) {
+            if (window.innerWidth < 768) return;
+            var rect = card.getBoundingClientRect();
+            var x = (e.clientX - rect.left - rect.width / 2) / (rect.width / 2);
+            var y = (e.clientY - rect.top - rect.height / 2) / (rect.height / 2);
+            card.style.transform = 'perspective(1400px) rotateX(' + (-y * 0.7) + 'deg) rotateY(' + (x * 0.7) + 'deg)';
+        });
+
+        card.addEventListener('mouseleave', function() {
+            card.style.transform = '';
+        });
+    });
+
+    // 2. Attach parallax to project images
+    waffleParallax();
+}
+
+function renderAllProjects(projects) {
+    if (!Array.isArray(projects) || projects.length === 0) return;
+    var container = document.getElementById('projectsContainer');
+    if (!container) return;
+
+    var html = projects.map(function(p, index) {
+        var seqNum = formatProjectNumber(index + 1);
+        var badgeText = 'Project ' + seqNum + (p.isFeatured ? ' • Featured Project' : '');
+        var title = escapeHtml(p.title || 'Untitled Project');
+        var category = escapeHtml(p.tagline || p.category || 'Web Project');
+        var desc = escapeHtml(p.description || '');
+        var image = p.image || '73136.png';
+        var liveUrl = p.liveUrl ? escapeHtml(p.liveUrl) : '';
+        var tags = Array.isArray(p.tags) && p.tags.length > 0 ? p.tags : ['Antigravity', 'Web Design', 'Interactive'];
+
+        var tagsHtml = tags.map(function(t) {
+            return '<span class="pill">' + escapeHtml(t) + '</span>';
+        }).join(' ');
+
+        var liveBtnHtml = liveUrl ? (
+            '<a href="' + liveUrl + '" target="_blank" rel="noopener noreferrer" class="primary-btn whitespace-nowrap">' +
+                'Visit Live Website ↗' +
+            '</a>'
+        ) : '';
+
+        var cardId = index === 0 ? 'id="waffleProject"' : '';
+        var imgId = index === 0 ? 'id="waffleImage"' : '';
+        var titleId = index === 0 ? 'id="featuredProjectTitle"' : '';
+        var overlayTitleId = index === 0 ? 'id="featuredProjectOverlayTitle"' : '';
+        var catId = index === 0 ? 'id="featuredProjectCategory"' : '';
+        var overlayCatId = index === 0 ? 'id="featuredProjectOverlayCategory"' : '';
+        var descId = index === 0 ? 'id="featuredProjectDesc"' : '';
+        var btnId = index === 0 ? 'id="featuredProjectLiveBtn"' : '';
+
+        return (
+            '<div ' + cardId + ' class="project reveal show" data-project-idx="' + (index + 1) + '">' +
+                '<div class="project-image">' +
+                    '<img ' + imgId + ' src="' + image + '" alt="' + title + '" class="project-parallax-img" onerror="this.src=\'73136.png\'" />' +
+                    '<div class="project-overlay"></div>' +
+                    '<div class="absolute top-7 left-7">' +
+                        '<span class="project-tag px-4 py-2 rounded-full text-[10px] tracking-[.25em] uppercase font-semibold">' +
+                            badgeText +
+                        '</span>' +
+                    '</div>' +
+                    '<div class="absolute bottom-7 left-7 right-7 flex items-end justify-between text-white">' +
+                        '<div>' +
+                            '<p ' + overlayCatId + ' class="text-[10px] uppercase tracking-[.25em] text-[#E9D3C2]/70 mb-2 font-mono">' +
+                                category +
+                            '</p>' +
+                            '<h3 ' + overlayTitleId + ' class="font-serif text-4xl md:text-6xl font-normal text-[#E9D3C2]">' +
+                                title +
+                            '</h3>' +
+                        '</div>' +
+                        (liveUrl ? (
+                            '<a href="' + liveUrl + '" target="_blank" rel="noopener noreferrer" class="hidden sm:flex w-12 h-12 rounded-full bg-[#E9D3C2] text-[#100D0D] items-center justify-center font-bold text-lg shadow-lg hover:scale-105 transition">' +
+                                '↗' +
+                            '</a>'
+                        ) : '') +
+                    '</div>' +
+                '</div>' +
+                '<div class="p-7 md:p-12">' +
+                    '<p ' + catId + ' class="section-label mb-4">' +
+                        category +
+                    '</p>' +
+                    '<div class="flex flex-col md:flex-row md:items-end justify-between gap-10">' +
+                        '<div>' +
+                            '<h3 ' + titleId + ' class="font-serif text-4xl md:text-6xl font-normal text-[#E9D3C2]">' +
+                                title +
+                            '</h3>' +
+                            '<p ' + descId + ' class="text-[#A69A96] max-w-xl mt-5 leading-7 text-base font-light">' +
+                                desc +
+                            '</p>' +
+                            '<div class="flex flex-wrap gap-2.5 mt-7">' +
+                                tagsHtml +
+                            '</div>' +
+                        '</div>' +
+                        (liveBtnHtml ? (btnId ? '<a ' + btnId + ' href="' + liveUrl + '" target="_blank" rel="noopener noreferrer" class="primary-btn whitespace-nowrap">Visit Live Website ↗</a>' : liveBtnHtml) : '') +
+                    '</div>' +
+                '</div>' +
+            '</div>'
+        );
+    }).join('');
+
+    container.innerHTML = html;
+    attachProjectCardEffects();
+}
+
+function syncProjects() {
+    // 1. Instant cache retrieval for zero-latency presentation
+    try {
+        var localCached = localStorage.getItem('whalerex_local_projects');
+        if (localCached) {
+            var parsed = JSON.parse(localCached);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+                renderAllProjects(parsed);
+            }
+        }
+    } catch (e) {}
+
+    // 2. Fetch complete projects collection from server
     fetch('/api/settings')
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(data) {
-        if (!data || !data.settings || !data.settings.featuredProject) return;
-        var p = data.settings.featuredProject;
-        if (p.title) {
-            var t1 = document.getElementById('featuredProjectTitle');
-            var t2 = document.getElementById('featuredProjectOverlayTitle');
-            if (t1) t1.textContent = p.title;
-            if (t2) t2.textContent = p.title;
+        if (!data || !data.settings) return;
+        var projects = null;
+
+        if (Array.isArray(data.settings.projects) && data.settings.projects.length > 0) {
+            projects = data.settings.projects;
+        } else if (data.settings.featuredProject) {
+            projects = [data.settings.featuredProject];
         }
-        if (p.tagline || p.category) {
-            var val = p.category || p.tagline;
-            var c1 = document.getElementById('featuredProjectCategory');
-            var c2 = document.getElementById('featuredProjectOverlayCategory');
-            if (c1) c1.textContent = val;
-            if (c2) c2.textContent = val;
-        }
-        if (p.description) {
-            var d = document.getElementById('featuredProjectDesc');
-            if (d) d.textContent = p.description;
-        }
-        if (p.liveUrl) {
-            var btn = document.getElementById('featuredProjectLiveBtn');
-            if (btn) btn.href = p.liveUrl;
-        }
-        if (p.image) {
-            var img = document.getElementById('waffleImage');
-            if (img) {
-                img.src = p.image;
-                img.alt = p.title || 'Featured Project';
-            }
+
+        if (projects) {
+            renderAllProjects(projects);
+            try {
+                localStorage.setItem('whalerex_local_projects', JSON.stringify(projects));
+            } catch (err) {}
         }
     })
-    .catch(function() {});
-})();
+    .catch(function(err) {
+        console.warn('Network sync notice:', err);
+    });
+}
+
+syncProjects();
 
 </script>
 

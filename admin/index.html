@@ -438,17 +438,39 @@ input:focus, select:focus, textarea:focus{
                                 <input type="url" id="projUrl" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm font-mono text-xs focus:outline-none focus:border-[#d98f78] transition-colors" value="https://waffle-house-sigma.vercel.app/" placeholder="https://..." required />
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5" for="projImage">Project Image / Thumbnail</label>
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64]" for="projImage">Project Image / Thumbnail</label>
+                                    <div id="imageActions" class="flex items-center gap-2 text-[11px]">
+                                        <button type="button" onclick="document.getElementById('projFileInput').click()" class="text-[#722D3B] hover:underline font-medium">Replace</button>
+                                        <span class="text-[#302526]">•</span>
+                                        <button type="button" onclick="removeSelectedImage()" class="text-red-400 hover:underline">Remove</button>
+                                    </div>
+                                </div>
+
+                                <!-- Hidden native file picker for direct device/gallery upload -->
+                                <input type="file" id="projFileInput" accept="image/png,image/jpeg,image/jpg,image/webp" class="hidden" onchange="handleProjectImageUpload(event)" />
+
                                 <div class="flex items-center gap-2">
-                                    <input type="text" id="projImage" oninput="updateImagePreview()" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm font-mono text-xs focus:outline-none focus:border-[#d98f78] transition-colors" value="73136.png" placeholder="73136.png or image URL" />
+                                    <input type="text" id="projImage" oninput="updateImagePreview()" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm font-mono text-xs focus:outline-none focus:border-[#d98f78] transition-colors" value="73136.png" placeholder="73136.png, image URL or uploaded file" />
+                                    <button type="button" id="uploadImageBtn" onclick="document.getElementById('projFileInput').click()" class="secondary-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 hover:border-[#722D3B] cursor-pointer" title="Upload from mobile gallery, device storage, or computer files">
+                                        <span>📁</span>
+                                        <span>Upload Image</span>
+                                    </button>
                                     <div class="w-10 h-10 rounded-lg overflow-hidden border border-[#e4dcd3] bg-zinc-100 flex-shrink-0 flex items-center justify-center">
                                         <img id="projImagePreview" src="73136.png" alt="Preview" class="w-full h-full object-cover" onerror="this.src='whalerex-logo.png'" />
                                     </div>
                                 </div>
-                                <div class="flex items-center gap-2 mt-1.5">
-                                    <span class="text-[10px] text-[#756d64]">Quick pick:</span>
-                                    <button type="button" onclick="setProjectImagePreset('73136.png')" class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">73136.png</button>
-                                    <button type="button" onclick="setProjectImagePreset('whalerex-logo.png')" class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">Logo</button>
+
+                                <div class="flex items-center justify-between gap-2 mt-1.5 flex-wrap">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[10px] text-[#756d64]">Quick pick:</span>
+                                        <button type="button" onclick="setProjectImagePreset('73136.png')" class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">73136.png</button>
+                                        <button type="button" onclick="setProjectImagePreset('whalerex-logo.png')" class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">Logo</button>
+                                    </div>
+                                    <div id="imageUploadStatus" class="hidden text-[11px] text-[#A69A96] flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                        <span id="imageUploadStatusText">Image ready</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1038,6 +1060,114 @@ function updateImagePreview() {
 function setProjectImagePreset(val) {
     document.getElementById('projImage').value = val;
     updateImagePreview();
+    const statusEl = document.getElementById('imageUploadStatus');
+    if (statusEl) statusEl.classList.add('hidden');
+}
+
+function removeSelectedImage() {
+    document.getElementById('projImage').value = '73136.png';
+    updateImagePreview();
+    const statusEl = document.getElementById('imageUploadStatus');
+    if (statusEl) statusEl.classList.add('hidden');
+    showToast('Image reset to default');
+}
+
+function processAndOptimizeImage(file, maxDimension = 1600, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                let width = img.width;
+                let height = img.height;
+
+                if (width > maxDimension || height > maxDimension) {
+                    if (width > height) {
+                        height = Math.round((height * maxDimension) / width);
+                        width = maxDimension;
+                    } else {
+                        width = Math.round((width * maxDimension) / height);
+                        height = maxDimension;
+                    }
+                }
+
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+
+                const outputFormat = (file.type === 'image/png') ? 'image/png' : 'image/jpeg';
+                const optimizedDataUrl = canvas.toDataURL(outputFormat, quality);
+                resolve(optimizedDataUrl);
+            };
+            img.onerror = () => reject(new Error('Failed to parse image format'));
+            img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Failed to read file from storage'));
+        reader.readAsDataURL(file);
+    });
+}
+
+async function handleProjectImageUpload(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+    if (!validTypes.includes(file.type.toLowerCase())) {
+        alert('Please select a valid image file (JPG, JPEG, PNG, or WEBP).');
+        event.target.value = '';
+        return;
+    }
+
+    const statusEl = document.getElementById('imageUploadStatus');
+    const statusText = document.getElementById('imageUploadStatusText');
+    if (statusEl && statusText) {
+        statusEl.classList.remove('hidden');
+        statusText.textContent = `Optimizing ${file.name}...`;
+    }
+
+    try {
+        const optimizedDataUrl = await processAndOptimizeImage(file, 1600, 0.85);
+
+        let finalUrl = optimizedDataUrl;
+        try {
+            const uploadRes = await fetch('/api/upload', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + currentToken
+                },
+                body: JSON.stringify({
+                    filename: file.name,
+                    contentType: file.type,
+                    data: optimizedDataUrl
+                })
+            });
+            if (uploadRes.ok) {
+                const json = await uploadRes.json();
+                if (json.url) {
+                    finalUrl = json.url;
+                }
+            }
+        } catch (uploadErr) {
+            console.warn('Direct upload endpoint fallback to optimized Data URI:', uploadErr);
+        }
+
+        document.getElementById('projImage').value = finalUrl;
+        updateImagePreview();
+
+        if (statusText) {
+            statusText.textContent = `✓ ${file.name} ready (${Math.round(file.size / 1024)} KB)`;
+        }
+        showToast('Image uploaded successfully');
+    } catch (err) {
+        console.error('Image processing failed:', err);
+        alert('Image processing failed: ' + err.message);
+        if (statusEl) statusEl.classList.add('hidden');
+    } finally {
+        event.target.value = '';
+    }
 }
 
 function renderProjectsList() {

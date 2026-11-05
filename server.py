@@ -155,17 +155,29 @@ class WhalerexHandler(http.server.SimpleHTTPRequestHandler):
 
         # API Settings
         if path == '/api/settings':
+            default_project = {
+                "id": "proj_waffle_house",
+                "title": "Waffle House",
+                "tagline": "Artisanal Belgian Liege Boutique",
+                "category": "Featured Web Project",
+                "description": "A creative web project built using Antigravity. The website provides an interactive experience where visitors can explore the website and place orders.",
+                "liveUrl": "https://waffle-house-sigma.vercel.app/",
+                "image": "73136.png",
+                "tags": ["Antigravity", "Web Design", "Interactive", "Ordering"],
+                "isFeatured": True
+            }
             settings = read_json_file(SETTINGS_FILE, {
                 "siteTitle": "Dinesh — Creative Web Developer & Designer",
                 "brandName": "Whalerex",
                 "availability": "Available for Freelance & Projects — Tamil Nadu, India",
                 "contactEmail": "whalerex350@gmail.com",
-                "featuredProject": {
-                    "title": "Waffle House",
-                    "tagline": "Artisanal Belgian Liege Boutique",
-                    "liveUrl": "https://waffle-house-sigma.vercel.app/"
-                }
+                "featuredProject": default_project,
+                "projects": [default_project]
             })
+            if "projects" not in settings or not isinstance(settings["projects"], list) or len(settings["projects"]) == 0:
+                settings["projects"] = [settings.get("featuredProject", default_project)]
+            if "featuredProject" not in settings or not settings["featuredProject"]:
+                settings["featuredProject"] = settings["projects"][0]
             return self.send_json(200, {"success": True, "settings": settings})
 
         return super().do_GET()
@@ -231,6 +243,46 @@ class WhalerexHandler(http.server.SimpleHTTPRequestHandler):
             current["updatedAt"] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
             write_json_file(SETTINGS_FILE, current)
             return self.send_json(200, {"success": True, "settings": current})
+
+        # Image Upload (Protected)
+        if path == '/api/upload':
+            token = get_auth_token(self.headers)
+            if not verify_token(token):
+                return self.send_json(401, {"error": "Unauthorized"})
+
+            filename = data.get('filename', f'upload_{int(time.time()*1000)}.jpg')
+            data_url = data.get('data', '')
+
+            if not data_url:
+                return self.send_json(400, {"error": "No image data provided"})
+
+            # If it's a data URL, optionally save to uploads/
+            clean_name = f"img_{int(time.time()*1000)}_{os.path.basename(filename).replace(' ', '_')}"
+            uploads_dir = os.path.join(BASE_DIR, 'uploads')
+
+            if 'base64,' in data_url:
+                try:
+                    os.makedirs(uploads_dir, exist_ok=True)
+                    header, b64data = data_url.split('base64,', 1)
+                    file_bytes = base64.b64decode(b64data)
+                    file_path = os.path.join(uploads_dir, clean_name)
+                    with open(file_path, 'wb') as f:
+                        f.write(file_bytes)
+                    public_url = f"/uploads/{clean_name}"
+                    return self.send_json(200, {
+                        "success": True,
+                        "url": public_url,
+                        "filename": clean_name
+                    })
+                except Exception as e:
+                    print("Upload write error:", e)
+
+            # Return data_url as permanent storage
+            return self.send_json(200, {
+                "success": True,
+                "url": data_url,
+                "filename": clean_name
+            })
 
         return self.send_json(404, {"error": "Not found"})
 

@@ -3,6 +3,7 @@ const path = require('path');
 const { checkAdminAuth } = require('./_auth');
 
 const SETTINGS_FILE = path.join('/tmp', 'whalerex_settings.json');
+let memoryCache = null;
 
 const DEFAULT_PROJECTS = [
   {
@@ -34,11 +35,12 @@ const DEFAULT_SETTINGS = {
 };
 
 function readSettings() {
-  let settings = DEFAULT_SETTINGS;
+  let settings = memoryCache || DEFAULT_SETTINGS;
   try {
     if (fs.existsSync(SETTINGS_FILE)) {
       const data = fs.readFileSync(SETTINGS_FILE, 'utf8');
       settings = { ...DEFAULT_SETTINGS, ...JSON.parse(data) };
+      memoryCache = settings;
     }
   } catch (err) {
     console.error('Error reading settings file:', err);
@@ -58,6 +60,7 @@ function readSettings() {
 }
 
 function saveSettings(settings) {
+  memoryCache = settings;
   try {
     fs.writeFileSync(SETTINGS_FILE, JSON.stringify(settings, null, 2), 'utf8');
   } catch (err) {
