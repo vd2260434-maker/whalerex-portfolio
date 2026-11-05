@@ -10,20 +10,30 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
-    --cream:#f8f2ea;
-    --cream2:#fffaf5;
-    --peach:#d98f78;
-    --peach-light:#f1d7cb;
-    --sage:#c8c9ad;
-    --dark:#29251f;
-    --muted:#756d64;
-    --border:#e4dcd3;
+    /* Primary Luxury Editorial Palette */
+    --bg-black:#100D0D;
+    --bg-burgundy:#260E12;
+    --accent-crimson:#722D3B;
+    --accent-crimson-hover:#8d3849;
+    --text-cream:#E9D3C2;
+    --text-muted:#A69A96;
+    --border-dark:#302526;
+    --border-subtle:rgba(166, 154, 150, 0.12);
+
+    /* Legacy CSS Variable Mappings for 100% Theme Harmony */
+    --cream:#100D0D;
+    --cream2:#171112;
+    --peach:#722D3B;
+    --peach-light:#260E12;
+    --sage:#260E12;
+    --dark:#E9D3C2;
+    --muted:#A69A96;
+    --border:#302526;
 }
 
 *{
@@ -32,14 +42,16 @@
 
 html{
     scroll-behavior:smooth;
+    background-color:#100D0D;
 }
 
 body{
     margin:0;
-    background:var(--cream);
-    color:var(--dark);
-    font-family:Inter,sans-serif;
+    background:var(--bg-black);
+    color:var(--text-cream);
+    font-family:'Inter',sans-serif;
     overflow-x:hidden;
+    letter-spacing:-0.01em;
 }
 
 a{
@@ -50,28 +62,51 @@ button{
     font-family:inherit;
 }
 
-/* BACKGROUND */
+/* Override utility colors for dark editorial theme consistency */
+.text-\[\#756D64\], .text-\[\#756d64\], .text-\[\#4A433B\], .text-\[\#4a433b\] {
+    color: var(--text-muted) !important;
+}
+.text-\[\#29251F\], .text-\[\#29251f\], .text-zinc-900, .text-zinc-800 {
+    color: var(--text-cream) !important;
+}
+.text-\[\#D98F78\], .text-\[\#d98f78\], .peach {
+    color: var(--accent-crimson) !important;
+}
+.border-\[\#E5DCD2\], .border-\[\#e5dcd2\], .border-\[\#e4dcd3\] {
+    border-color: var(--border-dark) !important;
+}
+
+/* AMBIENT CINEMATIC LIGHTING */
+.ambient-glow{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-2;
+    background:
+        radial-gradient(circle at 80% 12%, rgba(114, 45, 59, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(38, 14, 18, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(16, 13, 13, 0.9) 0%, transparent 100%);
+}
 
 .grid-bg{
     position:fixed;
     inset:0;
     pointer-events:none;
     z-index:-1;
-    opacity:.35;
+    opacity:.18;
 
     background-image:
-        linear-gradient(#29251f0b 1px,transparent 1px),
-        linear-gradient(90deg,#29251f0b 1px,transparent 1px);
+        linear-gradient(rgba(233, 211, 194, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233, 211, 194, 0.05) 1px, transparent 1px);
 
     background-size:80px 80px;
 }
 
 /* LOADER & OPENING ANIMATION */
-
 #loader{
     position:fixed;
     inset:0;
-    background:var(--cream);
+    background:#100D0D;
     z-index:99999;
     display:flex;
     flex-direction:column;
@@ -93,8 +128,8 @@ button{
     position:absolute;
     inset:0;
     background:
-        radial-gradient(circle at 50% 45%, rgba(217, 143, 120, 0.14) 0%, transparent 60%),
-        radial-gradient(circle at 20% 80%, rgba(200, 201, 173, 0.18) 0%, transparent 50%);
+        radial-gradient(circle at 50% 45%, rgba(114, 45, 59, 0.3) 0%, transparent 60%),
+        radial-gradient(circle at 20% 80%, rgba(38, 14, 18, 0.5) 0%, transparent 50%);
     pointer-events:none;
 }
 
@@ -122,7 +157,7 @@ button{
     width:min(72vw, 360px);
     height:auto;
     display:block;
-    filter:drop-shadow(0 15px 35px rgba(75, 55, 40, 0.08));
+    filter:drop-shadow(0 20px 40px rgba(0, 0, 0, 0.9)) brightness(0.96) contrast(1.08);
     user-select:none;
     -webkit-user-drag:none;
 }
@@ -134,7 +169,7 @@ button{
     background:linear-gradient(
         105deg,
         transparent 35%,
-        rgba(255, 255, 255, 0.65) 50%,
+        rgba(233, 211, 194, 0.45) 50%,
         transparent 65%
     );
     transform:translateX(-120%);
@@ -148,8 +183,8 @@ button{
     position:absolute;
     top:2%;
     right:12%;
-    font-size:22px;
-    color:var(--peach);
+    font-size:24px;
+    color:var(--accent-crimson);
     opacity:0;
     animation:loaderSparkle 1.6s ease-in-out infinite;
     pointer-events:none;
@@ -158,14 +193,14 @@ button{
 /* Progress bar */
 .loader-progress-wrap{
     width:min(60vw, 260px);
-    margin-top:36px;
+    margin-top:40px;
     animation:loaderFadeIn 0.8s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .loader-bar{
     width:100%;
     height:2px;
-    background:rgba(41, 37, 31, 0.08);
+    background:rgba(233, 211, 194, 0.12);
     border-radius:999px;
     overflow:hidden;
     position:relative;
@@ -174,38 +209,40 @@ button{
 .loader-bar-fill{
     height:100%;
     width:0%;
-    background:linear-gradient(90deg, var(--sage), var(--peach));
+    background:linear-gradient(90deg, var(--accent-crimson), var(--text-cream));
     border-radius:999px;
     transition:width 0.1s linear;
+    box-shadow: 0 0 12px rgba(233, 211, 194, 0.5);
 }
 
 .loader-meta{
     display:flex;
     justify-content:space-between;
     align-items:center;
-    margin-top:12px;
+    margin-top:14px;
     font-size:10px;
-    letter-spacing:0.22em;
-    color:var(--muted);
+    letter-spacing:0.25em;
+    color:var(--text-muted);
     font-weight:500;
+    font-family:'Space Grotesk',sans-serif;
 }
 
 .loader-tag{
     text-transform:uppercase;
-    opacity:0.75;
+    opacity:0.8;
 }
 
 .loader-num{
     font-variant-numeric:tabular-nums;
     font-weight:600;
-    color:var(--dark);
+    color:var(--text-cream);
 }
 
 @keyframes loaderLogoEnter{
     0%{
         opacity:0;
         transform:scale(0.88) translateY(18px);
-        filter:blur(6px);
+        filter:blur(8px);
     }
     100%{
         opacity:1;
@@ -231,7 +268,7 @@ button{
     50%{
         transform:scale(1.25) rotate(45deg);
         opacity:1;
-        filter:drop-shadow(0 0 8px rgba(217, 143, 120, 0.7));
+        filter:drop-shadow(0 0 12px rgba(114, 45, 59, 0.9));
     }
 }
 
@@ -246,34 +283,46 @@ button{
     }
 }
 
-/* NAV */
-
+/* NAVIGATION */
 nav{
-    transition:.35s;
+    transition:background-color .35s, border-color .35s, backdrop-filter .35s;
+    background:rgba(16, 13, 13, 0.4);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
 }
 
 nav.scrolled{
-    background:#f8f2eae8;
-    backdrop-filter:blur(18px);
-    border-bottom:1px solid var(--border);
+    background:rgba(16, 13, 13, 0.88);
+    backdrop-filter:blur(24px);
+    border-bottom:1px solid var(--border-dark);
 }
 
 .logo{
-    font-family:"DM Serif Display";
+    font-family:'Playfair Display','DM Serif Display',serif;
     font-size:30px;
-    color:var(--peach);
+    font-weight:500;
+    color:var(--text-cream);
+    letter-spacing:-0.03em;
+    transition:opacity .25s ease;
+}
+
+.logo:hover{
+    opacity:0.85;
 }
 
 .nav-link{
     position:relative;
-    color:var(--muted);
+    color:var(--text-muted);
     font-size:11px;
-    letter-spacing:.18em;
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:.22em;
     text-transform:uppercase;
+    font-weight:500;
+    transition:color .3s;
 }
 
 .nav-link:hover{
-    color:var(--dark);
+    color:var(--text-cream);
 }
 
 .nav-link:after{
@@ -282,8 +331,8 @@ nav.scrolled{
     left:0;
     bottom:-7px;
     width:0;
-    height:2px;
-    background:var(--peach);
+    height:1.5px;
+    background:var(--accent-crimson);
     transition:.3s;
 }
 
@@ -292,19 +341,22 @@ nav.scrolled{
 }
 
 /* MOBILE MENU */
-
 #mobileMenu{
     position:fixed;
     inset:0;
-    background:var(--cream);
+    background:#100D0D;
     z-index:90;
-    padding:110px 30px 40px;
+    padding:120px 32px 48px;
 
     transform:translateY(-100%);
     opacity:0;
     pointer-events:none;
 
-    transition:.5s;
+    transition:.5s cubic-bezier(0.16, 1, 0.3, 1);
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    border-bottom:1px solid var(--border-dark);
 }
 
 #mobileMenu.open{
@@ -314,45 +366,57 @@ nav.scrolled{
 }
 
 .mobile-link{
-    font-family:"DM Serif Display";
+    font-family:'Playfair Display','DM Serif Display',serif;
     font-size:42px;
-    color:var(--dark);
+    color:var(--text-cream);
+    letter-spacing:-0.02em;
+    transition:color .2s;
+}
+
+.mobile-link:hover{
+    color:var(--accent-crimson);
 }
 
 /* HERO */
-
 .hero{
     min-height:100vh;
     display:flex;
     align-items:center;
-    padding:120px 0 70px;
+    padding:130px 0 80px;
+    position:relative;
 }
 
 .small-label{
-    font-size:10px;
-    letter-spacing:.3em;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:11px;
+    letter-spacing:.32em;
     text-transform:uppercase;
-    color:var(--muted);
+    color:var(--accent-crimson);
+    font-weight:600;
 }
 
 .hero-title{
-    font-family:"DM Serif Display";
-    font-size:clamp(4rem,9vw,9rem);
+    font-family:'Playfair Display','DM Serif Display',serif;
+    font-size:clamp(4.2rem, 9.5vw, 9.6rem);
     line-height:.86;
-    letter-spacing:-.06em;
+    letter-spacing:-.05em;
+    font-weight:500;
+    color:var(--text-cream);
 }
 
 .peach{
-    color:var(--peach);
+    color:var(--accent-crimson);
+    font-style:italic;
 }
 
 .outline-text{
     color:transparent;
-    -webkit-text-stroke:1.2px var(--peach);
+    -webkit-text-stroke:1.2px var(--accent-crimson);
+    font-style:italic;
+    letter-spacing:-0.02em;
 }
 
 /* HERO SPHERE */
-
 .hero-visual{
     position:relative;
     display:flex;
@@ -361,8 +425,8 @@ nav.scrolled{
 }
 
 .hero-circle{
-    width:min(38vw,500px);
-    height:min(38vw,500px);
+    width:min(38vw, 480px);
+    height:min(38vw, 480px);
 
     min-width:280px;
     min-height:280px;
@@ -371,16 +435,19 @@ nav.scrolled{
 
     background:
         radial-gradient(
-            circle at 30% 25%,
-            #fffdf9 0%,
-            #f2d9cf 25%,
-            #d8d9c0 60%,
-            #b9ba99 100%
+            circle at 35% 28%,
+            #441822 0%,
+            #260E12 40%,
+            #150B0D 75%,
+            #0B0708 100%
         );
 
     box-shadow:
-        0 40px 90px #5c463520,
-        inset 0 0 40px #ffffff55;
+        0 40px 100px rgba(0, 0, 0, 0.85),
+        inset 0 0 50px rgba(114, 45, 59, 0.35),
+        0 0 50px rgba(114, 45, 59, 0.2);
+
+    border:1px solid rgba(114, 45, 59, 0.45);
 
     display:flex;
     align-items:center;
@@ -393,65 +460,65 @@ nav.scrolled{
 .hero-circle:after{
     content:"";
     position:absolute;
-    inset:7%;
+    inset:6%;
     border-radius:50%;
-    border:1px solid #ffffff66;
+    border:1px solid rgba(233, 211, 194, 0.15);
+    pointer-events:none;
 }
 
 /* WHALEREX LOGO */
-
 .whalerex-logo{
     position:relative;
     z-index:2;
     text-align:center;
-    color:white;
-    font-family:"Space Grotesk";
-    font-size:clamp(35px,5vw,70px);
-    font-weight:700;
-    letter-spacing:-.07em;
+    color:var(--text-cream);
+    font-family:'Playfair Display','Space Grotesk',sans-serif;
+    font-size:clamp(36px, 5.2vw, 72px);
+    font-weight:600;
+    letter-spacing:-.04em;
     text-shadow:
-        0 5px 20px #66584833;
+        0 10px 30px rgba(0, 0, 0, 0.9),
+        0 0 20px rgba(114, 45, 59, 0.5);
 }
 
 .whalerex-logo span{
-    color:#fff;
+    color:var(--text-cream);
     font-weight:400;
 }
 
 .star{
     position:absolute;
-    color:var(--peach);
-    font-size:25px;
-    animation:float 3s ease-in-out infinite;
+    color:var(--accent-crimson);
+    font-size:26px;
+    animation:float 3.5s ease-in-out infinite;
+    text-shadow:0 0 16px rgba(114, 45, 59, 0.8);
+    pointer-events:none;
 }
 
 .star1{
-    top:5%;
-    left:8%;
+    top:6%;
+    left:9%;
 }
 
 .star2{
-    right:3%;
-    top:35%;
-    animation-delay:.8s;
+    right:4%;
+    top:36%;
+    animation-delay:.9s;
 }
 
 .star3{
-    bottom:10%;
-    left:5%;
-    animation-delay:1.4s;
+    bottom:11%;
+    left:6%;
+    animation-delay:1.5s;
 }
 
 @keyframes float{
-
     50%{
-        transform:translateY(-10px) rotate(8deg);
+        transform:translateY(-12px) rotate(10deg);
     }
-
 }
 
 /* BUTTONS */
-
 .primary-btn,
 .secondary-btn{
     display:inline-flex;
@@ -459,47 +526,56 @@ nav.scrolled{
     justify-content:center;
     gap:10px;
 
-    padding:14px 22px;
+    padding:14px 26px;
 
     border-radius:999px;
 
-    font-size:12px;
+    font-size:11px;
+    font-family:'Space Grotesk',sans-serif;
     font-weight:600;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
 
-    transition:.3s;
+    transition:all .35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .primary-btn{
-    background:var(--peach);
-    color:white;
+    background:var(--accent-crimson);
+    color:var(--text-cream);
+    border:1px solid rgba(233, 211, 194, 0.2);
+    box-shadow:0 12px 30px rgba(114, 45, 59, 0.35);
 }
 
 .primary-btn:hover{
     transform:translateY(-3px);
-    background:#c77d67;
-    box-shadow:0 15px 30px #d98f7835;
+    background:var(--accent-crimson-hover);
+    box-shadow:0 18px 40px rgba(114, 45, 59, 0.55);
+    border-color:rgba(233, 211, 194, 0.4);
 }
 
 .secondary-btn{
-    border:1px solid var(--border);
-    color:var(--dark);
+    background:rgba(38, 14, 18, 0.4);
+    border:1px solid var(--border-dark);
+    color:var(--text-cream);
+    backdrop-filter:blur(8px);
 }
 
 .secondary-btn:hover{
-    background:var(--peach-light);
+    background:rgba(114, 45, 59, 0.25);
+    border-color:var(--accent-crimson);
     transform:translateY(-3px);
 }
 
 /* STATS */
-
 .stats{
-    background:#ffffff88;
-    border:1px solid var(--border);
-    box-shadow:0 20px 50px #4b37280c;
+    background:rgba(38, 14, 18, 0.32);
+    border:1px solid var(--border-dark);
+    box-shadow:0 25px 60px rgba(0, 0, 0, 0.7);
+    backdrop-filter:blur(16px);
 }
 
 .stat{
-    border-right:1px solid var(--border);
+    border-right:1px solid var(--border-dark);
 }
 
 .stat:last-child{
@@ -507,83 +583,92 @@ nav.scrolled{
 }
 
 .stat-number{
-    font-family:"DM Serif Display";
-    font-size:38px;
+    font-family:'Playfair Display','DM Serif Display',serif;
+    font-size:40px;
+    font-weight:500;
+    color:var(--text-cream);
+    margin-top:4px;
 }
 
 .stat-label{
-    color:var(--muted);
+    color:var(--text-muted);
     font-size:10px;
-    letter-spacing:.12em;
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:.22em;
     text-transform:uppercase;
+    margin-top:2px;
 }
 
 /* MARQUEE */
-
 .marquee{
     overflow:hidden;
-    border-block:1px solid var(--border);
+    border-block:1px solid var(--border-dark);
+    background:rgba(38, 14, 18, 0.25);
 }
 
 .marquee-track{
     display:flex;
     width:max-content;
-    animation:marquee 25s linear infinite;
+    animation:marquee 28s linear infinite;
 }
 
 .marquee-track span{
-    font-family:"DM Serif Display";
-    font-size:clamp(2.5rem,5vw,5rem);
+    font-family:'Playfair Display','DM Serif Display',serif;
+    font-size:clamp(2.5rem, 5vw, 5rem);
     white-space:nowrap;
-    color:#d98f7845;
-    padding-right:70px;
+    color:rgba(233, 211, 194, 0.22);
+    padding-right:80px;
+    letter-spacing:-0.02em;
 }
 
 @keyframes marquee{
-
     to{
         transform:translateX(-50%);
     }
-
 }
 
 /* SECTIONS */
-
 .section-label{
-    font-size:10px;
-    color:var(--muted);
-    letter-spacing:.3em;
+    font-size:11px;
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--accent-crimson);
+    letter-spacing:.32em;
     text-transform:uppercase;
+    font-weight:600;
 }
 
 .section-title{
-    font-family:"DM Serif Display";
-    font-size:clamp(3.3rem,7vw,7rem);
-    line-height:.87;
-    letter-spacing:-.06em;
+    font-family:'Playfair Display','DM Serif Display',serif;
+    font-size:clamp(3.3rem, 7.5vw, 7.5rem);
+    line-height:.88;
+    letter-spacing:-.05em;
+    color:var(--text-cream);
+    font-weight:500;
 }
 
 /* PROJECT */
-
 .project{
-    background:var(--cream2);
-    border:1px solid var(--border);
-    border-radius:32px;
+    background:rgba(38, 14, 18, 0.45);
+    border:1px solid var(--border-dark);
+    border-radius:28px;
     overflow:hidden;
 
-    box-shadow:0 30px 80px #4b37280c;
+    box-shadow:0 35px 85px rgba(0, 0, 0, 0.75);
+    backdrop-filter:blur(16px);
 
-    transition:.4s;
+    transition:all .45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project:hover{
-    box-shadow:0 40px 100px #4b372820;
+    box-shadow:0 45px 110px rgba(0, 0, 0, 0.9), 0 0 40px rgba(114, 45, 59, 0.2);
+    border-color:rgba(114, 45, 59, 0.6);
 }
 
 .project-image{
     height:560px;
     position:relative;
     overflow:hidden;
+    background:#1a0b0e;
 }
 
 .project-image img{
@@ -593,11 +678,11 @@ nav.scrolled{
     display:block;
 
     transform:scale(1.04);
-    transition:transform 1.2s ease;
+    transition:transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project:hover .project-image img{
-    transform:scale(1.09);
+    transform:scale(1.08);
 }
 
 .project-overlay{
@@ -606,71 +691,85 @@ nav.scrolled{
     background:
         linear-gradient(
             to top,
-            #29251fcc,
-            transparent 65%
+            rgba(16, 13, 13, 0.95) 0%,
+            rgba(38, 14, 18, 0.5) 45%,
+            transparent 70%
         );
 }
 
 .project-tag{
-    background:#fff9f3dd;
-    border:1px solid #ffffffaa;
-    backdrop-filter:blur(10px);
+    background:rgba(16, 13, 13, 0.85);
+    border:1px solid var(--border-dark);
+    backdrop-filter:blur(12px);
+    color:var(--text-cream);
+    font-family:'Space Grotesk',sans-serif;
 }
 
 /* CARDS */
-
 .card{
-    background:#ffffff70;
-    border:1px solid var(--border);
-    border-radius:24px;
-    transition:.4s;
+    background:rgba(38, 14, 18, 0.32);
+    border:1px solid var(--border-dark);
+    border-radius:22px;
+    transition:all .4s cubic-bezier(0.16, 1, 0.3, 1);
+    backdrop-filter:blur(12px);
 }
 
 .card:hover{
-    transform:translateY(-7px);
-    background:#ffffffb5;
-    border-color:#d8b8aa;
-    box-shadow:0 20px 50px #4b372815;
+    transform:translateY(-6px);
+    background:rgba(38, 14, 18, 0.65);
+    border-color:rgba(114, 45, 59, 0.55);
+    box-shadow:0 25px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(114, 45, 59, 0.18);
 }
 
 .pill{
-    padding:10px 16px;
+    padding:9px 18px;
     border-radius:999px;
-    border:1px solid var(--border);
-    font-size:12px;
-    color:#4a433b;
-    transition:.3s;
+    border:1px solid var(--border-dark);
+    font-size:11px;
+    font-family:'Space Grotesk',sans-serif;
+    letter-spacing:0.08em;
+    color:var(--text-cream);
+    background:rgba(38, 14, 18, 0.4);
+    transition:all .3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pill:hover{
-    background:var(--peach-light);
+    background:var(--accent-crimson);
+    border-color:var(--accent-crimson);
     transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(114, 45, 59, 0.3);
 }
 
 /* CONTACT */
-
 .contact{
     background:
         linear-gradient(
-            120deg,
-            var(--sage),
-            #dedec9
+            135deg,
+            #260E12 0%,
+            #1a0b0e 45%,
+            #100D0D 100%
         );
-
+    border:1px solid var(--border-dark);
     border-radius:30px;
     overflow:hidden;
+    box-shadow:0 40px 100px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(233, 211, 194, 0.1);
 }
 
 .contact-dark{
-    background:var(--dark);
-    color:white;
+    background:#100D0D;
+    color:var(--text-cream);
+    border:1px solid var(--border-dark);
+}
+
+.contact-dark:hover{
+    background:var(--accent-crimson);
+    border-color:var(--accent-crimson);
 }
 
 /* REVEAL */
-
 .reveal{
     opacity:0;
-    transform:translateY(45px);
+    transform:translateY(40px);
     transition:
         opacity .9s cubic-bezier(.22,1,.36,1),
         transform .9s cubic-bezier(.22,1,.36,1);
@@ -682,25 +781,27 @@ nav.scrolled{
 }
 
 /* FOOTER */
-
 footer{
-    border-top:1px solid var(--border);
+    border-top:1px solid var(--border-dark);
+    background:rgba(16, 13, 13, 0.95);
 }
 
 .footer-link{
-    color:var(--muted);
+    color:var(--text-muted);
+    font-family:'Space Grotesk',sans-serif;
+    font-size:12px;
+    letter-spacing:0.1em;
+    transition:color .25s;
 }
 
 .footer-link:hover{
-    color:var(--peach);
+    color:var(--text-cream);
 }
 
 /* MOBILE */
-
 @media(max-width:768px){
-
     .hero{
-        padding-top:105px;
+        padding-top:115px;
         padding-bottom:60px;
     }
 
@@ -729,21 +830,19 @@ footer{
 
     .stat{
         border-right:0;
-        border-bottom:1px solid var(--border);
+        border-bottom:1px solid var(--border-dark);
     }
 
     .stat:nth-child(odd){
-        border-right:1px solid var(--border);
+        border-right:1px solid var(--border-dark);
     }
 
     .stat:nth-last-child(-n+2){
         border-bottom:0;
     }
-
 }
 
 @media(max-width:480px){
-
     .hero-title{
         font-size:20vw;
     }
@@ -755,17 +854,17 @@ footer{
     .mobile-link{
         font-size:36px;
     }
-
 }
 
 </style>
 </head>
 
-
 <body>
 
-<!-- LOADER / OPENING ANIMATION -->
+<!-- AMBIENT CINEMATIC LIGHTING -->
+<div class="ambient-glow"></div>
 
+<!-- LOADER / OPENING ANIMATION -->
 <div id="loader" title="Click anywhere to skip intro">
     <div class="loader-bg-ambient"></div>
     <div class="loader-content">
@@ -789,26 +888,20 @@ footer{
 
 <div class="grid-bg"></div>
 
-
 <!-- NAVIGATION -->
-
 <nav id="nav" class="fixed top-0 left-0 right-0 z-[100]">
-
     <div class="max-w-7xl mx-auto px-6 lg:px-10 h-20 flex items-center justify-between">
-
         <a href="#home" class="logo">
             Whalerex
         </a>
 
-        <div class="hidden md:flex gap-8">
-
+        <div class="hidden md:flex gap-8 items-center">
             <a href="#home" class="nav-link">Home</a>
             <a href="#project" class="nav-link">Work</a>
             <a href="#about" class="nav-link">About</a>
             <a href="#journey" class="nav-link">Journey</a>
             <a href="#interests" class="nav-link">Interests</a>
             <a href="#contact" class="nav-link">Contact</a>
-
         </div>
 
         <a
@@ -820,87 +913,60 @@ footer{
 
         <button
             id="menuBtn"
-            class="md:hidden w-11 h-11 rounded-full border border-[#E5DCD2]"
+            class="md:hidden w-11 h-11 rounded-full border border-[#302526] bg-[#260E12]/50 text-[#E9D3C2] flex items-center justify-center transition hover:border-[#722D3B]"
         >
             ☰
         </button>
-
     </div>
-
 </nav>
 
-
 <!-- MOBILE MENU -->
-
 <div id="mobileMenu">
-
-    <div class="flex flex-col gap-5">
-
+    <div class="flex flex-col gap-6">
         <a href="#home" class="mobile-link">Home</a>
         <a href="#project" class="mobile-link">Work</a>
         <a href="#about" class="mobile-link">About</a>
         <a href="#journey" class="mobile-link">Journey</a>
         <a href="#interests" class="mobile-link">Interests</a>
         <a href="#contact" class="mobile-link">Contact</a>
-
     </div>
 
-    <div class="absolute bottom-10 left-7 right-7">
-
+    <div class="pt-8 border-t border-[#302526]">
         <a
             href="mailto:whalerex350@gmail.com"
             class="primary-btn w-full"
         >
             Email Me ↗
         </a>
-
     </div>
-
 </div>
-
 
 <main id="home">
 
-
 <!-- HERO -->
-
 <section class="hero">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10 w-full">
-
 <div class="grid lg:grid-cols-[1.1fr_.9fr] gap-14 lg:gap-20 items-center">
 
-
 <div>
-
 <p class="small-label mb-7">
     Hi, I'm Dinesh — A Creative
 </p>
 
-
 <h1 class="hero-title">
-
 <span class="peach">
     DIGITAL
 </span>
-
 <br>
-
 DESIGNER
-
 </h1>
 
-
-<p class="text-[#756D64] leading-8 max-w-xl mt-9">
-
+<p class="text-[#A69A96] leading-8 max-w-xl mt-9 text-base md:text-lg font-light">
 I create interactive digital experiences by combining creativity,
 web development and AI-assisted tools.
-
 </p>
 
-
-<div class="flex flex-wrap gap-3 mt-8">
-
+<div class="flex flex-wrap gap-4 mt-10">
 <a
     href="#project"
     class="primary-btn"
@@ -914,108 +980,75 @@ web development and AI-assisted tools.
 >
     Contact Me ↗
 </a>
-
 </div>
-
 </div>
-
 
 <!-- SPHERE -->
-
 <div id="heroVisual" class="hero-visual">
-
 <div class="hero-circle">
-
 <div class="whalerex-logo">
     Whalerex
 </div>
-
 </div>
 
 <span class="star star1">✦</span>
 <span class="star star2">✦</span>
 <span class="star star3">✦</span>
-
 </div>
 
-
 </div>
-
 
 <!-- STATS -->
-
-<div class="stats mt-16 rounded-[25px] overflow-hidden">
-
+<div class="stats mt-20 rounded-[24px] overflow-hidden">
 <div class="grid grid-cols-2 md:grid-cols-4">
 
-
 <div class="stat p-6 md:p-8 text-center">
-
-<div class="text-2xl text-[#D98F78]">
+<div class="text-2xl text-[#722D3B]">
     ✦
 </div>
-
 <div class="stat-number">
     01
 </div>
-
 <div class="stat-label">
     Featured Project
 </div>
-
 </div>
-
 
 <div class="stat p-6 md:p-8 text-center">
-
-<div class="text-2xl text-[#D98F78]">
+<div class="text-2xl text-[#722D3B]">
     ◇
 </div>
-
 <div class="stat-number">
     B.Sc
 </div>
-
 <div class="stat-label">
     Physics
 </div>
-
 </div>
-
 
 <div class="stat p-6 md:p-8 text-center">
-
-<div class="text-2xl text-[#D98F78]">
+<div class="text-2xl text-[#722D3B]">
     ◎
 </div>
-
 <div class="stat-number">
     02
 </div>
-
 <div class="stat-label">
     Learning Areas
 </div>
-
 </div>
-
 
 <div class="stat p-6 md:p-8 text-center">
-
-<div class="text-2xl text-[#D98F78]">
+<div class="text-2xl text-[#722D3B]">
     ✧
 </div>
-
 <div class="stat-number">
     ∞
 </div>
-
 <div class="stat-label">
     Curiosity
 </div>
-
 </div>
-
 
 </div>
 </div>
@@ -1023,137 +1056,88 @@ web development and AI-assisted tools.
 </div>
 </section>
 
-
 <!-- PROJECT -->
-
 <section id="project" class="py-28 md:py-40">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14 reveal">
-
 <div>
-
 <p class="section-label mb-7">
     01 — Selected Work
 </p>
 
 <h2 class="section-title">
-
 FROM IDEAS
 <br>
-
 TO <span class="outline-text">
 EXPERIENCES.
 </span>
-
 </h2>
-
 </div>
 
-
-<p class="text-[#756D64] max-w-sm leading-7">
-
+<p class="text-[#A69A96] max-w-sm leading-7 text-base font-light">
 My featured web project — a creative digital experience
 created for Waffle House.
-
 </p>
-
 </div>
 
-
 <div id="waffleProject" class="project reveal">
-
-
 <div class="project-image">
-
 <!-- YOUR UPLOADED WAFFLE HOUSE IMAGE -->
-
 <img
     id="waffleImage"
     src="73136.png"
     alt="Waffle House Project"
 >
 
-
 <div class="project-overlay"></div>
 
-
 <div class="absolute top-7 left-7">
-
-<span class="project-tag px-4 py-2 rounded-full text-[10px] tracking-[.2em] uppercase">
-
+<span class="project-tag px-4 py-2 rounded-full text-[10px] tracking-[.25em] uppercase font-semibold">
 Featured Project
-
 </span>
-
 </div>
-
 
 <div class="absolute bottom-7 left-7 right-7 flex items-end justify-between text-white">
-
 <div>
-
-<p id="featuredProjectOverlayCategory" class="text-[10px] uppercase tracking-[.25em] opacity-70 mb-2">
+<p id="featuredProjectOverlayCategory" class="text-[10px] uppercase tracking-[.25em] text-[#E9D3C2]/70 mb-2 font-mono">
     Web Project
 </p>
-
-<h3 id="featuredProjectOverlayTitle" class="font-display text-4xl md:text-6xl font-semibold">
+<h3 id="featuredProjectOverlayTitle" class="font-serif text-4xl md:text-6xl font-normal text-[#E9D3C2]">
     Waffle House
 </h3>
-
 </div>
 
-
-<div class="hidden sm:flex w-12 h-12 rounded-full bg-white/90 text-[#29251F] items-center justify-center">
-
-↗
-
+<div class="hidden sm:flex w-12 h-12 rounded-full bg-[#E9D3C2] text-[#100D0D] items-center justify-center font-bold text-lg shadow-lg">
+    ↗
 </div>
-
 </div>
-
 </div>
-
 
 <div class="p-7 md:p-12">
-
 <p id="featuredProjectCategory" class="section-label mb-4">
     Creative Web Project
 </p>
 
-
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-10">
-
-
 <div>
-
-<h3 id="featuredProjectTitle" class="font-display text-4xl md:text-6xl font-semibold">
+<h3 id="featuredProjectTitle" class="font-serif text-4xl md:text-6xl font-normal text-[#E9D3C2]">
     Waffle House
 </h3>
 
-
-<p id="featuredProjectDesc" class="text-[#756D64] max-w-xl mt-5 leading-7">
-
+<p id="featuredProjectDesc" class="text-[#A69A96] max-w-xl mt-5 leading-7 text-base font-light">
 A creative web project built using Antigravity.
 The website provides an interactive experience where visitors
 can explore the website and place orders.
-
 </p>
 
-
-<div class="flex flex-wrap gap-2 mt-6">
-
+<div class="flex flex-wrap gap-2.5 mt-7">
 <span class="pill">Antigravity</span>
 <span class="pill">Web Design</span>
 <span class="pill">Interactive</span>
 <span class="pill">Ordering</span>
-
 </div>
-
 </div>
-
 
 <a
     id="featuredProjectLiveBtn"
@@ -1164,403 +1148,271 @@ can explore the website and place orders.
 >
     Visit Live Website ↗
 </a>
-
-
+</div>
+</div>
 </div>
 
 </div>
-
-</div>
-
-</div>
-
 </section>
 
-
 <!-- MARQUEE -->
-
-<div class="marquee py-7">
-
+<div class="marquee py-8">
 <div class="marquee-track">
-
 <span>BUILD. DESIGN. EXPERIENCE. —</span>
 <span>BUILD. DESIGN. EXPERIENCE. —</span>
 <span>BUILD. DESIGN. EXPERIENCE. —</span>
 <span>BUILD. DESIGN. EXPERIENCE. —</span>
-
 </div>
-
 </div>
-
 
 <!-- ABOUT -->
-
 <section id="about" class="py-28 md:py-40">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-[.7fr_1.3fr] gap-16">
 
-
 <div>
-
 <p class="section-label">
     02 — About Me
 </p>
-
 </div>
 
-
 <div>
-
 <h2 class="section-title mb-12 reveal">
-
 CURIOUS
 <br>
-
 BY <span class="outline-text">
 NATURE.
 </span>
-
 </h2>
 
-
 <div class="grid md:grid-cols-2 gap-10 reveal">
-
-<p class="text-[#756D64] leading-8">
-
+<p class="text-[#A69A96] leading-8 text-base font-light">
 I'm Dinesh, currently pursuing B.Sc. Physics
 at R.D.G.A. College, Sivaganga.
-
 </p>
 
-
-<p class="text-[#756D64] leading-8">
-
+<p class="text-[#A69A96] leading-8 text-base font-light">
 Alongside my studies, I'm learning Python and Excel
 while exploring web development, design, AI tools,
 animation and interactive digital experiences.
-
 </p>
-
+</div>
 </div>
 
 </div>
-
-</div>
-
 </section>
 
-
 <!-- JOURNEY -->
-
-<section id="journey" class="py-28 md:py-40 border-t border-[#E5DCD2]">
-
+<section id="journey" class="py-28 md:py-40 border-t border-[#302526]">
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
-
 
 <p class="section-label mb-7">
     03 — My Journey
 </p>
 
-
 <h2 class="section-title mb-16 reveal">
-
 LEARNING
 <br>
-
 <span class="outline-text">
 AND
 </span>
-
 <br>
-
 BUILDING.
-
 </h2>
 
-
-<div class="grid md:grid-cols-2 gap-5">
-
+<div class="grid md:grid-cols-2 gap-6">
 
 <div class="card p-8 md:p-10 reveal">
-
-<p class="section-label mb-16">
+<p class="section-label mb-14">
     Education
 </p>
-
-<p class="text-[#756D64] text-sm">
+<p class="text-[#A69A96] text-xs font-mono tracking-wider uppercase">
     R.D.G.A. College, Sivaganga
 </p>
-
-<h3 class="font-display text-3xl md:text-4xl font-semibold mt-2">
+<h3 class="font-serif text-3xl md:text-4xl font-normal text-[#E9D3C2] mt-3">
     B.Sc. Physics
 </h3>
-
-<p class="text-[#756D64] mt-3">
+<p class="text-[#A69A96] mt-3 text-sm">
     2nd Year
 </p>
-
 </div>
 
-
 <div class="card p-8 md:p-10 reveal">
-
-<p class="section-label mb-16">
+<p class="section-label mb-14">
     Certificate
 </p>
-
-<p class="text-[#756D64] text-sm">
+<p class="text-[#A69A96] text-xs font-mono tracking-wider uppercase">
     Completed
 </p>
-
-<h3 class="font-display text-3xl md:text-4xl font-semibold mt-2">
-
+<h3 class="font-serif text-3xl md:text-4xl font-normal text-[#E9D3C2] mt-3">
 Fundamentals
 <br>
 of Design
-
 </h3>
-
-<p class="text-[#756D64] mt-3">
+<p class="text-[#A69A96] mt-3 text-sm">
     Adobe
 </p>
-
 </div>
 
-
 <div class="card p-8 md:p-10 reveal md:col-span-2">
-
 <p class="section-label mb-6">
     Self Learning
 </p>
-
-<h3 class="font-display text-4xl md:text-6xl font-semibold">
+<h3 class="font-serif text-4xl md:text-6xl font-normal text-[#E9D3C2]">
     PYTHON + EXCEL
 </h3>
-
-<p class="text-[#756D64] max-w-md leading-7 mt-5">
-
+<p class="text-[#A69A96] max-w-xl leading-8 mt-5 text-base font-light">
 I enjoy learning independently and experimenting
 with different tools to understand how things work.
-
 </p>
-
-</div>
-
-
 </div>
 
 </div>
 
+</div>
 </section>
 
-
 <!-- INTERESTS -->
-
 <section id="interests" class="py-28 md:py-40">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
-
 
 <p class="section-label mb-7">
     04 — Interests
 </p>
 
-
 <h2 class="section-title reveal">
-
 THINGS
 <br>
-
 THAT
 <br>
-
 <span class="outline-text">
 INSPIRE ME.
 </span>
-
 </h2>
 
-
-<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-16">
-
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16">
 
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ✦
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Design & Creativity
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Exploring visual ideas and creative digital experiences.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ◇
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Web Development
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Building and experimenting with interactive websites.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ◎
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Problem Solving
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Understanding problems and finding practical solutions.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ∞
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Learning New Things
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Constantly exploring new tools, concepts and ideas.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ◌
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Physics & Science
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Understanding how things work through science.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ▦
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Data & Excel
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Exploring data, spreadsheets and analytical thinking.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ✧
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     AI Tools
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Exploring AI-assisted workflows and creative tools.
 </p>
-
 </div>
-
 
 <div class="card p-7 reveal">
-
-<div class="text-2xl text-[#D98F78] mb-12">
+<div class="text-2xl text-[#722D3B] mb-12">
     ◈
 </div>
-
-<h3 class="font-display text-xl font-semibold">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Animation & Visuals
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Experimenting with motion, animation and visual effects.
 </p>
-
-</div>
-
-
 </div>
 
 </div>
-
+</div>
 </section>
 
-
 <!-- SKILLS -->
-
-<section class="py-28 md:py-40 border-t border-[#E5DCD2]">
-
+<section class="py-28 md:py-40 border-t border-[#302526]">
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
-
 
 <p class="section-label mb-7">
     05 — Learning Stack
 </p>
 
-
 <h2 class="section-title reveal">
-
 CURRENTLY
 <br>
-
 <span class="outline-text">
 EXPLORING.
 </span>
-
 </h2>
 
-
-<p class="text-[#756D64] max-w-md leading-7 mt-10 reveal">
-
+<p class="text-[#A69A96] max-w-md leading-8 mt-10 reveal text-base font-light">
 These are the areas and tools I'm currently learning,
 practicing and experimenting with.
-
 </p>
 
-
 <div class="flex flex-wrap gap-3 mt-10 reveal">
-
 <span class="pill">Python</span>
 <span class="pill">Excel</span>
 <span class="pill">Web Development</span>
@@ -1570,296 +1422,202 @@ practicing and experimenting with.
 <span class="pill">Animation</span>
 <span class="pill">Problem Solving</span>
 <span class="pill">Data</span>
-
 </div>
 
 </div>
-
 </section>
 
-
 <!-- PROCESS -->
-
 <section class="py-28 md:py-40">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
-
 
 <p class="section-label mb-7">
     My Approach
 </p>
 
-
 <h2 class="section-title reveal">
-
 FROM <span class="outline-text">
 IDEA
 </span>
-
 <br>
-
 TO
 <br>
-
 EXPERIENCE.
-
 </h2>
 
-
-<div class="grid md:grid-cols-4 gap-5 mt-16">
-
+<div class="grid md:grid-cols-4 gap-6 mt-16">
 
 <div class="card p-7 reveal">
-
-<div class="text-4xl text-[#D98F78] font-serif">
+<div class="text-4xl text-[#722D3B] font-serif">
     01
 </div>
-
-<hr class="my-7 border-[#E5DCD2]">
-
-<h3 class="font-display text-xl font-semibold">
+<hr class="my-6 border-[#302526]">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Discover
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Understand the idea, purpose and experience.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-4xl text-[#D98F78] font-serif">
+<div class="text-4xl text-[#722D3B] font-serif">
     02
 </div>
-
-<hr class="my-7 border-[#E5DCD2]">
-
-<h3 class="font-display text-xl font-semibold">
+<hr class="my-6 border-[#302526]">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Plan
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Organize the structure, content and visual direction.
 </p>
-
 </div>
 
-
 <div class="card p-7 reveal">
-
-<div class="text-4xl text-[#D98F78] font-serif">
+<div class="text-4xl text-[#722D3B] font-serif">
     03
 </div>
-
-<hr class="my-7 border-[#E5DCD2]">
-
-<h3 class="font-display text-xl font-semibold">
+<hr class="my-6 border-[#302526]">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Build
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Turn the concept into an interactive digital experience.
 </p>
-
 </div>
-
 
 <div class="card p-7 reveal">
-
-<div class="text-4xl text-[#D98F78] font-serif">
+<div class="text-4xl text-[#722D3B] font-serif">
     04
 </div>
-
-<hr class="my-7 border-[#E5DCD2]">
-
-<h3 class="font-display text-xl font-semibold">
+<hr class="my-6 border-[#302526]">
+<h3 class="font-serif text-xl font-normal text-[#E9D3C2]">
     Refine
 </h3>
-
-<p class="text-[#756D64] text-sm leading-6 mt-3">
+<p class="text-[#A69A96] text-sm leading-6 mt-3 font-light">
     Improve the experience and polish the final result.
 </p>
-
-</div>
-
-
 </div>
 
 </div>
-
+</div>
 </section>
 
-
 <!-- PHILOSOPHY -->
-
 <section class="py-28 md:py-40">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
-
-<div class="border-y border-[#E5DCD2] py-20 text-center reveal">
+<div class="border-y border-[#302526] py-24 text-center reveal">
 
 <p class="section-label mb-10">
     My Philosophy
 </p>
 
-
-<h2 class="font-serif text-6xl md:text-8xl leading-[.85]">
-
+<h2 class="font-serif text-6xl md:text-8xl leading-[.88] text-[#E9D3C2]">
 LEARNING.
 <br>
-
 <span class="outline-text">
 BUILDING.
 </span>
-
 <br>
-
 CREATING.
-
 </h2>
 
-
-<p class="max-w-xl mx-auto text-[#756D64] leading-7 mt-12">
-
+<p class="max-w-xl mx-auto text-[#A69A96] leading-8 mt-12 text-base font-light">
 I believe every project is an opportunity to learn something new,
 experiment with ideas and create something meaningful.
-
 </p>
 
 </div>
-
 </div>
-
 </section>
 
-
 <!-- CONTACT -->
-
 <section id="contact" class="py-28 md:py-40">
-
 <div class="max-w-7xl mx-auto px-6 lg:px-10">
 
-
 <div class="contact p-8 md:p-14 reveal">
-
-
 <div class="relative z-10 grid lg:grid-cols-[1fr_auto] gap-12 items-end">
 
-
 <div>
-
 <p class="small-label mb-8">
     06 — Let's Connect
 </p>
 
-
-<h2 class="font-serif text-6xl md:text-8xl leading-[.85]">
-
+<h2 class="font-serif text-6xl md:text-8xl leading-[.88] text-[#E9D3C2]">
 LET'S CREATE
 <br>
-
 SOMETHING
 <br>
-
-<span class="text-[#D98F78]">
+<span class="text-[#722D3B] italic">
 EXTRAORDINARY.
 </span>
-
 </h2>
 
-
-<p class="text-[#4A433B] max-w-lg leading-7 mt-9">
-
+<p class="text-[#A69A96] max-w-lg leading-8 mt-9 text-base font-light">
 I'm open to creative projects, website ideas,
 collaborations and new opportunities.
-
 </p>
-
 </div>
 
-
-<div class="flex flex-col gap-3">
-
-
+<div class="flex flex-col gap-3.5">
 <a
     href="mailto:whalerex350@gmail.com"
-    class="primary-btn contact-dark min-w-[230px]"
+    class="primary-btn min-w-[240px]"
 >
     Let's Work Together ↗
 </a>
-
 
 <a
     href="https://www.linkedin.com/in/dinesh-r-342681403"
     target="_blank"
     rel="noopener noreferrer"
-    class="secondary-btn min-w-[230px]"
+    class="secondary-btn min-w-[240px]"
 >
     LinkedIn ↗
 </a>
-
 
 <a
     href="https://github.com/vd2260434-maker"
     target="_blank"
     rel="noopener noreferrer"
-    class="secondary-btn min-w-[230px]"
+    class="secondary-btn min-w-[240px]"
 >
     GitHub ↗
 </a>
-
-
 </div>
 
 </div>
-
 </div>
 
-
-<div class="mt-14 pt-8 border-t border-[#E5DCD2]">
-
+<div class="mt-14 pt-8 border-t border-[#302526]">
 <a
     href="mailto:whalerex350@gmail.com"
-    class="font-display text-lg md:text-2xl text-[#756D64] hover:text-[#D98F78]"
+    class="font-serif text-lg md:text-2xl text-[#A69A96] hover:text-[#E9D3C2] transition"
 >
     whalerex350@gmail.com
 </a>
-
 </div>
 
 </div>
-
 </section>
-
 
 </main>
 
-
 <!-- FOOTER -->
-
-<footer class="py-10">
-
-<div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row justify-between gap-7">
-
+<footer class="py-12">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-7">
 
 <div>
-
 <div class="logo">
     Whalerex
 </div>
 
-<p class="text-[#756D64] text-sm mt-2">
+<p class="text-[#A69A96] text-xs font-mono uppercase tracking-wider mt-2">
     Creative Web Developer & Designer
 </p>
-
 </div>
 
-
-<div class="flex gap-6 text-sm">
-
-
+<div class="flex gap-7 text-xs font-mono uppercase tracking-widest">
 <a
     class="footer-link"
     href="https://github.com/vd2260434-maker"
@@ -1868,7 +1626,6 @@ collaborations and new opportunities.
 >
     GitHub
 </a>
-
 
 <a
     class="footer-link"
@@ -1879,26 +1636,20 @@ collaborations and new opportunities.
     LinkedIn
 </a>
 
-
 <a
     class="footer-link"
     href="mailto:whalerex350@gmail.com"
 >
     Email
 </a>
-
-
 </div>
 
 </div>
-
 </footer>
-
 
 <script>
 
 /* LOADER / OPENING ANIMATION */
-
 (function(){
     const loader = document.getElementById("loader");
     const barFill = document.getElementById("loaderBarFill");
@@ -1950,128 +1701,82 @@ collaborations and new opportunities.
     requestAnimationFrame(updateProgress);
 })();
 
-
-/* NAV */
-
+/* NAV SCROLL */
 const nav=document.getElementById("nav");
 
 window.addEventListener("scroll",()=>{
-
     nav.classList.toggle(
         "scrolled",
         window.scrollY>30
     );
-
 },{passive:true});
 
-
 /* MOBILE MENU */
-
 const menuBtn=document.getElementById("menuBtn");
 const mobileMenu=document.getElementById("mobileMenu");
 
 menuBtn.addEventListener("click",()=>{
-
     mobileMenu.classList.toggle("open");
-
 });
-
 
 document
 .querySelectorAll(".mobile-link")
 .forEach(link=>{
-
     link.addEventListener("click",()=>{
-
         mobileMenu.classList.remove("open");
-
     });
-
 });
 
-
 /* SCROLL REVEAL */
-
 const observer=new IntersectionObserver(
-
     entries=>{
-
         entries.forEach(entry=>{
-
             if(entry.isIntersecting){
-
                 entry.target.classList.add("show");
-
                 observer.unobserve(entry.target);
-
             }
-
         });
-
     },
-
     {
         threshold:.12
     }
-
 );
-
 
 document
 .querySelectorAll(".reveal")
 .forEach(el=>observer.observe(el));
 
-
 /* HERO PARALLAX */
-
-const heroVisual=
-document.getElementById("heroVisual");
+const heroVisual=document.getElementById("heroVisual");
 
 window.addEventListener("scroll",()=>{
-
     if(window.innerWidth<768) return;
-
     const y=window.scrollY;
-
     if(y<window.innerHeight){
-
-        heroVisual.style.transform=
-        `translateY(${y*.08}px)`;
-
+        heroVisual.style.transform=`translateY(${y*.08}px)`;
     }
-
 },{passive:true});
 
-
 /* WAFFLE HOUSE IMAGE PARALLAX */
-
-const waffleImage=
-document.getElementById("waffleImage");
+const waffleImage=document.getElementById("waffleImage");
 
 function waffleParallax(){
-
     if(!waffleImage) return;
-
-    const rect=
-    waffleImage.getBoundingClientRect();
+    const rect=waffleImage.getBoundingClientRect();
 
     if(
         rect.top < window.innerHeight &&
         rect.bottom > 0
     ){
-
         const progress=
         (window.innerHeight-rect.top)/
         (window.innerHeight+rect.height);
 
-        const movement=
-        (progress-.5)*45;
+        const movement=(progress-.5)*45;
 
         waffleImage.style.transform=
         `scale(1.08) translateY(${movement}px)`;
-
     }
-
 }
 
 window.addEventListener(
@@ -2082,74 +1787,47 @@ window.addEventListener(
 
 waffleParallax();
 
-
 /* PROJECT 3D EFFECT */
+const project=document.getElementById("waffleProject");
 
-const project=
-document.getElementById("waffleProject");
+if (project) {
+    project.addEventListener("mousemove",(e)=>{
+        if(window.innerWidth<768) return;
 
-project.addEventListener("mousemove",(e)=>{
+        const rect=project.getBoundingClientRect();
+        const x=(e.clientX-rect.left-rect.width/2)/(rect.width/2);
+        const y=(e.clientY-rect.top-rect.height/2)/(rect.height/2);
 
-    if(window.innerWidth<768) return;
+        project.style.transform=`
+        perspective(1400px)
+        rotateX(${-y*.7}deg)
+        rotateY(${x*.7}deg)
+        `;
+    });
 
-    const rect=
-    project.getBoundingClientRect();
-
-    const x=
-    (e.clientX-rect.left-rect.width/2)/
-    (rect.width/2);
-
-    const y=
-    (e.clientY-rect.top-rect.height/2)/
-    (rect.height/2);
-
-    project.style.transform=
-    `
-    perspective(1400px)
-    rotateX(${-y*.7}deg)
-    rotateY(${x*.7}deg)
-    `;
-
-});
-
-
-project.addEventListener("mouseleave",()=>{
-
-    project.style.transform="";
-
-});
-
+    project.addEventListener("mouseleave",()=>{
+        project.style.transform="";
+    });
+}
 
 /* SMOOTH ANCHOR */
-
 document
 .querySelectorAll('a[href^="#"]')
 .forEach(link=>{
-
     link.addEventListener("click",(e)=>{
-
         const target=
         document.querySelector(
             link.getAttribute("href")
         );
 
         if(target){
-
             e.preventDefault();
-
             window.scrollTo({
-
-                top:
-                target.offsetTop-70,
-
+                top:target.offsetTop-70,
                 behavior:"smooth"
-
             });
-
         }
-
     });
-
 });
 
 /* DYNAMIC FEATURED PROJECT SYNC */

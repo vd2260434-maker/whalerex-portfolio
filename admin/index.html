@@ -8,18 +8,28 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
-    --cream:#f8f2ea;
-    --cream2:#fffaf5;
-    --peach:#d98f78;
-    --peach-light:#f1d7cb;
-    --sage:#c8c9ad;
-    --dark:#29251f;
-    --muted:#756d64;
-    --border:#e4dcd3;
+    --bg-black:#100D0D;
+    --bg-burgundy:#260E12;
+    --accent-crimson:#722D3B;
+    --accent-crimson-hover:#8d3849;
+    --text-cream:#E9D3C2;
+    --text-muted:#A69A96;
+    --border-dark:#302526;
+    --border-subtle:rgba(166, 154, 150, 0.12);
+
+    /* Legacy compatibility mappings */
+    --cream:#100D0D;
+    --cream2:#171112;
+    --peach:#722D3B;
+    --peach-light:#260E12;
+    --sage:#260E12;
+    --dark:#E9D3C2;
+    --muted:#A69A96;
+    --border:#302526;
 }
 
 *{
@@ -28,47 +38,51 @@
 
 body{
     margin:0;
-    background:var(--cream);
-    color:var(--dark);
-    font-family:Inter,sans-serif;
+    background:var(--bg-black);
+    color:var(--text-cream);
+    font-family:'Inter',sans-serif;
     min-height:100vh;
 }
 
 .font-serif-display{
-    font-family:"DM Serif Display",serif;
+    font-family:'Playfair Display','DM Serif Display',serif;
+    color:var(--text-cream);
 }
 
 .font-display{
-    font-family:"Space Grotesk",sans-serif;
+    font-family:'Space Grotesk',sans-serif;
 }
 
 .glass{
-    background:rgba(255,255,255,0.78);
-    backdrop-filter:blur(16px);
-    border:1px solid var(--border);
+    background:rgba(38, 14, 18, 0.55);
+    backdrop-filter:blur(20px);
+    border:1px solid var(--border-dark);
 }
 
 .primary-btn{
-    background:var(--peach);
-    color:white;
+    background:var(--accent-crimson);
+    color:var(--text-cream);
+    border:1px solid rgba(233, 211, 194, 0.2);
     transition:all .25s ease;
 }
 
 .primary-btn:hover{
-    background:#c77d67;
+    background:var(--accent-crimson-hover);
     transform:translateY(-2px);
-    box-shadow:0 12px 25px rgba(217,143,120,0.3);
+    box-shadow:0 12px 25px rgba(114,45,59,0.4);
+    border-color:rgba(233, 211, 194, 0.4);
 }
 
 .secondary-btn{
-    background:rgba(255,255,255,0.7);
-    border:1px solid var(--border);
-    color:var(--dark);
+    background:rgba(38, 14, 18, 0.4);
+    border:1px solid var(--border-dark);
+    color:var(--text-cream);
     transition:all .25s ease;
 }
 
 .secondary-btn:hover{
-    background:var(--peach-light);
+    background:rgba(114, 45, 59, 0.25);
+    border-color:var(--accent-crimson);
     transform:translateY(-2px);
 }
 
@@ -77,10 +91,10 @@ body{
     inset:0;
     pointer-events:none;
     z-index:-1;
-    opacity:.3;
+    opacity:.15;
     background-image:
-        linear-gradient(#29251f0b 1px,transparent 1px),
-        linear-gradient(90deg,#29251f0b 1px,transparent 1px);
+        linear-gradient(rgba(233, 211, 194, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(233, 211, 194, 0.05) 1px, transparent 1px);
     background-size:60px 60px;
 }
 
@@ -91,40 +105,77 @@ body{
     padding:4px 10px;
     border-radius:999px;
     font-size:11px;
+    font-family:'Space Grotesk',sans-serif;
     font-weight:600;
 }
 
 .badge-unread{
-    background:#fde8e8;
-    color:#9b1c1c;
-    border:1px solid #f8b4b4;
+    background:rgba(114, 45, 59, 0.35);
+    color:#fca5a5;
+    border:1px solid #722D3B;
 }
 
 .badge-read{
-    background:#def7ec;
-    color:#03543f;
-    border:1px solid #bcf0da;
+    background:rgba(6, 78, 59, 0.35);
+    color:#6ee7b7;
+    border:1px solid #047857;
 }
 
 .badge-replied{
-    background:#e1effe;
-    color:#1e429f;
-    border:1px solid #b4c6fc;
+    background:rgba(30, 58, 138, 0.35);
+    color:#93c5fd;
+    border:1px solid #1d4ed8;
 }
 
 .tab-btn{
     transition:all .2s ease;
     border-radius:12px;
+    color:var(--text-muted);
+}
+
+.tab-btn:hover{
+    color:var(--text-cream);
 }
 
 .tab-btn.active{
-    background:var(--dark);
-    color:white;
+    background:var(--accent-crimson);
+    color:var(--text-cream);
+    box-shadow:0 8px 20px rgba(114,45,59,0.35);
 }
 
 /* Modal transition */
 .modal-backdrop{
     transition:opacity .25s ease;
+}
+
+/* Inputs and interactive elements dark mode overrides */
+input, select, textarea{
+    background:rgba(16, 13, 13, 0.9) !important;
+    border-color:var(--border-dark) !important;
+    color:var(--text-cream) !important;
+}
+
+input:focus, select:focus, textarea:focus{
+    border-color:var(--accent-crimson) !important;
+    outline:none !important;
+    box-shadow:0 0 0 2px rgba(114, 45, 59, 0.4) !important;
+}
+
+/* Text & border utility overrides */
+.text-zinc-900, .text-zinc-800, .text-zinc-700{
+    color:var(--text-cream) !important;
+}
+.text-zinc-600, .text-zinc-500, .text-\[\#756d64\]{
+    color:var(--text-muted) !important;
+}
+.border-\[\#e4dcd3\]{
+    border-color:var(--border-dark) !important;
+}
+.bg-white, .bg-white\/80, .bg-white\/70{
+    background-color:rgba(26, 14, 17, 0.8) !important;
+}
+.divide-\[\#e4dcd3\]\/60 > :not([hidden]) ~ :not([hidden]){
+    border-color:var(--border-dark) !important;
 }
 </style>
 </head>
