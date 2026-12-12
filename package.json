@@ -1,18 +1,24 @@
 {
   "name": "whalerex-portfolio",
-  "version": "1.0.0",
-  "description": "Dinesh / Whalerex Creative Portfolio & Admin Dashboard",
-  "main": "api/auth.js",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WHALEREX Freelance Web Development Portfolio & Private Admin Dashboard",
   "scripts": {
-    "start": "python server.py 3000",
-    "dev": "python server.py 3000"
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "build": "node scripts/verify-build.mjs"
   },
-  "keywords": [
-    "portfolio",
-    "creative-developer",
-    "whalerex",
-    "admin-dashboard"
-  ],
-  "author": "Dinesh",
-  "license": "MIT"
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^11.8.1"
+  }
 }

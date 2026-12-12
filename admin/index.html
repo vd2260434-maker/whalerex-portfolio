@@ -1,1607 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin Dashboard — Whalerex</title>
-
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root{
-    --bg-black:#100D0D;
-    --bg-burgundy:#260E12;
-    --accent-crimson:#722D3B;
-    --accent-crimson-hover:#8d3849;
-    --text-cream:#E9D3C2;
-    --text-muted:#A69A96;
-    --border-dark:#302526;
-    --border-subtle:rgba(166, 154, 150, 0.12);
-
-    /* Legacy compatibility mappings */
-    --cream:#100D0D;
-    --cream2:#171112;
-    --peach:#722D3B;
-    --peach-light:#260E12;
-    --sage:#260E12;
-    --dark:#E9D3C2;
-    --muted:#A69A96;
-    --border:#302526;
-}
-
-*{
-    box-sizing:border-box;
-}
-
-body{
-    margin:0;
-    background:var(--bg-black);
-    color:var(--text-cream);
-    font-family:'Inter',sans-serif;
-    min-height:100vh;
-}
-
-.font-serif-display{
-    font-family:'Playfair Display','DM Serif Display',serif;
-    color:var(--text-cream);
-}
-
-.font-display{
-    font-family:'Space Grotesk',sans-serif;
-}
-
-.glass{
-    background:rgba(38, 14, 18, 0.55);
-    backdrop-filter:blur(20px);
-    border:1px solid var(--border-dark);
-}
-
-.primary-btn{
-    background:var(--accent-crimson);
-    color:var(--text-cream);
-    border:1px solid rgba(233, 211, 194, 0.2);
-    transition:all .25s ease;
-}
-
-.primary-btn:hover{
-    background:var(--accent-crimson-hover);
-    transform:translateY(-2px);
-    box-shadow:0 12px 25px rgba(114,45,59,0.4);
-    border-color:rgba(233, 211, 194, 0.4);
-}
-
-.secondary-btn{
-    background:rgba(38, 14, 18, 0.4);
-    border:1px solid var(--border-dark);
-    color:var(--text-cream);
-    transition:all .25s ease;
-}
-
-.secondary-btn:hover{
-    background:rgba(114, 45, 59, 0.25);
-    border-color:var(--accent-crimson);
-    transform:translateY(-2px);
-}
-
-.grid-bg{
-    position:fixed;
-    inset:0;
-    pointer-events:none;
-    z-index:-1;
-    opacity:.15;
-    background-image:
-        linear-gradient(rgba(233, 211, 194, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(233, 211, 194, 0.05) 1px, transparent 1px);
-    background-size:60px 60px;
-}
-
-.badge{
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    padding:4px 10px;
-    border-radius:999px;
-    font-size:11px;
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:600;
-}
-
-.badge-unread{
-    background:rgba(114, 45, 59, 0.35);
-    color:#fca5a5;
-    border:1px solid #722D3B;
-}
-
-.badge-read{
-    background:rgba(6, 78, 59, 0.35);
-    color:#6ee7b7;
-    border:1px solid #047857;
-}
-
-.badge-replied{
-    background:rgba(30, 58, 138, 0.35);
-    color:#93c5fd;
-    border:1px solid #1d4ed8;
-}
-
-.tab-btn{
-    transition:all .2s ease;
-    border-radius:12px;
-    color:var(--text-muted);
-}
-
-.tab-btn:hover{
-    color:var(--text-cream);
-}
-
-.tab-btn.active{
-    background:var(--accent-crimson);
-    color:var(--text-cream);
-    box-shadow:0 8px 20px rgba(114,45,59,0.35);
-}
-
-/* Modal transition */
-.modal-backdrop{
-    transition:opacity .25s ease;
-}
-
-/* Inputs and interactive elements dark mode overrides */
-input, select, textarea{
-    background:rgba(16, 13, 13, 0.9) !important;
-    border-color:var(--border-dark) !important;
-    color:var(--text-cream) !important;
-}
-
-input:focus, select:focus, textarea:focus{
-    border-color:var(--accent-crimson) !important;
-    outline:none !important;
-    box-shadow:0 0 0 2px rgba(114, 45, 59, 0.4) !important;
-}
-
-/* Text & border utility overrides */
-.text-zinc-900, .text-zinc-800, .text-zinc-700{
-    color:var(--text-cream) !important;
-}
-.text-zinc-600, .text-zinc-500, .text-\[\#756d64\]{
-    color:var(--text-muted) !important;
-}
-.border-\[\#e4dcd3\]{
-    border-color:var(--border-dark) !important;
-}
-.bg-white, .bg-white\/80, .bg-white\/70{
-    background-color:rgba(26, 14, 17, 0.8) !important;
-}
-.divide-\[\#e4dcd3\]\/60 > :not([hidden]) ~ :not([hidden]){
-    border-color:var(--border-dark) !important;
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#050708" />
+  <title>WHALEREX — Private Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/admin/admin.css" />
 </head>
-<body class="antialiased selection:bg-[#f1d7cb]">
+<body>
+  <!-- Production Admin Authentication Gate (shown when auth is required & unauthenticated) -->
+  <div class="auth-gate" id="admin-auth-gate" hidden>
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <a href="/" class="brand-mark">
+          <span>WHALERE</span><span class="brand-x">X</span>
+          <span class="brand-badge">ADMIN</span>
+        </a>
+        <h1>Admin Sign In</h1>
+        <p>Enter your administrator credentials to manage WHALEREX projects and client enquiries.</p>
+      </div>
 
-<div class="grid-bg"></div>
-
-<!-- ==============================================
-     1. LOGIN SCREEN (Shown when not authenticated)
-     ============================================== -->
-<section id="loginSection" class="min-h-screen flex items-center justify-center p-4">
-    <div class="glass w-full max-w-md rounded-3xl p-8 sm:p-10 shadow-2xl relative overflow-hidden">
-        <!-- Ambient decorative blob -->
-        <div class="absolute -top-20 -right-20 w-48 h-48 rounded-full bg-[#d98f7820] blur-3xl pointer-events-none"></div>
-
-        <div class="text-center mb-8">
-            <a href="/" class="inline-block hover:opacity-80 transition mb-3">
-                <img src="/whalerex-logo.png" alt="Whalerex" class="h-10 mx-auto" onerror="this.outerHTML='<span class=\'font-serif-display text-3xl text-[#d98f78]\'>Whalerex</span>'" />
-            </a>
-            <h1 class="font-serif-display text-3xl text-zinc-900 mt-2">Admin Portal</h1>
-            <p class="text-xs tracking-widest text-[#756d64] uppercase mt-1">Protected Environment</p>
+      <form id="admin-login-form" class="project-form" novalidate>
+        <div class="field">
+          <label for="auth-username">Username</label>
+          <input type="text" id="auth-username" autocomplete="username" placeholder="Admin username" required />
         </div>
-
-        <div id="loginError" class="hidden mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
-            <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-            <span id="loginErrorText">Invalid credentials</span>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" autocomplete="current-password" placeholder="Admin password" required />
         </div>
-
-        <form id="loginForm" class="space-y-4" onsubmit="handleLogin(event)">
-            <div>
-                <label class="block text-xs font-semibold text-[#756d64] uppercase tracking-wider mb-1.5" for="username">Admin Username</label>
-                <input 
-                    type="text" 
-                    id="username" 
-                    required 
-                    autocomplete="username"
-                    placeholder="Enter username" 
-                    class="w-full px-4 py-3 rounded-xl border border-[#e4dcd3] bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d98f78] text-sm text-zinc-900 placeholder:text-zinc-400 transition"
-                />
-            </div>
-
-            <div>
-                <label class="block text-xs font-semibold text-[#756d64] uppercase tracking-wider mb-1.5" for="password">Password</label>
-                <input 
-                    type="password" 
-                    id="password" 
-                    required 
-                    autocomplete="current-password"
-                    placeholder="••••••••••••" 
-                    class="w-full px-4 py-3 rounded-xl border border-[#e4dcd3] bg-white/80 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#d98f78] text-sm text-zinc-900 placeholder:text-zinc-400 transition"
-                />
-            </div>
-
-            <button 
-                type="submit" 
-                id="loginBtn"
-                class="w-full py-3.5 rounded-full primary-btn font-semibold text-xs tracking-wider uppercase flex items-center justify-center gap-2 mt-6"
-            >
-                <span>Authenticate ↗</span>
-            </button>
-        </form>
-
-        <div class="mt-8 pt-6 border-t border-[#e4dcd3] flex items-center justify-between text-xs text-[#756d64]">
-            <a href="/" class="hover:text-zinc-900 transition flex items-center gap-1">
-                ← Return to Portfolio
-            </a>
-            <span class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                Vercel Serverless
-            </span>
-        </div>
+        <div class="admin-toast is-error" id="auth-error" hidden></div>
+        <button type="submit" class="btn-teal auth-submit-btn" id="auth-submit-btn">Sign In</button>
+      </form>
     </div>
-</section>
+  </div>
 
-<!-- ==============================================
-     2. PROTECTED ADMIN DASHBOARD (Shown when logged in)
-     ============================================== -->
-<div id="dashboardSection" class="hidden min-h-screen flex flex-col">
-    <!-- Top Navbar -->
-    <header class="glass sticky top-0 z-40 border-b border-[#e4dcd3]">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <div class="flex items-center gap-4">
-                <a href="/" target="_blank" title="View live portfolio" class="flex items-center gap-3">
-                    <img src="/whalerex-logo.png" alt="Whalerex" class="h-8" onerror="this.outerHTML='<span class=\'font-serif-display text-2xl text-[#d98f78]\'>Whalerex</span>'" />
-                </a>
-                <span class="hidden sm:inline-block text-xs uppercase px-2.5 py-1 rounded-md bg-[#d98f7820] text-[#d98f78] font-semibold tracking-wider">
-                    Admin Console
-                </span>
+  <div class="admin-shell" id="admin-shell" hidden>
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <a href="/admin" class="brand-mark">
+          <span>WHALERE</span><span class="brand-x">X</span>
+          <span class="brand-badge">ADMIN</span>
+        </a>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="sidebar-link is-active" data-view="overview">
+          <span class="nav-dot"></span>Overview
+        </button>
+        <button type="button" class="sidebar-link" data-view="all">
+          <span class="nav-dot"></span>All Projects
+        </button>
+        <button type="button" class="sidebar-link" data-view="add">
+          <span class="nav-dot"></span>Add New Project
+        </button>
+        <button type="button" class="sidebar-link" data-view="published">
+          <span class="nav-dot"></span>Published Projects
+        </button>
+        <button type="button" class="sidebar-link" data-view="drafts">
+          <span class="nav-dot"></span>Draft Projects
+        </button>
+        <button type="button" class="sidebar-link" data-view="enquiries">
+          <span class="nav-dot"></span>
+          <span>Enquiries</span>
+          <span class="nav-badge" id="nav-enquiries-badge" hidden>0</span>
+        </button>
+        <button type="button" class="sidebar-link" data-view="settings">
+          <span class="nav-dot"></span>Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="/" target="_blank" rel="noopener noreferrer" class="sidebar-external">
+          <span>View Public Website</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button type="button" class="btn-ghost sidebar-logout-btn" id="admin-logout-btn" hidden>
+          Sign Out
+        </button>
+        <div class="dev-mode-pill" id="admin-access-pill">
+          CHECKING ACCESS…
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open sidebar">
+            <span></span><span></span>
+          </button>
+          <div>
+            <span class="topbar-kicker">WHALEREX STUDIO CONTROL</span>
+            <h1 class="topbar-title" id="topbar-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="storage-indicator" id="storage-indicator">Checking storage…</span>
+          <button type="button" class="btn-teal" id="topbar-new-btn">+ Add Project</button>
+        </div>
+      </header>
+
+      <div class="admin-content">
+        <!-- Toast / Feedback Banner -->
+        <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="admin-view">
+          <div class="stats-grid">
+            <article class="glass-card stat-card">
+              <span class="stat-label">Total Projects</span>
+              <div class="stat-value" id="stat-total">0</div>
+            </article>
+            <article class="glass-card stat-card">
+              <span class="stat-label">Published Projects</span>
+              <div class="stat-value text-teal" id="stat-published">0</div>
+            </article>
+            <article class="glass-card stat-card">
+              <span class="stat-label">Draft Projects</span>
+              <div class="stat-value" id="stat-draft">0</div>
+            </article>
+            <article class="glass-card stat-card">
+              <span class="stat-label">Client Enquiries</span>
+              <div class="stat-value text-teal" id="stat-enquiries">0</div>
+              <small class="stat-sub" id="stat-enquiries-new">0 new</small>
+            </article>
+          </div>
+
+          <div class="glass-card section-card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-heading">Recent Database Records</h2>
+                <p class="card-sub">Live count and records synced directly with the public portfolio.</p>
+              </div>
+              <button type="button" class="btn-ghost" data-jump-view="all">Manage All Projects</button>
+            </div>
+            <div id="overview-recent-list" class="recent-list"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: PROJECTS LIST (ALL / PUBLISHED / DRAFTS) -->
+        <section id="view-projects" class="admin-view" hidden>
+          <div class="glass-card toolbar-card">
+            <div class="search-wrap">
+              <label for="project-search" class="sr-only">Search projects</label>
+              <input
+                type="search"
+                id="project-search"
+                placeholder="Search by project name, category, or slug..."
+              />
             </div>
 
-            <div class="flex items-center gap-3">
-                <a 
-                    href="/" 
-                    target="_blank" 
-                    class="secondary-btn hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold"
-                >
-                    <span>Live Site ↗</span>
-                </a>
+            <div class="filter-pills" role="group" aria-label="Filter projects">
+              <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+              <button type="button" class="filter-pill" data-filter="published">Published</button>
+              <button type="button" class="filter-pill" data-filter="draft">Draft</button>
+              <button type="button" class="filter-pill" data-filter="featured">Featured</button>
+            </div>
+          </div>
 
-                <div class="h-6 w-px bg-[#e4dcd3] hidden sm:block"></div>
+          <div id="admin-projects-list" class="admin-projects-list"></div>
+        </section>
 
-                <div class="flex items-center gap-2">
-                    <span class="text-xs text-[#756d64] hidden md:inline" id="userBadge">Admin</span>
-                    <button 
-                        onclick="handleLogout()" 
-                        class="secondary-btn px-4 py-2 rounded-full text-xs font-semibold text-red-700 hover:bg-red-50 hover:border-red-200"
-                        title="Sign out of admin session"
-                    >
-                        Logout
+        <!-- VIEW 3: ADD / EDIT PROJECT FORM -->
+        <section id="view-form" class="admin-view" hidden>
+          <div class="glass-card form-card">
+            <div class="card-header-row">
+              <div>
+                <h2 class="card-heading" id="form-heading">Add New Project</h2>
+                <p class="card-sub">Upload assets and save as draft or publish directly to your public website.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="form-cancel-top">Cancel</button>
+            </div>
+
+            <form id="project-form" class="project-form" novalidate>
+              <input type="hidden" id="field-id" />
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="field-title">1. Project Name <span class="req">*</span></label>
+                  <input type="text" id="field-title" placeholder="e.g., Studio Portfolio Redesign" required />
+                </div>
+
+                <div class="field">
+                  <label for="field-slug">2. Project Slug <span class="req">*</span></label>
+                  <input type="text" id="field-slug" placeholder="e.g., studio-portfolio-redesign" required />
+                  <small class="field-hint">Unique URL identifier (lowercase letters, numbers, hyphens).</small>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="field-short-desc">3. Short Description <span class="req">*</span></label>
+                <textarea id="field-short-desc" rows="2" placeholder="Concise summary displayed on project cards." required></textarea>
+              </div>
+
+              <div class="field">
+                <label for="field-full-desc">4. Full Project Description <span class="req">*</span></label>
+                <textarea id="field-full-desc" rows="5" placeholder="Detailed overview shown in the Project Details view." required></textarea>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="field-category">5. Project Category <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="field-category"
+                    list="category-suggestions"
+                    placeholder="Select or type category"
+                    required
+                  />
+                  <datalist id="category-suggestions">
+                    <option value="Personal Portfolio Website"></option>
+                    <option value="Business Website"></option>
+                    <option value="Academy &amp; Educational Website"></option>
+                    <option value="E-commerce Website"></option>
+                    <option value="Admin Dashboard &amp; Management System"></option>
+                    <option value="Custom Web Application"></option>
+                  </datalist>
+                </div>
+
+                <div class="field">
+                  <label for="field-completion-date">11. Project Completion Date (Optional)</label>
+                  <input type="date" id="field-completion-date" />
+                </div>
+              </div>
+
+              <!-- 6. Optional Thumbnail Upload + Automatic Homepage Screenshot -->
+              <div class="field">
+                <label for="field-thumb-file">6. Project Thumbnail Image (Optional)</label>
+                <div class="upload-box">
+                  <div class="upload-actions-row">
+                    <input type="file" id="field-thumb-file" accept="image/*" />
+                    <button type="button" class="btn-mini" id="capture-screenshot-btn" hidden>
+                      Capture Homepage Screenshot
                     </button>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Main Content Area -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <!-- Navigation Tabs -->
-        <div class="flex flex-wrap gap-2 border-b border-[#e4dcd3] pb-4 mb-8">
-            <button onclick="switchTab('inquiries')" id="tabBtn-inquiries" class="tab-btn active px-4 py-2.5 text-xs font-semibold tracking-wide uppercase flex items-center gap-2">
-                <span>Inquiries & Messages</span>
-                <span id="unreadBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] bg-[#d98f78] text-white">0</span>
-            </button>
-            <button onclick="switchTab('projects')" id="tabBtn-projects" class="tab-btn px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-[#756d64] hover:text-zinc-900">
-                <span>Featured Project & Data</span>
-            </button>
-            <button onclick="switchTab('settings')" id="tabBtn-settings" class="tab-btn px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-[#756d64] hover:text-zinc-900">
-                <span>Site Availability & Contact</span>
-            </button>
-            <button onclick="switchTab('security')" id="tabBtn-security" class="tab-btn px-4 py-2.5 text-xs font-semibold tracking-wide uppercase text-[#756d64] hover:text-zinc-900">
-                <span>Vercel & Environment</span>
-            </button>
-        </div>
-
-        <!-- Notification Toast -->
-        <div id="toast" class="hidden fixed bottom-6 right-6 z-50 glass px-5 py-3 rounded-2xl shadow-xl border border-[#d98f78] flex items-center gap-3 transition-all duration-300">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-            <span id="toastMsg" class="text-xs font-semibold text-zinc-900">Saved successfully</span>
-        </div>
-
-        <!-- ==============================================
-             TAB 1: INQUIRIES & MESSAGES
-             ============================================== -->
-        <section id="tab-inquiries" class="space-y-6">
-            <!-- Summary stats -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div class="glass p-5 rounded-2xl">
-                    <p class="text-[10px] font-semibold uppercase tracking-wider text-[#756d64]">Total Inquiries</p>
-                    <h3 class="font-serif-display text-3xl mt-1 text-zinc-900" id="statTotalMsg">0</h3>
-                </div>
-                <div class="glass p-5 rounded-2xl">
-                    <p class="text-[10px] font-semibold uppercase tracking-wider text-[#756d64]">Unread Messages</p>
-                    <h3 class="font-serif-display text-3xl mt-1 text-[#d98f78]" id="statUnreadMsg">0</h3>
-                </div>
-                <div class="glass p-5 rounded-2xl flex items-center justify-between">
-                    <div>
-                        <p class="text-[10px] font-semibold uppercase tracking-wider text-[#756d64]">Test Pipeline</p>
-                        <p class="text-xs text-zinc-600 mt-1">Simulate live inquiry</p>
+                  </div>
+                  <div class="upload-meta" id="thumb-upload-meta">
+                    <span class="upload-spinner" id="thumb-spinner" hidden aria-hidden="true"></span>
+                    <span id="thumb-upload-status">
+                      Optional — enter a Live Website URL below to automatically capture a homepage screenshot, or upload an image manually.
+                    </span>
+                  </div>
+                  <div class="thumb-error-box" id="thumb-error-box" hidden>
+                    <p id="thumb-error-text"></p>
+                    <button type="button" class="btn-mini" id="retry-screenshot-btn">Retry Screenshot</button>
+                  </div>
+                  <div class="thumb-preview-wrap" id="thumb-preview-wrap" hidden>
+                    <img id="thumb-preview-img" src="" alt="Thumbnail preview" />
+                    <div class="thumb-preview-actions">
+                      <button type="button" class="btn-mini" id="regen-screenshot-btn" hidden>Regenerate Screenshot</button>
+                      <button type="button" class="btn-danger-sm" id="remove-thumb-btn">Remove</button>
                     </div>
-                    <button onclick="openTestModal()" class="primary-btn px-3.5 py-2 rounded-full text-xs font-semibold">
-                        + New Test
-                    </button>
+                  </div>
                 </div>
-            </div>
+                <input type="hidden" id="field-thumb-url" />
+              </div>
 
-            <!-- Messages Table / List -->
-            <div class="glass rounded-3xl overflow-hidden shadow-sm">
-                <div class="p-6 border-b border-[#e4dcd3] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="font-serif-display text-2xl text-zinc-900">Incoming Contact Inquiries</h2>
-                        <p class="text-xs text-[#756d64] mt-0.5">Real submissions from portfolio visitors</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <select id="filterStatus" onchange="renderMessages()" class="px-3 py-1.5 rounded-xl border border-[#e4dcd3] bg-white text-xs text-zinc-700">
-                            <option value="all">All Statuses</option>
-                            <option value="unread">Unread Only</option>
-                            <option value="read">Read</option>
-                            <option value="replied">Replied</option>
-                        </select>
-                        <button onclick="fetchMessages()" class="secondary-btn px-3 py-1.5 rounded-xl text-xs" title="Refresh">
-                            ↻ Refresh
-                        </button>
-                    </div>
+              <!-- 7. Additional Gallery Images Upload -->
+              <div class="field">
+                <label for="field-gallery-files">7. Additional Project Images (Optional)</label>
+                <div class="upload-box">
+                  <input type="file" id="field-gallery-files" accept="image/*" multiple />
+                  <div class="upload-meta">
+                    <span id="gallery-upload-status">Select one or more additional screenshots.</span>
+                  </div>
+                  <div class="gallery-preview-grid" id="gallery-preview-grid"></div>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="field-live-url">8. Live Website URL (Optional)</label>
+                  <input type="url" id="field-live-url" placeholder="https://example.com" />
                 </div>
 
-                <div id="messagesContainer" class="divide-y divide-[#e4dcd3]/60">
-                    <!-- Populated dynamically via JS -->
+                <div class="field">
+                  <label for="field-github-url">9. GitHub Repository URL (Optional)</label>
+                  <input type="url" id="field-github-url" placeholder="https://github.com/username/repo" />
                 </div>
-            </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="field-technologies">10. Technologies Used (Optional)</label>
+                  <input type="text" id="field-technologies" placeholder="e.g., HTML, CSS, JavaScript, React" />
+                  <small class="field-hint">Separate multiple technologies with commas.</small>
+                </div>
+
+                <div class="field">
+                  <label for="field-order">Display Order</label>
+                  <input type="number" id="field-order" value="0" min="0" step="1" />
+                </div>
+              </div>
+
+              <div class="form-grid-2 form-toggles">
+                <label class="toggle-card" for="field-featured">
+                  <input type="checkbox" id="field-featured" />
+                  <span>
+                    <strong>12. Featured Project Toggle</strong>
+                    <small>Prioritize and highlight this project on the portfolio.</small>
+                  </span>
+                </label>
+
+                <div class="field">
+                  <label for="field-status">13. Project Status</label>
+                  <select id="field-status">
+                    <option value="draft">Draft (Hidden from public website)</option>
+                    <option value="published">Published (Visible on public website)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-footer-actions">
+                <button type="button" class="btn-ghost" id="save-draft-btn">Save Draft</button>
+                <button type="button" class="btn-teal" id="publish-project-btn">Publish Project</button>
+                <button type="button" class="btn-ghost btn-cancel" id="cancel-form-btn">Cancel</button>
+              </div>
+            </form>
+          </div>
         </section>
 
-        <!-- ==============================================
-             TAB 2: FEATURED PROJECT & DATA
-             ============================================== -->
-        <section id="tab-projects" class="hidden space-y-6">
-            <div class="glass rounded-3xl p-6 sm:p-8">
-                <!-- Header -->
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b border-[#e4dcd3] pb-4 mb-6 gap-4">
-                    <div>
-                        <div class="flex items-center gap-2.5 flex-wrap">
-                            <h2 class="font-serif-display text-2xl text-zinc-900">Featured Project & Data</h2>
-                            <span id="projectCountBadge" class="badge badge-read text-xs font-mono">1 Project</span>
-                        </div>
-                        <p class="text-xs text-[#756d64] mt-0.5">Manage all projects in your portfolio catalog and choose which project is featured</p>
-                    </div>
-                    <div class="flex items-center gap-2.5 flex-wrap">
-                        <a id="projectPreviewLink" href="https://waffle-house-sigma.vercel.app/" target="_blank" class="primary-btn px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5">
-                            <span>Visit Featured Live ↗</span>
-                        </a>
-                        <button type="button" onclick="openNewProjectForm()" class="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#d98f78] text-white hover:bg-[#c67c65] transition-all flex items-center gap-1.5 shadow-sm">
-                            <span class="text-base font-bold leading-none">+</span>
-                            <span>New Project</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Projects Catalog Grid -->
-                <div class="mb-8">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-[#756d64]">Project Catalog</h3>
-                        <span class="text-[11px] text-[#756d64]">Click "★ Set as Featured" to update the live portfolio</span>
-                    </div>
-                    <div id="projectsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                        <!-- Populated by JavaScript -->
-                    </div>
-                </div>
-
-                <!-- Project Editor Form Card -->
-                <div id="projectEditorCard" class="border border-[#e4dcd3] rounded-2xl p-5 sm:p-6 bg-white/70 backdrop-blur-sm shadow-sm transition-all">
-                    <div class="flex items-center justify-between border-b border-[#e4dcd3]/60 pb-3 mb-5">
-                        <div>
-                            <h3 id="formModeTitle" class="font-serif-display text-lg text-zinc-900 flex items-center gap-2">
-                                <span>Edit Featured Project</span>
-                                <span id="editingProjectBadge" class="badge badge-read text-[10px] font-sans">Waffle House</span>
-                            </h3>
-                            <p id="formModeSubtitle" class="text-xs text-[#756d64]">Edit the project data displayed on the portfolio</p>
-                        </div>
-                        <button type="button" id="cancelEditHeaderBtn" onclick="resetToFeaturedProject()" class="text-xs text-[#756d64] hover:text-[#29251f] underline hidden">
-                            Cancel & Return
-                        </button>
-                    </div>
-
-                    <form id="projectForm" onsubmit="handleProjectUpdate(event)" class="space-y-5">
-                        <input type="hidden" id="projId" value="proj_waffle_house" />
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5" for="projTitle">Project Title</label>
-                                <input type="text" id="projTitle" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm focus:outline-none focus:border-[#d98f78] transition-colors" value="Waffle House" placeholder="e.g. Waffle House" required />
-                            </div>
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5" for="projTagline">Category / Tagline</label>
-                                <input type="text" id="projTagline" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm focus:outline-none focus:border-[#d98f78] transition-colors" value="Artisanal Belgian Liege Boutique" placeholder="e.g. Artisanal Belgian Liege Boutique" required />
-                            </div>
-                        </div>
-
-                        <div class="grid sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5" for="projUrl">Live Production URL</label>
-                                <input type="url" id="projUrl" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm font-mono text-xs focus:outline-none focus:border-[#d98f78] transition-colors" value="https://waffle-house-sigma.vercel.app/" placeholder="https://..." required />
-                            </div>
-                            <div>
-                                <div class="flex items-center justify-between mb-1.5">
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64]" for="projImage">Project Image / Thumbnail</label>
-                                    <div id="imageActions" class="flex items-center gap-2 text-[11px]">
-                                        <button type="button" onclick="document.getElementById('projFileInput').click()" class="text-[#722D3B] hover:underline font-medium">Replace</button>
-                                        <span class="text-[#302526]">•</span>
-                                        <button type="button" onclick="removeSelectedImage()" class="text-red-400 hover:underline">Remove</button>
-                                    </div>
-                                </div>
-
-                                <!-- Hidden native file picker for direct device/gallery upload -->
-                                <input type="file" id="projFileInput" accept="image/png,image/jpeg,image/jpg,image/webp" class="hidden" onchange="handleProjectImageUpload(event)" />
-
-                                <div class="flex items-center gap-2">
-                                    <input type="text" id="projImage" oninput="updateImagePreview()" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm font-mono text-xs focus:outline-none focus:border-[#d98f78] transition-colors" value="73136.png" placeholder="73136.png, image URL or uploaded file" />
-                                    <button type="button" id="uploadImageBtn" onclick="document.getElementById('projFileInput').click()" class="secondary-btn px-3.5 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 hover:border-[#722D3B] cursor-pointer" title="Upload from mobile gallery, device storage, or computer files">
-                                        <span>📁</span>
-                                        <span>Upload Image</span>
-                                    </button>
-                                    <div class="w-10 h-10 rounded-lg overflow-hidden border border-[#e4dcd3] bg-zinc-100 flex-shrink-0 flex items-center justify-center">
-                                        <img id="projImagePreview" src="73136.png" alt="Preview" class="w-full h-full object-cover" onerror="this.src='whalerex-logo.png'" />
-                                    </div>
-                                </div>
-
-                                <div class="flex items-center justify-between gap-2 mt-1.5 flex-wrap">
-                                    <div class="flex items-center gap-2">
-                                        <span class="text-[10px] text-[#756d64]">Quick pick:</span>
-                                        <button type="button" onclick="setProjectImagePreset('73136.png')" class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">73136.png</button>
-                                        <button type="button" onclick="setProjectImagePreset('whalerex-logo.png')" class="text-[10px] px-2 py-0.5 rounded bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition">Logo</button>
-                                    </div>
-                                    <div id="imageUploadStatus" class="hidden text-[11px] text-[#A69A96] flex items-center gap-1.5">
-                                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                        <span id="imageUploadStatusText">Image ready</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5" for="projDesc">Project Description</label>
-                            <textarea id="projDesc" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm focus:outline-none focus:border-[#d98f78] transition-colors" placeholder="A creative web project built using Antigravity...">A creative web project built using Antigravity. The website provides an interactive experience where visitors can explore the website and place orders.</textarea>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200/70 flex items-center justify-between gap-3">
-                            <div class="flex items-center gap-2.5">
-                                <input type="checkbox" id="projIsFeatured" class="w-4 h-4 rounded text-[#d98f78] focus:ring-0 cursor-pointer" checked />
-                                <label for="projIsFeatured" class="text-xs font-medium text-zinc-800 cursor-pointer">
-                                    Display as <span class="font-semibold text-zinc-900">Featured Project</span> on portfolio homepage
-                                </label>
-                            </div>
-                            <span class="text-[11px] text-amber-700 hidden sm:inline">★ Featured project will appear in main hero section</span>
-                        </div>
-
-                        <!-- Button Controls Section -->
-                        <div class="pt-2 flex flex-col items-end gap-3">
-                            <!-- Current "Save Project Changes" button -->
-                            <button type="submit" id="saveProjectBtn" class="primary-btn w-full sm:w-auto px-7 py-3 rounded-full text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2">
-                                <span id="saveProjectBtnText">Save Project Changes</span>
-                            </button>
-
-                            <!-- DIRECTLY BELOW "Save Project Changes" button: Clear "+ Add New Project" button -->
-                            <div class="w-full pt-4 border-t border-[#e4dcd3]/60 flex items-center justify-between flex-wrap gap-3">
-                                <button type="button" id="addNewProjectBtn" onclick="openNewProjectForm()" class="w-full sm:w-auto px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider border-2 border-[#29251f] text-[#29251f] hover:bg-[#29251f] hover:text-[#f8f2ea] transition-all flex items-center justify-center gap-2 shadow-sm font-sans">
-                                    <span class="text-base font-bold leading-none">+</span>
-                                    <span>Add New Project</span>
-                                </button>
-                                <button type="button" id="cancelProjectBtn" onclick="resetToFeaturedProject()" class="text-xs text-[#756d64] hover:text-[#29251f] underline hidden">
-                                    Cancel & Return to Featured Project
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
+        <!-- VIEW 4: CLIENT ENQUIRIES -->
+        <section id="view-enquiries" class="admin-view" hidden>
+          <div class="glass-card toolbar-card">
+            <div class="search-wrap">
+              <label for="enquiry-search" class="sr-only">Search enquiries</label>
+              <input
+                type="search"
+                id="enquiry-search"
+                placeholder="Search by client name, email, or project type..."
+              />
             </div>
+
+            <div class="filter-pills" role="group" aria-label="Filter enquiries by status">
+              <button type="button" class="filter-pill enquiry-filter-pill is-active" data-enquiry-filter="all">All</button>
+              <button type="button" class="filter-pill enquiry-filter-pill" data-enquiry-filter="new">New</button>
+              <button type="button" class="filter-pill enquiry-filter-pill" data-enquiry-filter="contacted">Contacted</button>
+              <button type="button" class="filter-pill enquiry-filter-pill" data-enquiry-filter="in_progress">In Progress</button>
+              <button type="button" class="filter-pill enquiry-filter-pill" data-enquiry-filter="completed">Completed</button>
+            </div>
+          </div>
+
+          <div id="admin-enquiries-list" class="admin-projects-list"></div>
         </section>
 
-        <!-- ==============================================
-             TAB 3: SITE AVAILABILITY & CONTACT
-             ============================================== -->
-        <section id="tab-settings" class="hidden space-y-6">
-            <div class="glass rounded-3xl p-6 sm:p-8">
-                <div class="border-b border-[#e4dcd3] pb-4 mb-6">
-                    <h2 class="font-serif-display text-2xl text-zinc-900">Portfolio Contact & Availability</h2>
-                    <p class="text-xs text-[#756d64]">Update contact coordinates and status banner</p>
-                </div>
+        <!-- VIEW 5: SETTINGS & SECURITY STATUS -->
+        <section id="view-settings" class="admin-view" hidden>
+          <div class="glass-card section-card">
+            <h2 class="card-heading">Database, Storage &amp; Security Mode</h2>
+            <p class="card-sub">Live runtime inspection of the WHALEREX backend connection.</p>
 
-                <form id="settingsForm" onsubmit="handleSettingsUpdate(event)" class="space-y-5">
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5">Status Banner / Availability</label>
-                        <input type="text" id="setAvailability" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm" value="Available for Freelance & Projects — Tamil Nadu, India" required />
-                    </div>
+            <div class="settings-grid" id="settings-info-grid"></div>
 
-                    <div class="grid sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5">Public Email</label>
-                            <input type="email" id="setEmail" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm" value="whalerex350@gmail.com" required />
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5">LinkedIn Profile</label>
-                            <input type="url" id="setLinkedin" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm" value="https://www.linkedin.com/in/dinesh-r-342681403" />
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#756d64] mb-1.5">GitHub Profile</label>
-                        <input type="url" id="setGithub" class="w-full px-4 py-2.5 rounded-xl border border-[#e4dcd3] bg-white text-sm" value="https://github.com/vd2260434-maker" />
-                    </div>
-
-                    <div class="pt-4 flex justify-end">
-                        <button type="submit" class="primary-btn px-6 py-3 rounded-full text-xs font-semibold uppercase tracking-wider">
-                            Save Site Settings
-                        </button>
-                    </div>
-                </form>
+            <div class="security-warning">
+              <h3>Temporary Development Access Notice</h3>
+              <p>
+                <code>/admin</code> currently allows direct access without a username or password for local development convenience.
+                Before deploying this site to production:
+              </p>
+              <ul>
+                <li>Enable real server-side authentication (session cookies, JWT, or Supabase Auth) protecting <code>/admin</code> and all <code>/api/admin/*</code> routes.</li>
+                <li>Never put <code>SUPABASE_SERVICE_ROLE_KEY</code> or database secrets in client-side browser code.</li>
+                <li>Configure <code>whalerex-homepage/.env</code> and run <code>whalerex-homepage/supabase/schema.sql</code> if using Supabase cloud storage and PostgreSQL.</li>
+              </ul>
             </div>
+          </div>
         </section>
-
-        <!-- ==============================================
-             TAB 4: VERCEL & ENVIRONMENT
-             ============================================== -->
-        <section id="tab-security" class="hidden space-y-6">
-            <div class="glass rounded-3xl p-6 sm:p-8">
-                <div class="border-b border-[#e4dcd3] pb-4 mb-6">
-                    <h2 class="font-serif-display text-2xl text-zinc-900">Vercel Deployment & Security</h2>
-                    <p class="text-xs text-[#756d64]">Environment variables configuration guide</p>
-                </div>
-
-                <div class="space-y-6">
-                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
-                        <p class="font-semibold mb-1">🔐 Secure Environment Variables Checklist</p>
-                        <p>Configure these variables inside your <strong>Vercel Project Dashboard → Settings → Environment Variables</strong>:</p>
-                    </div>
-
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-left text-xs">
-                            <thead class="border-b border-[#e4dcd3] text-[#756d64] uppercase font-semibold">
-                                <tr>
-                                    <th class="py-3 px-4">Variable</th>
-                                    <th class="py-3 px-4">Purpose</th>
-                                    <th class="py-3 px-4">Default Fallback</th>
-                                    <th class="py-3 px-4">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-[#e4dcd3]/60">
-                                <tr>
-                                    <td class="py-3 px-4 font-mono font-semibold">ADMIN_USERNAME</td>
-                                    <td class="py-3 px-4">Admin login username</td>
-                                    <td class="py-3 px-4 font-mono text-zinc-500">Configured in Vercel</td>
-                                    <td class="py-3 px-4"><span class="badge badge-read">Protected</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3 px-4 font-mono font-semibold">ADMIN_PASSWORD</td>
-                                    <td class="py-3 px-4">Admin login password</td>
-                                    <td class="py-3 px-4 font-mono text-zinc-500">••••••••••••</td>
-                                    <td class="py-3 px-4"><span class="badge badge-read">Protected</span></td>
-                                </tr>
-                                <tr>
-                                    <td class="py-3 px-4 font-mono font-semibold">JWT_SECRET</td>
-                                    <td class="py-3 px-4">Cryptographic token signing key</td>
-                                    <td class="py-3 px-4 font-mono text-zinc-500">••••••••••••</td>
-                                    <td class="py-3 px-4"><span class="badge badge-read">Protected</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <div class="p-5 rounded-2xl bg-zinc-900 text-white text-xs space-y-2">
-                        <p class="font-semibold text-zinc-200">🚀 How to Deploy to Vercel in 1-Click:</p>
-                        <ol class="list-decimal list-inside space-y-1.5 text-zinc-400">
-                            <li>Open <a href="https://vercel.com/new" target="_blank" class="text-[#d98f78] underline">vercel.com/new</a> in your browser.</li>
-                            <li>Import your repository (or drag & drop your project directory).</li>
-                            <li>In the project settings, add the environment variables above.</li>
-                            <li>Click <strong>Deploy</strong>. Vercel automatically deploys your static portfolio and serverless admin APIs without any build commands.</li>
-                        </ol>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-</div>
-
-<!-- ==============================================
-     MESSAGE DETAIL MODAL
-     ============================================== -->
-<div id="msgModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-    <div class="glass w-full max-w-lg rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-4">
-        <div class="flex items-start justify-between border-b border-[#e4dcd3] pb-3">
-            <div>
-                <span id="modalStatusBadge" class="badge badge-unread mb-2">Unread</span>
-                <h3 id="modalSubject" class="font-serif-display text-xl text-zinc-900">Subject</h3>
-                <p id="modalFrom" class="text-xs text-[#756d64] mt-0.5">From Name &lt;email@example.com&gt;</p>
-            </div>
-            <button onclick="closeMsgModal()" class="text-zinc-400 hover:text-zinc-700 text-xl font-bold">×</button>
-        </div>
-
-        <div class="py-2">
-            <p class="text-xs text-[#756d64] mb-1">Message Body:</p>
-            <div id="modalBody" class="p-4 rounded-xl bg-white/90 border border-[#e4dcd3] text-sm text-zinc-800 whitespace-pre-wrap leading-relaxed max-h-60 overflow-y-auto"></div>
-        </div>
-
-        <div class="flex items-center justify-between pt-3 border-t border-[#e4dcd3]">
-            <button id="modalReplyBtn" class="primary-btn px-4 py-2 rounded-full text-xs font-semibold">Reply via Email ↗</button>
-            <div class="flex gap-2">
-                <button id="modalToggleReadBtn" class="secondary-btn px-3 py-2 rounded-xl text-xs font-semibold">Toggle Read</button>
-                <button id="modalDeleteBtn" class="secondary-btn px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50">Delete</button>
-            </div>
-        </div>
+      </div>
     </div>
-</div>
+  </div>
 
-<!-- ==============================================
-     TEST INQUIRY MODAL (Send live test message)
-     ============================================== -->
-<div id="testModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm">
-    <div class="glass w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl relative space-y-4">
-        <div class="flex items-center justify-between border-b border-[#e4dcd3] pb-3">
-            <h3 class="font-serif-display text-xl text-zinc-900">Send Test Inquiry</h3>
-            <button onclick="closeTestModal()" class="text-zinc-400 hover:text-zinc-700 text-xl font-bold">×</button>
+  <!-- Full Enquiry Detail Modal -->
+  <div class="confirm-modal" id="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-modal-title" hidden>
+    <div class="confirm-backdrop" data-close-enquiry-modal></div>
+    <div class="glass-card confirm-dialog enquiry-detail-dialog">
+      <div class="card-header-row">
+        <div>
+          <span class="topbar-kicker" id="enquiry-modal-date">ENQUIRY</span>
+          <h3 id="enquiry-modal-title"></h3>
         </div>
+        <button type="button" class="sidebar-close-btn" id="close-enquiry-modal-btn" aria-label="Close enquiry">✕</button>
+      </div>
 
-        <form id="testMsgForm" onsubmit="submitTestMessage(event)" class="space-y-3">
-            <div>
-                <label class="block text-xs font-semibold text-[#756d64]">Sender Name</label>
-                <input type="text" id="testName" required class="w-full px-3 py-2 rounded-xl border border-[#e4dcd3] bg-white text-xs" value="Test Client" />
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-[#756d64]">Email</label>
-                <input type="email" id="testEmail" required class="w-full px-3 py-2 rounded-xl border border-[#e4dcd3] bg-white text-xs" value="client@example.com" />
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-[#756d64]">Subject</label>
-                <input type="text" id="testSubject" required class="w-full px-3 py-2 rounded-xl border border-[#e4dcd3] bg-white text-xs" value="Project Collaboration Inquiry" />
-            </div>
-            <div>
-                <label class="block text-xs font-semibold text-[#756d64]">Message</label>
-                <textarea id="testBody" rows="3" required class="w-full px-3 py-2 rounded-xl border border-[#e4dcd3] bg-white text-xs">Hi Dinesh, I love your portfolio and would like to discuss building an interactive web application for our brand.</textarea>
-            </div>
-            <div class="pt-2 flex justify-end gap-2">
-                <button type="button" onclick="closeTestModal()" class="secondary-btn px-4 py-2 rounded-full text-xs">Cancel</button>
-                <button type="submit" class="primary-btn px-4 py-2 rounded-full text-xs font-semibold">Send Test Message</button>
-            </div>
-        </form>
+      <div class="enquiry-modal-meta">
+        <div>
+          <span class="stat-label">Email</span>
+          <p><a id="enquiry-modal-email" class="text-teal" href="#"></a></p>
+        </div>
+        <div>
+          <span class="stat-label">Mobile Number</span>
+          <div class="modal-mobile-row">
+            <p id="enquiry-modal-mobile" class="mobile-number-text"></p>
+            <button type="button" class="btn-mini" id="copy-enquiry-mobile-btn" hidden>Copy</button>
+          </div>
+        </div>
+        <div>
+          <span class="stat-label">Project Type</span>
+          <p id="enquiry-modal-type"></p>
+        </div>
+        <div>
+          <span class="stat-label">Email Notification</span>
+          <p id="enquiry-modal-notify"></p>
+        </div>
+      </div>
+
+      <div class="enquiry-modal-body">
+        <span class="stat-label">Project Description</span>
+        <p id="enquiry-modal-desc" class="enquiry-full-desc"></p>
+      </div>
+
+      <div id="enquiry-modal-attachment-wrap" class="enquiry-attachment-box" hidden>
+        <span class="stat-label">Attachment</span>
+        <div id="enquiry-modal-attachment-preview"></div>
+      </div>
+
+      <div class="enquiry-modal-footer">
+        <div class="field enquiry-status-control">
+          <label for="enquiry-modal-status">Status</label>
+          <select id="enquiry-modal-status">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="confirm-actions">
+          <button type="button" class="btn-danger" id="enquiry-modal-delete-btn">Delete</button>
+          <button type="button" class="btn-ghost" data-close-enquiry-modal>Close</button>
+        </div>
+      </div>
     </div>
-</div>
-
-<script>
-let currentToken = localStorage.getItem('whalerex_admin_token') || null;
-let allMessages = [];
-let activeMessage = null;
-
-// ==============================================
-// AUTHENTICATION CHECK ON LOAD
-// ==============================================
-async function initAuth() {
-    if (!currentToken) {
-        showLoginView();
-        return;
-    }
-
-    try {
-        const res = await fetch('/api/auth', {
-            headers: { 'Authorization': 'Bearer ' + currentToken }
-        });
-
-        if (res.ok) {
-            const data = await res.json();
-            if (data.authenticated) {
-                showDashboardView(data.user);
-                return;
-            }
-        }
-    } catch (err) {
-        console.warn('Authentication verification error:', err);
-    }
-
-    // Token invalid
-    localStorage.removeItem('whalerex_admin_token');
-    currentToken = null;
-    showLoginView();
-}
-
-function showLoginView() {
-    document.getElementById('loginSection').classList.remove('hidden');
-    document.getElementById('dashboardSection').classList.add('hidden');
-}
-
-function showDashboardView(user) {
-    document.getElementById('loginSection').classList.add('hidden');
-    document.getElementById('dashboardSection').classList.remove('hidden');
-    if (user && user.username) {
-        document.getElementById('userBadge').textContent = 'Admin (' + user.username + ')';
-    }
-    fetchMessages();
-    fetchSettings();
-}
-
-// ==============================================
-// LOGIN HANDLER
-// ==============================================
-async function handleLogin(e) {
-    e.preventDefault();
-    const btn = document.getElementById('loginBtn');
-    const errBox = document.getElementById('loginError');
-    const errText = document.getElementById('loginErrorText');
-    const u = document.getElementById('username').value.trim();
-    const p = document.getElementById('password').value;
-
-    btn.disabled = true;
-    btn.innerHTML = '<span>Verifying...</span>';
-    errBox.classList.add('hidden');
-
-    try {
-        const res = await fetch('/api/login', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ username: u, password: p })
-        });
-
-        const data = await res.json();
-
-        if (res.ok && data.success && data.token) {
-            currentToken = data.token;
-            localStorage.setItem('whalerex_admin_token', data.token);
-            showToast('Authenticated successfully');
-            showDashboardView(data.user);
-        } else {
-            errText.textContent = data.error || 'Invalid credentials. Please verify environment settings.';
-            errBox.classList.remove('hidden');
-        }
-    } catch (err) {
-        errText.textContent = 'Unable to connect to authentication service. Please check network connection.';
-        errBox.classList.remove('hidden');
-    } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<span>Authenticate ↗</span>';
-    }
-}
-
-// ==============================================
-// LOGOUT HANDLER
-// ==============================================
-async function handleLogout() {
-    try {
-        await fetch('/api/logout', { method: 'POST' });
-    } catch (e) {}
-
-    localStorage.removeItem('whalerex_admin_token');
-    currentToken = null;
-    showToast('Logged out');
-    showLoginView();
-}
-
-// ==============================================
-// TABS SWITCHER
-// ==============================================
-function switchTab(tabName) {
-    const tabs = ['inquiries', 'projects', 'settings', 'security'];
-    tabs.forEach(t => {
-        const sec = document.getElementById('tab-' + t);
-        const btn = document.getElementById('tabBtn-' + t);
-        if (t === tabName) {
-            sec.classList.remove('hidden');
-            btn.classList.add('active');
-            btn.classList.remove('text-[#756d64]');
-        } else {
-            sec.classList.add('hidden');
-            btn.classList.remove('active');
-            btn.classList.add('text-[#756d64]');
-        }
-    });
-}
-
-// ==============================================
-// MESSAGES MANAGEMENT
-// ==============================================
-async function fetchMessages() {
-    try {
-        const res = await fetch('/api/messages', {
-            headers: { 'Authorization': 'Bearer ' + currentToken }
-        });
-        if (res.ok) {
-            const data = await res.json();
-            allMessages = data.messages || [];
-        } else {
-            // Local fallback
-            const local = localStorage.getItem('whalerex_local_messages');
-            allMessages = local ? JSON.parse(local) : [];
-        }
-    } catch (e) {
-        const local = localStorage.getItem('whalerex_local_messages');
-        allMessages = local ? JSON.parse(local) : [];
-    }
-    renderMessages();
-}
-
-function renderMessages() {
-    const container = document.getElementById('messagesContainer');
-    const filter = document.getElementById('filterStatus').value;
-
-    let filtered = allMessages;
-    if (filter !== 'all') {
-        filtered = allMessages.filter(m => m.status === filter);
-    }
-
-    // Stats
-    const totalCount = allMessages.length;
-    const unreadCount = allMessages.filter(m => m.status === 'unread').length;
-    document.getElementById('statTotalMsg').textContent = totalCount;
-    document.getElementById('statUnreadMsg').textContent = unreadCount;
-
-    const unreadBadge = document.getElementById('unreadBadge');
-    if (unreadCount > 0) {
-        unreadBadge.textContent = unreadCount;
-        unreadBadge.classList.remove('hidden');
-    } else {
-        unreadBadge.classList.add('hidden');
-    }
-
-    if (filtered.length === 0) {
-        container.innerHTML = `
-            <div class="py-16 text-center text-[#756d64]">
-                <p class="text-3xl mb-2">✉</p>
-                <p class="font-serif-display text-lg text-zinc-800">No Inquiries Found</p>
-                <p class="text-xs max-w-sm mx-auto mt-1">Real messages submitted from the portfolio will appear here. No fake data.</p>
-                <button onclick="openTestModal()" class="mt-4 primary-btn px-4 py-2 rounded-full text-xs font-semibold">
-                    Submit a Test Message
-                </button>
-            </div>
-        `;
-        return;
-    }
-
-    container.innerHTML = filtered.map(msg => {
-        const dateStr = new Date(msg.createdAt).toLocaleDateString(undefined, {
-            month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
-        });
-        const badgeClass = msg.status === 'unread' ? 'badge-unread' : (msg.status === 'replied' ? 'badge-replied' : 'badge-read');
-
-        return `
-            <div class="p-5 hover:bg-white/60 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer" onclick="openMsgModal('${msg.id}')">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-2">
-                        <span class="badge ${badgeClass} uppercase">${msg.status}</span>
-                        <span class="font-semibold text-sm text-zinc-900">${escapeHtml(msg.name)}</span>
-                        <span class="text-xs text-[#756d64] hidden md:inline">&lt;${escapeHtml(msg.email)}&gt;</span>
-                    </div>
-                    <p class="text-xs font-medium text-zinc-700">${escapeHtml(msg.subject)}</p>
-                    <p class="text-xs text-[#756d64] line-clamp-1">${escapeHtml(msg.message)}</p>
-                </div>
-                <div class="flex items-center justify-between sm:justify-end gap-3 text-xs text-[#756d64]">
-                    <span>${dateStr}</span>
-                    <button class="secondary-btn px-3 py-1 rounded-lg text-xs" onclick="event.stopPropagation(); openMsgModal('${msg.id}')">View</button>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-function openMsgModal(id) {
-    const msg = allMessages.find(m => m.id === id);
-    if (!msg) return;
-    activeMessage = msg;
-
-    document.getElementById('modalSubject').textContent = msg.subject;
-    document.getElementById('modalFrom').textContent = `${msg.name} <${msg.email}> • ${new Date(msg.createdAt).toLocaleString()}`;
-    document.getElementById('modalBody').textContent = msg.message;
-
-    const badge = document.getElementById('modalStatusBadge');
-    badge.textContent = msg.status.toUpperCase();
-    badge.className = 'badge ' + (msg.status === 'unread' ? 'badge-unread' : (msg.status === 'replied' ? 'badge-replied' : 'badge-read')) + ' mb-2';
-
-    document.getElementById('modalReplyBtn').onclick = () => {
-        window.location.href = `mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}`;
-        updateMessageStatus(msg.id, 'replied');
-    };
-
-    document.getElementById('modalToggleReadBtn').onclick = () => {
-        const newStatus = msg.status === 'unread' ? 'read' : 'unread';
-        updateMessageStatus(msg.id, newStatus);
-    };
-
-    document.getElementById('modalDeleteBtn').onclick = () => {
-        if (confirm('Delete this inquiry?')) {
-            deleteMessage(msg.id);
-        }
-    };
-
-    // Auto mark unread as read
-    if (msg.status === 'unread') {
-        updateMessageStatus(msg.id, 'read');
-    }
-
-    document.getElementById('msgModal').classList.remove('hidden');
-}
-
-function closeMsgModal() {
-    document.getElementById('msgModal').classList.add('hidden');
-    activeMessage = null;
-}
-
-async function updateMessageStatus(id, newStatus) {
-    try {
-        await fetch('/api/messages', {
-            method: 'PATCH',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + currentToken
-            },
-            body: JSON.stringify({ id, status: newStatus })
-        });
-    } catch (e) {}
-
-    // Update in local cache
-    const item = allMessages.find(m => m.id === id);
-    if (item) item.status = newStatus;
-    localStorage.setItem('whalerex_local_messages', JSON.stringify(allMessages));
-    renderMessages();
-    if (activeMessage && activeMessage.id === id) {
-        const badge = document.getElementById('modalStatusBadge');
-        badge.textContent = newStatus.toUpperCase();
-        badge.className = 'badge ' + (newStatus === 'unread' ? 'badge-unread' : (newStatus === 'replied' ? 'badge-replied' : 'badge-read')) + ' mb-2';
-    }
-}
-
-async function deleteMessage(id) {
-    try {
-        await fetch('/api/messages?id=' + id, {
-            method: 'DELETE',
-            headers: { 'Authorization': 'Bearer ' + currentToken }
-        });
-    } catch (e) {}
-
-    allMessages = allMessages.filter(m => m.id !== id);
-    localStorage.setItem('whalerex_local_messages', JSON.stringify(allMessages));
-    closeMsgModal();
-    renderMessages();
-    showToast('Inquiry deleted');
-}
-
-// Test message modal
-function openTestModal() {
-    document.getElementById('testModal').classList.remove('hidden');
-}
-
-function closeTestModal() {
-    document.getElementById('testModal').classList.add('hidden');
-}
-
-async function submitTestMessage(e) {
-    e.preventDefault();
-    const payload = {
-        name: document.getElementById('testName').value,
-        email: document.getElementById('testEmail').value,
-        subject: document.getElementById('testSubject').value,
-        message: document.getElementById('testBody').value
-    };
-
-    try {
-        const res = await fetch('/api/messages', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-            showToast('Test message submitted');
-            closeTestModal();
-            fetchMessages();
-            return;
-        }
-    } catch (e) {}
-
-    // Local fallback
-    const newMsg = {
-        id: 'msg_' + Date.now(),
-        ...payload,
-        status: 'unread',
-        createdAt: new Date().toISOString()
-    };
-    allMessages.unshift(newMsg);
-    localStorage.setItem('whalerex_local_messages', JSON.stringify(allMessages));
-    closeTestModal();
-    renderMessages();
-    showToast('Test message recorded');
-}
-
-// ==============================================
-// SETTINGS & MULTI-PROJECT MANAGEMENT
-// ==============================================
-const DEFAULT_PROJECT = {
-    id: 'proj_waffle_house',
-    title: 'Waffle House',
-    tagline: 'Artisanal Belgian Liege Boutique',
-    category: 'Featured Web Project',
-    description: 'A creative web project built using Antigravity. The website provides an interactive experience where visitors can explore the website and place orders.',
-    liveUrl: 'https://waffle-house-sigma.vercel.app/',
-    image: '73136.png',
-    isFeatured: true
-};
-
-let allProjects = [DEFAULT_PROJECT];
-let editingProjectId = 'proj_waffle_house';
-
-function escapeHtml(str) {
-    if (!str) return '';
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
-
-function updateImagePreview() {
-    const val = document.getElementById('projImage').value.trim();
-    const preview = document.getElementById('projImagePreview');
-    if (preview) {
-        preview.src = val || '73136.png';
-    }
-}
-
-function setProjectImagePreset(val) {
-    document.getElementById('projImage').value = val;
-    updateImagePreview();
-    const statusEl = document.getElementById('imageUploadStatus');
-    if (statusEl) statusEl.classList.add('hidden');
-}
-
-function removeSelectedImage() {
-    document.getElementById('projImage').value = '73136.png';
-    updateImagePreview();
-    const statusEl = document.getElementById('imageUploadStatus');
-    if (statusEl) statusEl.classList.add('hidden');
-    showToast('Image reset to default');
-}
-
-function processAndOptimizeImage(file, maxDimension = 1600, quality = 0.85) {
-    return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const img = new Image();
-            img.onload = function() {
-                let width = img.width;
-                let height = img.height;
-
-                if (width > maxDimension || height > maxDimension) {
-                    if (width > height) {
-                        height = Math.round((height * maxDimension) / width);
-                        width = maxDimension;
-                    } else {
-                        width = Math.round((width * maxDimension) / height);
-                        height = maxDimension;
-                    }
-                }
-
-                const canvas = document.createElement('canvas');
-                canvas.width = width;
-                canvas.height = height;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, width, height);
-
-                const outputFormat = (file.type === 'image/png') ? 'image/png' : 'image/jpeg';
-                const optimizedDataUrl = canvas.toDataURL(outputFormat, quality);
-                resolve(optimizedDataUrl);
-            };
-            img.onerror = () => reject(new Error('Failed to parse image format'));
-            img.src = e.target.result;
-        };
-        reader.onerror = () => reject(new Error('Failed to read file from storage'));
-        reader.readAsDataURL(file);
-    });
-}
-
-async function handleProjectImageUpload(event) {
-    const file = event.target.files && event.target.files[0];
-    if (!file) return;
-
-    const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-    if (!validTypes.includes(file.type.toLowerCase())) {
-        alert('Please select a valid image file (JPG, JPEG, PNG, or WEBP).');
-        event.target.value = '';
-        return;
-    }
-
-    const statusEl = document.getElementById('imageUploadStatus');
-    const statusText = document.getElementById('imageUploadStatusText');
-    if (statusEl && statusText) {
-        statusEl.classList.remove('hidden');
-        statusText.textContent = `Optimizing ${file.name}...`;
-    }
-
-    try {
-        const optimizedDataUrl = await processAndOptimizeImage(file, 1600, 0.85);
-
-        let finalUrl = optimizedDataUrl;
-        try {
-            const uploadRes = await fetch('/api/upload', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer ' + currentToken
-                },
-                body: JSON.stringify({
-                    filename: file.name,
-                    contentType: file.type,
-                    data: optimizedDataUrl
-                })
-            });
-            if (uploadRes.ok) {
-                const json = await uploadRes.json();
-                if (json.url) {
-                    finalUrl = json.url;
-                }
-            }
-        } catch (uploadErr) {
-            console.warn('Direct upload endpoint fallback to optimized Data URI:', uploadErr);
-        }
-
-        document.getElementById('projImage').value = finalUrl;
-        updateImagePreview();
-
-        if (statusText) {
-            statusText.textContent = `✓ ${file.name} ready (${Math.round(file.size / 1024)} KB)`;
-        }
-        showToast('Image uploaded successfully');
-    } catch (err) {
-        console.error('Image processing failed:', err);
-        alert('Image processing failed: ' + err.message);
-        if (statusEl) statusEl.classList.add('hidden');
-    } finally {
-        event.target.value = '';
-    }
-}
-
-function renderProjectsList() {
-    const container = document.getElementById('projectsList');
-    const badge = document.getElementById('projectCountBadge');
-    if (!container) return;
-
-    if (badge) {
-        badge.textContent = allProjects.length + (allProjects.length === 1 ? ' Project' : ' Projects');
-    }
-
-    if (allProjects.length === 0) {
-        container.innerHTML = `
-            <div class="col-span-full py-8 text-center text-[#756d64] text-xs">
-                No projects found. Click <strong>+ Add New Project</strong> below to create your first project.
-            </div>
-        `;
-        return;
-    }
-
-    container.innerHTML = allProjects.map(p => {
-        const isFeatured = Boolean(p.isFeatured);
-        const isCurrentlyEditing = editingProjectId === p.id;
-        const img = p.image || '73136.png';
-
-        return `
-            <div class="relative rounded-2xl p-4 transition-all duration-200 ${isFeatured ? 'bg-amber-50/70 border-2 border-amber-300 shadow-sm' : 'bg-white/80 border border-[#e4dcd3] hover:border-zinc-400'} ${isCurrentlyEditing ? 'ring-2 ring-[#d98f78]' : ''}">
-                <div class="flex items-start gap-3 mb-3">
-                    <div class="w-14 h-14 rounded-xl overflow-hidden bg-zinc-100 border border-[#e4dcd3] flex-shrink-0 flex items-center justify-center">
-                        <img src="${escapeHtml(img)}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover" onerror="this.src='whalerex-logo.png'" />
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <h4 class="font-semibold text-sm text-zinc-900 truncate" title="${escapeHtml(p.title)}">${escapeHtml(p.title)}</h4>
-                            ${isFeatured ? '<span class="badge text-[10px] px-2 py-0.5 bg-amber-100 text-amber-900 border border-amber-300 font-semibold inline-flex items-center gap-1"><span>★</span> Featured</span>' : ''}
-                        </div>
-                        <p class="text-xs text-[#756d64] truncate mt-0.5" title="${escapeHtml(p.tagline || p.category || '')}">${escapeHtml(p.tagline || p.category || 'Web Project')}</p>
-                        ${p.liveUrl ? `<a href="${escapeHtml(p.liveUrl)}" target="_blank" class="text-[11px] text-[#d98f78] hover:underline font-mono truncate block mt-0.5">Visit Live ↗</a>` : ''}
-                    </div>
-                </div>
-
-                <div class="pt-3 border-t border-[#e4dcd3]/60 flex items-center justify-between gap-2 flex-wrap">
-                    <div>
-                        ${isFeatured ? `
-                            <span class="text-[11px] font-semibold text-amber-800 flex items-center gap-1">
-                                <span>★</span> Active on Homepage
-                            </span>
-                        ` : `
-                            <button type="button" onclick="setAsFeaturedProject('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded-full text-[11px] font-medium border border-[#e4dcd3] bg-white hover:bg-amber-50 hover:border-amber-400 text-zinc-700 transition flex items-center gap-1">
-                                <span>☆</span> Set as Featured
-                            </button>
-                        `}
-                    </div>
-                    <div class="flex items-center gap-1.5">
-                        <button type="button" onclick="editProject('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition flex items-center gap-1 border border-transparent hover:border-[#e4dcd3]">
-                            <span>✏</span> Edit
-                        </button>
-                        <button type="button" onclick="deleteProject('${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-xs font-medium text-red-600 hover:bg-red-50 transition flex items-center gap-1" title="Delete Project">
-                            <span>🗑</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-function openNewProjectForm() {
-    editingProjectId = null;
-    document.getElementById('projId').value = '';
-    document.getElementById('projTitle').value = '';
-    document.getElementById('projTagline').value = '';
-    document.getElementById('projUrl').value = '';
-    document.getElementById('projDesc').value = '';
-    document.getElementById('projImage').value = '73136.png';
-    document.getElementById('projIsFeatured').checked = allProjects.length === 0;
-
-    document.getElementById('formModeTitle').innerHTML = '<span>✨ Add New Project</span>';
-    document.getElementById('formModeSubtitle').textContent = 'Create a new project and add it to your portfolio catalog';
-    const badge = document.getElementById('editingProjectBadge');
-    if (badge) badge.classList.add('hidden');
-
-    document.getElementById('saveProjectBtnText').textContent = '+ Create & Save Project';
-    document.getElementById('cancelProjectBtn').classList.remove('hidden');
-    document.getElementById('cancelEditHeaderBtn').classList.remove('hidden');
-
-    updateImagePreview();
-    renderProjectsList();
-
-    const editorCard = document.getElementById('projectEditorCard');
-    if (editorCard) {
-        editorCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-    setTimeout(() => {
-        document.getElementById('projTitle').focus();
-    }, 200);
-}
-
-function editProject(id) {
-    const p = allProjects.find(item => item.id === id);
-    if (!p) return;
-
-    editingProjectId = p.id;
-    document.getElementById('projId').value = p.id;
-    document.getElementById('projTitle').value = p.title || '';
-    document.getElementById('projTagline').value = p.tagline || p.category || '';
-    document.getElementById('projUrl').value = p.liveUrl || '';
-    document.getElementById('projDesc').value = p.description || '';
-    document.getElementById('projImage').value = p.image || '73136.png';
-    document.getElementById('projIsFeatured').checked = Boolean(p.isFeatured);
-
-    document.getElementById('formModeTitle').innerHTML = `
-        <span>Edit Project</span>
-        <span id="editingProjectBadge" class="badge badge-read text-[10px] font-sans">${escapeHtml(p.title)}</span>
-    `;
-    document.getElementById('formModeSubtitle').textContent = 'Modify project details or toggle featured status';
-
-    document.getElementById('saveProjectBtnText').textContent = 'Save Project Changes';
-    document.getElementById('cancelProjectBtn').classList.remove('hidden');
-    document.getElementById('cancelEditHeaderBtn').classList.remove('hidden');
-
-    updateImagePreview();
-    renderProjectsList();
-
-    const editorCard = document.getElementById('projectEditorCard');
-    if (editorCard) {
-        editorCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-}
-
-function resetToFeaturedProject() {
-    const featured = allProjects.find(p => p.isFeatured) || allProjects[0] || DEFAULT_PROJECT;
-    editProject(featured.id);
-    document.getElementById('formModeTitle').innerHTML = `
-        <span>Edit Featured Project</span>
-        <span id="editingProjectBadge" class="badge badge-read text-[10px] font-sans">${escapeHtml(featured.title)}</span>
-    `;
-    document.getElementById('formModeSubtitle').textContent = 'Edit the project data displayed on the portfolio';
-    document.getElementById('cancelProjectBtn').classList.add('hidden');
-    document.getElementById('cancelEditHeaderBtn').classList.add('hidden');
-}
-
-async function setAsFeaturedProject(id) {
-    allProjects = allProjects.map(p => ({
-        ...p,
-        isFeatured: p.id === id
-    }));
-
-    const featured = allProjects.find(p => p.id === id);
-    if (!featured) return;
-
-    const previewLink = document.getElementById('projectPreviewLink');
-    if (previewLink && featured.liveUrl) {
-        previewLink.href = featured.liveUrl;
-    }
-
-    renderProjectsList();
-    if (editingProjectId === id) {
-        document.getElementById('projIsFeatured').checked = true;
-    }
-
-    // Persist to server
-    try {
-        await fetch('/api/settings', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + currentToken
-            },
-            body: JSON.stringify({
-                projects: allProjects,
-                featuredProject: featured,
-                featuredProjectId: id
-            })
-        });
-    } catch (e) {
-        console.warn('Persisting locally:', e);
-    }
-
-    localStorage.setItem('whalerex_local_projects', JSON.stringify(allProjects));
-    showToast(`"${featured.title}" set as Featured Project`);
-}
-
-async function deleteProject(id) {
-    const p = allProjects.find(item => item.id === id);
-    if (!p) return;
-
-    if (allProjects.length <= 1) {
-        showToast('Cannot delete the only project in catalog');
-        return;
-    }
-
-    if (!confirm(`Are you sure you want to delete "${p.title}"?`)) {
-        return;
-    }
-
-    const wasFeatured = Boolean(p.isFeatured);
-    allProjects = allProjects.filter(item => item.id !== id);
-
-    if (wasFeatured && allProjects.length > 0) {
-        allProjects[0].isFeatured = true;
-    }
-
-    const currentFeatured = allProjects.find(item => item.isFeatured) || allProjects[0];
-    const previewLink = document.getElementById('projectPreviewLink');
-    if (previewLink && currentFeatured && currentFeatured.liveUrl) {
-        previewLink.href = currentFeatured.liveUrl;
-    }
-
-    // Persist to server
-    try {
-        await fetch('/api/settings', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + currentToken
-            },
-            body: JSON.stringify({
-                projects: allProjects,
-                featuredProject: currentFeatured,
-                featuredProjectId: currentFeatured.id
-            })
-        });
-    } catch (e) {
-        console.warn('Persisting locally:', e);
-    }
-
-    localStorage.setItem('whalerex_local_projects', JSON.stringify(allProjects));
-    showToast(`Project "${p.title}" deleted`);
-
-    if (editingProjectId === id) {
-        resetToFeaturedProject();
-    } else {
-        renderProjectsList();
-    }
-}
-
-async function fetchSettings() {
-    try {
-        const res = await fetch('/api/settings');
-        if (res.ok) {
-            const data = await res.json();
-            const s = data.settings || {};
-
-            if (Array.isArray(s.projects) && s.projects.length > 0) {
-                allProjects = s.projects;
-            } else if (s.featuredProject) {
-                allProjects = [{ ...s.featuredProject, id: s.featuredProject.id || 'proj_waffle_house', isFeatured: true }];
-            }
-
-            const activeFeatured = allProjects.find(p => p.isFeatured) || allProjects[0];
-            if (activeFeatured) {
-                document.getElementById('projTitle').value = activeFeatured.title || '';
-                document.getElementById('projTagline').value = activeFeatured.tagline || activeFeatured.category || '';
-                document.getElementById('projUrl').value = activeFeatured.liveUrl || '';
-                document.getElementById('projDesc').value = activeFeatured.description || '';
-                document.getElementById('projImage').value = activeFeatured.image || '73136.png';
-                document.getElementById('projIsFeatured').checked = true;
-                editingProjectId = activeFeatured.id;
-
-                const previewLink = document.getElementById('projectPreviewLink');
-                if (previewLink && activeFeatured.liveUrl) {
-                    previewLink.href = activeFeatured.liveUrl;
-                }
-            }
-
-            if (s.availability) {
-                document.getElementById('setAvailability').value = s.availability;
-            }
-            if (s.contactEmail) {
-                document.getElementById('setEmail').value = s.contactEmail;
-            }
-            if (s.socialLinks) {
-                if (s.socialLinks.linkedin) document.getElementById('setLinkedin').value = s.socialLinks.linkedin;
-                if (s.socialLinks.github) document.getElementById('setGithub').value = s.socialLinks.github;
-            }
-
-            updateImagePreview();
-            renderProjectsList();
-            return;
-        }
-    } catch (e) {}
-
-    // Fallback if offline
-    renderProjectsList();
-    updateImagePreview();
-}
-
-async function handleProjectUpdate(e) {
-    e.preventDefault();
-
-    const titleVal = document.getElementById('projTitle').value.trim();
-    const taglineVal = document.getElementById('projTagline').value.trim();
-    const urlVal = document.getElementById('projUrl').value.trim();
-    const descVal = document.getElementById('projDesc').value.trim();
-    const imageVal = document.getElementById('projImage').value.trim() || '73136.png';
-    const isFeaturedVal = document.getElementById('projIsFeatured').checked;
-
-    if (!titleVal || !taglineVal || !urlVal) {
-        showToast('Please fill in title, category/tagline, and URL');
-        return;
-    }
-
-    let targetId = editingProjectId;
-    const isNew = !targetId;
-
-    if (isNew) {
-        targetId = 'proj_' + Date.now();
-        const newProject = {
-            id: targetId,
-            title: titleVal,
-            tagline: taglineVal,
-            category: taglineVal,
-            liveUrl: urlVal,
-            description: descVal,
-            image: imageVal,
-            isFeatured: isFeaturedVal || allProjects.length === 0
-        };
-
-        if (newProject.isFeatured) {
-            allProjects = allProjects.map(p => ({ ...p, isFeatured: false }));
-        }
-        allProjects.push(newProject);
-        editingProjectId = targetId;
-    } else {
-        allProjects = allProjects.map(p => {
-            if (p.id === targetId) {
-                return {
-                    ...p,
-                    title: titleVal,
-                    tagline: taglineVal,
-                    category: taglineVal,
-                    liveUrl: urlVal,
-                    description: descVal,
-                    image: imageVal,
-                    isFeatured: isFeaturedVal
-                };
-            }
-            return isFeaturedVal ? { ...p, isFeatured: false } : p;
-        });
-    }
-
-    // Ensure at least one project is featured
-    if (!allProjects.some(p => p.isFeatured)) {
-        allProjects[0].isFeatured = true;
-    }
-
-    const currentFeatured = allProjects.find(p => p.isFeatured) || allProjects[0];
-    const previewLink = document.getElementById('projectPreviewLink');
-    if (previewLink && currentFeatured.liveUrl) {
-        previewLink.href = currentFeatured.liveUrl;
-    }
-
-    const payload = {
-        projects: allProjects,
-        featuredProject: currentFeatured,
-        featuredProjectId: currentFeatured.id
-    };
-
-    try {
-        const res = await fetch('/api/settings', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + currentToken
-            },
-            body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-            showToast(isNew ? 'New project added successfully' : 'Project updated successfully');
-            localStorage.setItem('whalerex_local_projects', JSON.stringify(allProjects));
-            editProject(targetId);
-            return;
-        }
-    } catch (e) {
-        console.warn('API error, saving locally:', e);
-    }
-
-    localStorage.setItem('whalerex_local_projects', JSON.stringify(allProjects));
-    showToast(isNew ? 'New project added (local mode)' : 'Project saved (local mode)');
-    editProject(targetId);
-}
-
-async function handleSettingsUpdate(e) {
-    e.preventDefault();
-    const payload = {
-        availability: document.getElementById('setAvailability').value,
-        contactEmail: document.getElementById('setEmail').value,
-        socialLinks: {
-            linkedin: document.getElementById('setLinkedin').value,
-            github: document.getElementById('setGithub').value
-        }
-    };
-
-    try {
-        const res = await fetch('/api/settings', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + currentToken
-            },
-            body: JSON.stringify(payload)
-        });
-        if (res.ok) {
-            showToast('Availability & contact updated');
-            return;
-        }
-    } catch (e) {}
-    showToast('Settings saved locally');
-}
-
-// Toast notification helper
-function showToast(msg) {
-    const toast = document.getElementById('toast');
-    const toastMsg = document.getElementById('toastMsg');
-    toastMsg.textContent = msg;
-    toast.classList.remove('hidden');
-    setTimeout(() => {
-        toast.classList.add('hidden');
-    }, 3000);
-}
-
-function escapeHtml(str) {
-    if (!str) return '';
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
-
-// Start auth check
-window.addEventListener('DOMContentLoaded', initAuth);
-</script>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="confirm-modal" id="delete-modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="confirm-backdrop" data-close-delete></div>
+    <div class="glass-card confirm-dialog">
+      <h3 id="delete-modal-title">Delete Project?</h3>
+      <p id="delete-modal-message">This action permanently removes the project from the database.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-ghost" data-close-delete>Cancel</button>
+        <button type="button" class="btn-danger" id="confirm-delete-btn">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js" defer></script>
 </body>
 </html>
