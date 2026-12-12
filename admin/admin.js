@@ -1194,7 +1194,7 @@
       }
       allProjects = [];
       allEnquiries = [];
-      closeSidebar();
+      setSidebarOpen(false);
       closeEnquiryModal();
       showAuthGate("Signed out securely.", false);
     });
