@@ -36,12 +36,16 @@ const IS_PRODUCTION = IS_VERCEL || process.env.NODE_ENV === "production";
 // Admin authentication configuration (server-side only; never expose in frontend)
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || "").trim();
 const ADMIN_PASSWORD = (process.env.ADMIN_PASSWORD || "").trim();
+const ADMIN_PASSWORD_HASH = (process.env.ADMIN_PASSWORD_HASH || "").trim();
 const ADMIN_SESSION_SECRET = (process.env.ADMIN_SESSION_SECRET || process.env.JWT_SECRET || "").trim();
-const AUTH_CREDENTIALS_SET = Boolean(ADMIN_USERNAME && ADMIN_PASSWORD);
+const AUTH_CREDENTIALS_SET = Boolean(ADMIN_USERNAME && (ADMIN_PASSWORD_HASH || ADMIN_PASSWORD));
 const AUTH_REQUIRED = IS_PRODUCTION || AUTH_CREDENTIALS_SET;
 const ADMIN_ACCESS_MODE = AUTH_REQUIRED ? "protected" : "temporary_dev_open";
 const SESSION_COOKIE_NAME = "whalerex_admin_session";
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+const LOGIN_RATE_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_RATE_MAX_ATTEMPTS = 12;
+const loginAttemptsByIp = new Map();
 
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").trim();
 const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
@@ -1248,6 +1252,43 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
+function verifyAdminPassword(plainPassword) {
+  const candidate = String(plainPassword || "");
+  if (!candidate) return false;
+  if (ADMIN_PASSWORD_HASH && ADMIN_PASSWORD_HASH.startsWith("scrypt$")) {
+    const parts = ADMIN_PASSWORD_HASH.split("$");
+    if (parts.length !== 3) return false;
+    const [, saltHex, expectedHex] = parts;
+    try {
+      const expectedBuf = Buffer.from(expectedHex, "hex");
+      const actualBuf = crypto.scryptSync(candidate, saltHex, expectedBuf.length);
+      return expectedBuf.length > 0 && crypto.timingSafeEqual(actualBuf, expectedBuf);
+    } catch {
+      return false;
+    }
+  }
+  return Boolean(ADMIN_PASSWORD) && safeEqual(candidate, ADMIN_PASSWORD);
+}
+
+function getClientIp(req) {
+  const forwarded = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
+  return forwarded || req.ip || req.socket?.remoteAddress || "unknown";
+}
+
+function isLoginRateLimited(ip) {
+  const now = Date.now();
+  const timestamps = (loginAttemptsByIp.get(ip) || []).filter((ts) => now - ts < LOGIN_RATE_WINDOW_MS);
+  loginAttemptsByIp.set(ip, timestamps);
+  return timestamps.length >= LOGIN_RATE_MAX_ATTEMPTS;
+}
+
+function recordFailedLoginAttempt(ip) {
+  const now = Date.now();
+  const timestamps = (loginAttemptsByIp.get(ip) || []).filter((ts) => now - ts < LOGIN_RATE_WINDOW_MS);
+  timestamps.push(now);
+  loginAttemptsByIp.set(ip, timestamps);
+}
+
 function parseCookies(cookieHeader) {
   const cookies = {};
   if (!cookieHeader) return cookies;
@@ -1369,16 +1410,25 @@ app.post("/api/admin/login", (req, res) => {
   if (!AUTH_CREDENTIALS_SET || !ADMIN_SESSION_SECRET) {
     return res.status(503).json({
       error:
-        "Server admin credentials are missing. Configure ADMIN_USERNAME, ADMIN_PASSWORD, and ADMIN_SESSION_SECRET in environment variables.",
+        "Server admin credentials are missing. Configure ADMIN_USERNAME, ADMIN_PASSWORD (or ADMIN_PASSWORD_HASH), and ADMIN_SESSION_SECRET in environment variables.",
+    });
+  }
+
+  const clientIp = getClientIp(req);
+  if (isLoginRateLimited(clientIp)) {
+    return res.status(429).json({
+      error: "Too many sign-in attempts. Please wait 15 minutes and try again.",
     });
   }
 
   const username = String(req.body?.username || "").trim();
   const password = String(req.body?.password || "");
-  if (!username || !password || !safeEqual(username, ADMIN_USERNAME) || !safeEqual(password, ADMIN_PASSWORD)) {
+  if (!username || !password || !safeEqual(username, ADMIN_USERNAME) || !verifyAdminPassword(password)) {
+    recordFailedLoginAttempt(clientIp);
     return res.status(401).json({ error: "Invalid admin username or password." });
   }
 
+  loginAttemptsByIp.delete(clientIp);
   const token = signAdminSession(ADMIN_USERNAME);
   res.setHeader("Set-Cookie", buildCookieString(req, token, Math.floor(SESSION_TTL_MS / 1000)));
   return res.json({ ok: true, authenticated: true, username: ADMIN_USERNAME });
@@ -1389,6 +1439,7 @@ app.post("/api/admin/logout", (req, res) => {
   return res.json({ ok: true });
 });
 
+app.use(["/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload", "/api/admin/screenshot"], requireAdminAccess);
 app.use(["/api/projects", "/api/enquiries", "/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload"], ensureDatabaseReady);
 
 app.get("/api/health", (req, res) => {

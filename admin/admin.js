@@ -1112,11 +1112,12 @@
   /* ========================================================================
      ADMIN SESSION GATE & INITIALIZATION
      ======================================================================== */
-  function showAuthGate(message = "") {
+  function showAuthGate(message = "", isError = true) {
     if (adminShell) adminShell.hidden = true;
     if (authGate) authGate.hidden = false;
     if (authError) {
       authError.hidden = !message;
+      authError.classList.toggle("is-error", isError);
       authError.textContent = message;
     }
     if (authUsername) authUsername.focus();
@@ -1191,7 +1192,11 @@
       } catch {
         // Ignore
       }
-      showAuthGate("Signed out.");
+      allProjects = [];
+      allEnquiries = [];
+      closeSidebar();
+      closeEnquiryModal();
+      showAuthGate("Signed out securely.", false);
     });
   }
 
