@@ -190,38 +190,82 @@
             <form id="project-form" class="project-form" novalidate>
               <input type="hidden" id="field-id" />
 
+              <!-- 1. Live Website URL (triggers automatic 16:9 homepage screenshot) -->
+              <div class="field">
+                <label for="field-live-url">Live Website URL <span class="req">*</span></label>
+                <input
+                  type="url"
+                  id="field-live-url"
+                  placeholder="https://example.com"
+                  autocomplete="url"
+                />
+                <small class="field-hint">
+                  Enter any public HTTP/HTTPS website URL to automatically generate a 16:9 homepage thumbnail and prefill site details.
+                </small>
+              </div>
+
+              <!-- 2. Automatic 16:9 Website Thumbnail Preview + Manual Replacement -->
+              <div class="field">
+                <label for="field-thumb-file">Website Thumbnail Preview (16:9 — Auto-Generated or Manual Upload)</label>
+                <div class="upload-box">
+                  <div class="upload-actions-row">
+                    <input type="file" id="field-thumb-file" accept="image/*" />
+                    <button type="button" class="btn-mini" id="capture-screenshot-btn" hidden>
+                      Generate 16:9 Preview
+                    </button>
+                  </div>
+                  <div class="upload-meta" id="thumb-upload-meta">
+                    <span class="upload-spinner" id="thumb-spinner" hidden aria-hidden="true"></span>
+                    <span id="thumb-upload-status">
+                      Enter a Live Website URL above to automatically capture a 16:9 homepage screenshot, or upload an image manually.
+                    </span>
+                  </div>
+                  <div class="thumb-error-box" id="thumb-error-box" hidden>
+                    <p id="thumb-error-text"></p>
+                    <button type="button" class="btn-mini" id="retry-screenshot-btn">Retry Capture</button>
+                  </div>
+                  <div class="thumb-preview-wrap" id="thumb-preview-wrap" hidden>
+                    <img id="thumb-preview-img" src="" alt="16:9 Website Thumbnail preview" />
+                    <div class="thumb-preview-actions">
+                      <button type="button" class="btn-mini" id="regen-screenshot-btn" hidden>Regenerate Thumbnail</button>
+                      <button type="button" class="btn-danger-sm" id="remove-thumb-btn">Remove</button>
+                    </div>
+                  </div>
+                </div>
+                <input type="hidden" id="field-thumb-url" />
+              </div>
+
               <div class="form-grid-2">
                 <div class="field">
-                  <label for="field-title">1. Project Name <span class="req">*</span></label>
-                  <input type="text" id="field-title" placeholder="e.g., Studio Portfolio Redesign" required />
+                  <label for="field-title">Project Name <span class="field-hint">(Auto-filled or custom)</span></label>
+                  <input type="text" id="field-title" placeholder="Auto-filled from website or enter name" />
                 </div>
 
                 <div class="field">
-                  <label for="field-slug">2. Project Slug <span class="req">*</span></label>
-                  <input type="text" id="field-slug" placeholder="e.g., studio-portfolio-redesign" required />
+                  <label for="field-slug">Project Slug <span class="field-hint">(Auto-generated)</span></label>
+                  <input type="text" id="field-slug" placeholder="e.g., studio-portfolio-redesign" />
                   <small class="field-hint">Unique URL identifier (lowercase letters, numbers, hyphens).</small>
                 </div>
               </div>
 
               <div class="field">
-                <label for="field-short-desc">3. Short Description <span class="req">*</span></label>
-                <textarea id="field-short-desc" rows="2" placeholder="Concise summary displayed on project cards." required></textarea>
+                <label for="field-short-desc">Short Description <span class="field-hint">(Optional if Live URL set)</span></label>
+                <textarea id="field-short-desc" rows="2" placeholder="Concise summary displayed on project cards."></textarea>
               </div>
 
               <div class="field">
-                <label for="field-full-desc">4. Full Project Description <span class="req">*</span></label>
-                <textarea id="field-full-desc" rows="5" placeholder="Detailed overview shown in the Project Details view." required></textarea>
+                <label for="field-full-desc">Full Project Description <span class="field-hint">(Optional)</span></label>
+                <textarea id="field-full-desc" rows="4" placeholder="Detailed overview shown in the Project Details view."></textarea>
               </div>
 
               <div class="form-grid-2">
                 <div class="field">
-                  <label for="field-category">5. Project Category <span class="req">*</span></label>
+                  <label for="field-category">Project Category</label>
                   <input
                     type="text"
                     id="field-category"
                     list="category-suggestions"
-                    placeholder="Select or type category"
-                    required
+                    placeholder="Select or type category (defaults to Web Project)"
                   />
                   <datalist id="category-suggestions">
                     <option value="Personal Portfolio Website"></option>
@@ -234,45 +278,14 @@
                 </div>
 
                 <div class="field">
-                  <label for="field-completion-date">11. Project Completion Date (Optional)</label>
+                  <label for="field-completion-date">Project Completion Date (Optional)</label>
                   <input type="date" id="field-completion-date" />
                 </div>
               </div>
 
-              <!-- 6. Optional Thumbnail Upload + Automatic Homepage Screenshot -->
+              <!-- Additional Gallery Images Upload -->
               <div class="field">
-                <label for="field-thumb-file">6. Project Thumbnail Image (Optional)</label>
-                <div class="upload-box">
-                  <div class="upload-actions-row">
-                    <input type="file" id="field-thumb-file" accept="image/*" />
-                    <button type="button" class="btn-mini" id="capture-screenshot-btn" hidden>
-                      Capture Homepage Screenshot
-                    </button>
-                  </div>
-                  <div class="upload-meta" id="thumb-upload-meta">
-                    <span class="upload-spinner" id="thumb-spinner" hidden aria-hidden="true"></span>
-                    <span id="thumb-upload-status">
-                      Optional — enter a Live Website URL below to automatically capture a homepage screenshot, or upload an image manually.
-                    </span>
-                  </div>
-                  <div class="thumb-error-box" id="thumb-error-box" hidden>
-                    <p id="thumb-error-text"></p>
-                    <button type="button" class="btn-mini" id="retry-screenshot-btn">Retry Screenshot</button>
-                  </div>
-                  <div class="thumb-preview-wrap" id="thumb-preview-wrap" hidden>
-                    <img id="thumb-preview-img" src="" alt="Thumbnail preview" />
-                    <div class="thumb-preview-actions">
-                      <button type="button" class="btn-mini" id="regen-screenshot-btn" hidden>Regenerate Screenshot</button>
-                      <button type="button" class="btn-danger-sm" id="remove-thumb-btn">Remove</button>
-                    </div>
-                  </div>
-                </div>
-                <input type="hidden" id="field-thumb-url" />
-              </div>
-
-              <!-- 7. Additional Gallery Images Upload -->
-              <div class="field">
-                <label for="field-gallery-files">7. Additional Project Images (Optional)</label>
+                <label for="field-gallery-files">Additional Project Images (Optional)</label>
                 <div class="upload-box">
                   <input type="file" id="field-gallery-files" accept="image/*" multiple />
                   <div class="upload-meta">
@@ -284,27 +297,20 @@
 
               <div class="form-grid-2">
                 <div class="field">
-                  <label for="field-live-url">8. Live Website URL (Optional)</label>
-                  <input type="url" id="field-live-url" placeholder="https://example.com" />
-                </div>
-
-                <div class="field">
-                  <label for="field-github-url">9. GitHub Repository URL (Optional)</label>
+                  <label for="field-github-url">GitHub Repository URL (Optional)</label>
                   <input type="url" id="field-github-url" placeholder="https://github.com/username/repo" />
                 </div>
-              </div>
 
-              <div class="form-grid-2">
                 <div class="field">
-                  <label for="field-technologies">10. Technologies Used (Optional)</label>
+                  <label for="field-technologies">Technologies Used (Optional)</label>
                   <input type="text" id="field-technologies" placeholder="e.g., HTML, CSS, JavaScript, React" />
                   <small class="field-hint">Separate multiple technologies with commas.</small>
                 </div>
+              </div>
 
-                <div class="field">
-                  <label for="field-order">Display Order</label>
-                  <input type="number" id="field-order" value="0" min="0" step="1" />
-                </div>
+              <div class="field">
+                <label for="field-order">Display Order</label>
+                <input type="number" id="field-order" value="0" min="0" step="1" />
               </div>
 
               <div class="form-grid-2 form-toggles">

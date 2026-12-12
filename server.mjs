@@ -341,12 +341,13 @@ async function runBrowserScreenshotOnce(browserBin, targetUrl) {
         "--disable-background-networking",
         "--mute-audio",
         `--user-data-dir=${tempProfileDir}`,
-        "--window-size=1280,800",
-        "--virtual-time-budget=6500",
+        "--window-size=1280,720",
+        "--force-device-scale-factor=1",
+        "--virtual-time-budget=8000",
         `--screenshot=${tempPngPath}`,
         targetUrl,
       ],
-      { timeout: 25000, maxBuffer: 1024 * 1024 }
+      { timeout: 28000, maxBuffer: 1024 * 1024 }
     );
 
     if (!fs.existsSync(tempPngPath)) {
@@ -372,11 +373,84 @@ async function runBrowserScreenshotOnce(browserBin, targetUrl) {
   }
 }
 
+function isSupportedImageBuffer(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 1024 || buffer.length > 8 * 1024 * 1024) {
+    return false;
+  }
+  const isPng = buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
+  const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
+  const isWebp = buffer.slice(0, 4).toString("ascii") === "RIFF" && buffer.slice(8, 12).toString("ascii") === "WEBP";
+  const isGif = buffer.slice(0, 3).toString("ascii") === "GIF";
+  return isPng || isJpeg || isWebp || isGif;
+}
+
+async function fetchPublicWebsiteTitle(safeUrl) {
+  try {
+    const res = await fetch(safeUrl, {
+      method: "GET",
+      headers: { "User-Agent": "WHALEREX-Portfolio-Preview/1.0", Accept: "text/html" },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return null;
+    const contentType = String(res.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("text/html")) return null;
+    const html = (await res.text()).slice(0, 65536);
+    const match = html.match(/<title[^>]*>([^<]{1,120})<\/title>/i);
+    if (!match) return null;
+    return match[1].replace(/\s+/g, " ").trim() || null;
+  } catch {
+    return null;
+  }
+}
+
+async function captureViaCloudChromium(safeUrl) {
+  const endpoint = new URL("https://api.microlink.io/");
+  endpoint.searchParams.set("url", safeUrl);
+  endpoint.searchParams.set("screenshot", "true");
+  endpoint.searchParams.set("viewport.width", "1280");
+  endpoint.searchParams.set("viewport.height", "720");
+  endpoint.searchParams.set("viewport.deviceScaleFactor", "1");
+  endpoint.searchParams.set("waitUntil", "networkidle2");
+
+  const metaRes = await fetch(endpoint.toString(), {
+    headers: { Accept: "application/json", "User-Agent": "WHALEREX-Portfolio-Preview/1.0" },
+    signal: AbortSignal.timeout(22000),
+  });
+  if (!metaRes.ok) {
+    throw new Error(`Cloud screenshot service returned HTTP ${metaRes.status}.`);
+  }
+
+  const meta = await metaRes.json();
+  const shotUrl = meta?.data?.screenshot?.url;
+  if (!shotUrl) {
+    throw new Error("Could not capture homepage screenshot for this website.");
+  }
+
+  const validatedShotUrl = await validatePublicWebsiteUrl(shotUrl);
+  const imgRes = await fetch(validatedShotUrl, {
+    redirect: "error",
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!imgRes.ok) {
+    throw new Error(`Failed to download generated screenshot (HTTP ${imgRes.status}).`);
+  }
+
+  const arrayBuf = await imgRes.arrayBuffer();
+  const buffer = Buffer.from(arrayBuf);
+  if (!isSupportedImageBuffer(buffer)) {
+    throw new Error("Screenshot service did not return a valid image.");
+  }
+
+  const pageTitle = typeof meta?.data?.title === "string" ? meta.data.title.trim().slice(0, 120) : null;
+  return { buffer, pageTitle };
+}
+
 async function captureHomepageScreenshot(rawUrl, slugHint = "website") {
   const safeUrl = await validatePublicWebsiteUrl(rawUrl);
   const browserBin = findHeadlessBrowserBinary();
 
   let buffer = null;
+  let pageTitle = null;
   let lastError = null;
 
   if (browserBin) {
@@ -389,29 +463,36 @@ async function captureHomepageScreenshot(rawUrl, slugHint = "website") {
         lastError = err;
       }
     }
+    if (buffer) {
+      pageTitle = await fetchPublicWebsiteTitle(safeUrl);
+    }
   } else if (process.env.SCREENSHOT_API_URL) {
     const endpoint = new URL(process.env.SCREENSHOT_API_URL);
     endpoint.searchParams.set("url", safeUrl);
-    const res = await fetch(endpoint.toString());
+    endpoint.searchParams.set("width", "1280");
+    endpoint.searchParams.set("height", "720");
+    const res = await fetch(endpoint.toString(), { signal: AbortSignal.timeout(22000) });
     if (!res.ok) {
       throw new Error(`Screenshot service returned HTTP ${res.status}.`);
     }
     const arrayBuf = await res.arrayBuffer();
     buffer = Buffer.from(arrayBuf);
   } else {
-    throw new Error(
-      "No headless browser is available on this server. Set SCREENSHOT_BROWSER_PATH or SCREENSHOT_API_URL, or upload a thumbnail manually."
-    );
+    const cloud = await captureViaCloudChromium(safeUrl);
+    buffer = cloud.buffer;
+    pageTitle = cloud.pageTitle;
   }
 
-  if (!buffer) {
+  if (!buffer || !isSupportedImageBuffer(buffer)) {
     throw new Error(
       lastError?.message || "Automatic screenshot capture timed out or failed for this website."
     );
   }
 
-  const baseName = `${normalizeSlug(slugHint) || "homepage"}-screenshot.png`;
-  return saveImageBuffer(buffer, baseName, "image/png", ".png");
+  const resolvedSlug = normalizeSlug(slugHint !== "website" ? slugHint : pageTitle || new URL(safeUrl).hostname);
+  const baseName = `${resolvedSlug || "homepage"}-16x9.png`;
+  const saved = await saveImageBuffer(buffer, baseName, "image/png", ".png");
+  return { ...saved, pageTitle };
 }
 
 /* ==========================================================================
@@ -494,11 +575,18 @@ function mapSqliteRow(row) {
 }
 
 function validateProjectPayload(body, fallbackStatus = "draft") {
-  const title = String(body.title || "").trim();
+  const live_url = sanitizeOptionalUrl(body.live_url, "Live Website URL");
+  const github_url = sanitizeOptionalUrl(body.github_url, "GitHub Repository URL");
+  const urlHost = live_url ? new URL(live_url).hostname.replace(/^www\./i, "") : "";
+
+  const title = String(body.title || "").trim() || urlHost;
   const slug = normalizeSlug(body.slug || title);
-  const short_description = String(body.short_description || "").trim();
-  const full_description = String(body.full_description || "").trim();
-  const category = String(body.category || "").trim();
+  const short_description =
+    String(body.short_description || "").trim() || (urlHost ? `Live website at ${urlHost}` : "");
+  const full_description =
+    String(body.full_description || "").trim() ||
+    (live_url ? `Live website showcase: ${live_url}` : short_description);
+  const category = String(body.category || "").trim() || (live_url ? "Web Project" : "");
   const thumbnail_url = String(body.thumbnail_url || "").trim() || null;
   const status =
     body.status === "published" ? "published" : fallbackStatus === "published" ? "published" : "draft";
@@ -508,7 +596,7 @@ function validateProjectPayload(body, fallbackStatus = "draft") {
     : 0;
   const completion_date = String(body.completion_date || "").trim() || null;
 
-  if (!title) throw new Error("Project Name is required.");
+  if (!title) throw new Error("Project Name or Live Website URL is required.");
   if (!slug || !SLUG_REGEX.test(slug)) {
     throw new Error("Project Slug must contain lowercase letters, numbers, and hyphens only.");
   }
@@ -520,8 +608,6 @@ function validateProjectPayload(body, fallbackStatus = "draft") {
     throw new Error("Completion Date must be in YYYY-MM-DD format.");
   }
 
-  const live_url = sanitizeOptionalUrl(body.live_url, "Live Website URL");
-  const github_url = sanitizeOptionalUrl(body.github_url, "GitHub Repository URL");
   const technologies = normalizeStringArray(body.technologies);
   const gallery_images = normalizeStringArray(body.gallery_images);
 
@@ -1451,7 +1537,12 @@ app.get("/api/health", (req, res) => {
     adminAccessMode: ADMIN_ACCESS_MODE,
     authRequired: AUTH_REQUIRED,
     supabaseConfigured: USE_SUPABASE,
-    screenshotAvailable: Boolean(findHeadlessBrowserBinary() || process.env.SCREENSHOT_API_URL),
+    screenshotAvailable: true,
+    screenshotEngine: findHeadlessBrowserBinary()
+      ? "chromium"
+      : process.env.SCREENSHOT_API_URL
+        ? "custom-service"
+        : "cloud-chromium",
     emailProvider,
     emailConfigured: emailProvider !== "not_configured",
     notificationTarget: ADMIN_NOTIFICATION_EMAIL,

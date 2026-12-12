@@ -469,14 +469,18 @@
       ? `style="--enter-index: ${Math.max(0, idx - INITIAL_VISIBLE_PROJECTS)};"`
       : "";
     const enterClass = animateEnter ? " project-card--entering" : "";
+    const clickableClass = hasLiveUrl ? " project-card--clickable" : "";
+    const liveCardAttrs = hasLiveUrl
+      ? `data-live-url="${escapeHtml(project.live_url)}" tabindex="0" aria-label="Open ${escapeHtml(project.title)} live website"`
+      : "";
 
     return `
-      <article class="project-card is-revealed${enterClass}" ${enterAttr} data-project-slug="${escapeHtml(project.slug)}">
+      <article class="project-card is-revealed${enterClass}${clickableClass}" ${enterAttr} data-project-slug="${escapeHtml(project.slug)}" ${liveCardAttrs}>
         <div class="project-thumb-wrap">
           ${project.is_featured ? '<span class="project-featured-badge">Featured</span>' : ""}
           ${
             project.thumbnail_url
-              ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)} homepage preview" loading="lazy" />`
+              ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)} 16:9 website thumbnail" loading="lazy" decoding="async" />`
               : `<div class="project-thumb-fallback"><span>${escapeHtml(project.title)}</span></div>`
           }
         </div>
@@ -527,6 +531,27 @@
 
   const bindProjectCardInteractions = (container) => {
     container.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
+    container.querySelectorAll(".project-card--clickable[data-live-url]").forEach((card) => {
+      if (card.dataset.cardLinkBound === "true") return;
+      card.dataset.cardLinkBound = "true";
+      const openLiveSite = () => {
+        const target = card.dataset.liveUrl;
+        if (isSafeHttpUrl(target)) {
+          window.open(target, "_blank", "noopener,noreferrer");
+        }
+      };
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a, button")) return;
+        openLiveSite();
+      });
+      card.addEventListener("keydown", (event) => {
+        if (event.target !== card) return;
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLiveSite();
+        }
+      });
+    });
     container.querySelectorAll("[data-view-details]").forEach((btn) => {
       if (btn.dataset.detailsBound === "true") return;
       btn.dataset.detailsBound = "true";

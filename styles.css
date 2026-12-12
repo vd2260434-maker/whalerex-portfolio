@@ -963,6 +963,15 @@ body.menu-open {
   transition: border-color 0.35s ease, transform 0.45s var(--ease-cinematic), box-shadow 0.45s ease;
 }
 
+.project-card--clickable {
+  cursor: pointer;
+}
+
+.project-card--clickable:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover {
     border-color: var(--teal-border);
@@ -1023,7 +1032,7 @@ body.menu-open {
 .project-thumb-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--hairline);
   background: #040607;
@@ -1173,7 +1182,7 @@ body.menu-open {
 
 .modal-gallery-grid img {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: 10px;
   border: 1px solid var(--hairline);

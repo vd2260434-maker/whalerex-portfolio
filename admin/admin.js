@@ -124,6 +124,7 @@
   let manualThumbUploaded = false;
   let lastAutoCapturedUrl = "";
   let inFlightScreenshotPromise = null;
+  let liveUrlDebounceTimer = null;
 
   const escapeHtml = (str) =>
     String(str ?? "")
@@ -492,7 +493,7 @@
 
     setScreenshotError("");
     thumbSpinner.hidden = false;
-    thumbUploadStatus.textContent = "Capturing live homepage screenshot…";
+    thumbUploadStatus.textContent = "Capturing 16:9 live homepage screenshot…";
     captureScreenshotBtn.disabled = true;
     regenScreenshotBtn.disabled = true;
     retryScreenshotBtn.disabled = true;
@@ -515,7 +516,13 @@
         manualThumbUploaded = false;
         lastAutoCapturedUrl = url;
         renderThumbPreview(data.url);
-        thumbUploadStatus.textContent = "Homepage screenshot generated and saved to project storage.";
+        if (!fieldTitle.value.trim() && data.pageTitle) {
+          fieldTitle.value = data.pageTitle;
+          if (!slugManuallyEdited && !fieldSlug.value.trim()) {
+            fieldSlug.value = slugify(data.pageTitle);
+          }
+        }
+        thumbUploadStatus.textContent = "16:9 homepage screenshot generated and saved to project storage.";
         return data.url;
       } catch (err) {
         thumbUploadStatus.textContent = "Automatic screenshot could not be captured.";
@@ -538,6 +545,7 @@
     fieldId.value = "";
     galleryUrls = [];
     slugManuallyEdited = false;
+    clearTimeout(liveUrlDebounceTimer);
     manualThumbUploaded = false;
     lastAutoCapturedUrl = "";
     fieldOrder.value = String(allProjects.length + 1);
@@ -546,7 +554,7 @@
     renderThumbPreview("");
     renderGalleryPreviews();
     thumbUploadStatus.textContent =
-      "Optional — enter a Live Website URL below to automatically capture a homepage screenshot, or upload an image manually.";
+      "Enter a Live Website URL above to automatically capture a 16:9 homepage screenshot, or upload an image manually.";
     galleryUploadStatus.textContent = "Select one or more additional screenshots.";
     formHeading.textContent = "Add New Project";
     syncScreenshotButtons();
@@ -597,14 +605,21 @@
     slugManuallyEdited = fieldSlug.value.trim().length > 0;
   });
 
-  // Trigger auto-capture when Live Website URL is entered/changed
-  fieldLiveUrl.addEventListener("input", syncScreenshotButtons);
-  fieldLiveUrl.addEventListener("change", () => {
+  // Trigger auto-capture when Live Website URL is entered, pasted, or changed
+  const scheduleLiveUrlCapture = (delayMs = 650) => {
+    clearTimeout(liveUrlDebounceTimer);
     syncScreenshotButtons();
-    if (isValidHttpUrl(fieldLiveUrl.value) && !manualThumbUploaded) {
+    const raw = fieldLiveUrl.value.trim();
+    if (!isValidHttpUrl(raw)) return;
+    if (manualThumbUploaded) return;
+    liveUrlDebounceTimer = setTimeout(() => {
       triggerScreenshotCapture({ force: false });
-    }
-  });
+    }, delayMs);
+  };
+
+  fieldLiveUrl.addEventListener("input", () => scheduleLiveUrlCapture(650));
+  fieldLiveUrl.addEventListener("paste", () => scheduleLiveUrlCapture(120));
+  fieldLiveUrl.addEventListener("change", () => scheduleLiveUrlCapture(0));
 
   captureScreenshotBtn.addEventListener("click", () => triggerScreenshotCapture({ force: true }));
   regenScreenshotBtn.addEventListener("click", () => triggerScreenshotCapture({ force: true }));
