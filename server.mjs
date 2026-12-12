@@ -182,6 +182,29 @@ const ALLOWED_MIME_EXT = {
   "image/svg+xml": ".svg",
 };
 
+async function uploadToSupabaseBucket(bucketName, fileName, buffer, contentType, { createIfMissing = false, isPublic = true } = {}) {
+  let { error: uploadError } = await supabase.storage
+    .from(bucketName)
+    .upload(fileName, buffer, { contentType, upsert: false });
+
+  if (uploadError && createIfMissing && /not found|does not exist/i.test(uploadError.message || "")) {
+    const { error: bucketErr } = await supabase.storage.createBucket(bucketName, {
+      public: isPublic,
+      fileSizeLimit: 8 * 1024 * 1024,
+    });
+    if (!bucketErr || /already exists/i.test(bucketErr.message || "")) {
+      const retry = await supabase.storage
+        .from(bucketName)
+        .upload(fileName, buffer, { contentType, upsert: false });
+      uploadError = retry.error;
+    }
+  }
+
+  if (uploadError) {
+    throw new Error(`Supabase Storage upload failed (${bucketName}): ${uploadError.message}`);
+  }
+}
+
 async function saveImageBuffer(buffer, rawName, contentType, ext) {
   const baseSafe =
     path
@@ -195,11 +218,10 @@ async function saveImageBuffer(buffer, rawName, contentType, ext) {
 
   if (USE_SUPABASE) {
     const resolvedType = contentType.startsWith("image/") ? contentType : `image/${ext.replace(".", "")}`;
-    const { error: uploadError } = await supabase.storage
-      .from(SUPABASE_STORAGE_BUCKET)
-      .upload(fileName, buffer, { contentType: resolvedType, upsert: false });
-
-    if (uploadError) throw uploadError;
+    await uploadToSupabaseBucket(SUPABASE_STORAGE_BUCKET, fileName, buffer, resolvedType, {
+      createIfMissing: true,
+      isPublic: true,
+    });
 
     const { data: publicUrlData } = supabase.storage
       .from(SUPABASE_STORAGE_BUCKET)
@@ -211,6 +233,14 @@ async function saveImageBuffer(buffer, rawName, contentType, ext) {
       size: buffer.length,
       storageMode: "supabase",
     };
+  }
+
+  if (IS_VERCEL) {
+    const err = new Error(
+      "Permanent cloud image storage is not configured on Vercel. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables."
+    );
+    err.statusCode = 503;
+    throw err;
   }
 
   const targetPath = path.join(UPLOADS_DIR, fileName);
@@ -386,12 +416,24 @@ function isSupportedImageBuffer(buffer) {
 
 async function fetchPublicWebsiteTitle(safeUrl) {
   try {
-    const res = await fetch(safeUrl, {
-      method: "GET",
-      headers: { "User-Agent": "WHALEREX-Portfolio-Preview/1.0", Accept: "text/html" },
-      signal: AbortSignal.timeout(4000),
-    });
-    if (!res.ok) return null;
+    let currentUrl = safeUrl;
+    let res = null;
+    for (let hop = 0; hop <= 2; hop += 1) {
+      res = await fetch(currentUrl, {
+        method: "GET",
+        redirect: "manual",
+        headers: { "User-Agent": "WHALEREX-Portfolio-Preview/1.0", Accept: "text/html" },
+        signal: AbortSignal.timeout(4000),
+      });
+      if (res.status >= 300 && res.status < 400) {
+        const nextLoc = res.headers.get("location");
+        if (!nextLoc) return null;
+        currentUrl = await validatePublicWebsiteUrl(new URL(nextLoc, currentUrl).toString());
+        continue;
+      }
+      break;
+    }
+    if (!res || !res.ok) return null;
     const contentType = String(res.headers.get("content-type") || "").toLowerCase();
     if (!contentType.includes("text/html")) return null;
     const html = (await res.text()).slice(0, 65536);
@@ -413,6 +455,7 @@ async function captureViaCloudChromium(safeUrl) {
   endpoint.searchParams.set("waitUntil", "networkidle2");
 
   const metaRes = await fetch(endpoint.toString(), {
+    redirect: "error",
     headers: { Accept: "application/json", "User-Agent": "WHALEREX-Portfolio-Preview/1.0" },
     signal: AbortSignal.timeout(22000),
   });
@@ -433,6 +476,10 @@ async function captureViaCloudChromium(safeUrl) {
   });
   if (!imgRes.ok) {
     throw new Error(`Failed to download generated screenshot (HTTP ${imgRes.status}).`);
+  }
+  const imgType = String(imgRes.headers.get("content-type") || "").toLowerCase();
+  if (!imgType.startsWith("image/")) {
+    throw new Error("Screenshot service returned a non-image content type.");
   }
 
   const arrayBuf = await imgRes.arrayBuffer();
@@ -467,13 +514,20 @@ async function captureHomepageScreenshot(rawUrl, slugHint = "website") {
       pageTitle = await fetchPublicWebsiteTitle(safeUrl);
     }
   } else if (process.env.SCREENSHOT_API_URL) {
-    const endpoint = new URL(process.env.SCREENSHOT_API_URL);
+    const endpoint = new URL(await validatePublicWebsiteUrl(process.env.SCREENSHOT_API_URL));
     endpoint.searchParams.set("url", safeUrl);
     endpoint.searchParams.set("width", "1280");
     endpoint.searchParams.set("height", "720");
-    const res = await fetch(endpoint.toString(), { signal: AbortSignal.timeout(22000) });
+    const res = await fetch(endpoint.toString(), {
+      redirect: "error",
+      signal: AbortSignal.timeout(22000),
+    });
     if (!res.ok) {
       throw new Error(`Screenshot service returned HTTP ${res.status}.`);
+    }
+    const resType = String(res.headers.get("content-type") || "").toLowerCase();
+    if (!resType.startsWith("image/")) {
+      throw new Error("Configured screenshot service returned a non-image response.");
     }
     const arrayBuf = await res.arrayBuffer();
     buffer = Buffer.from(arrayBuf);
@@ -975,6 +1029,14 @@ async function saveEnquiryAttachmentBuffer(buffer, rawName, contentType, ext) {
       size: buffer.length,
       storageMode: "supabase",
     };
+  }
+
+  if (IS_VERCEL) {
+    const err = new Error(
+      "Enquiry attachment storage is not configured on Vercel. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables."
+    );
+    err.statusCode = 503;
+    throw err;
   }
 
   const targetPath = path.join(ENQUIRY_UPLOADS_DIR, fileName);
@@ -1526,7 +1588,7 @@ app.post("/api/admin/logout", (req, res) => {
 });
 
 app.use(["/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload", "/api/admin/screenshot"], requireAdminAccess);
-app.use(["/api/projects", "/api/enquiries", "/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload"], ensureDatabaseReady);
+app.use(["/api/projects", "/api/enquiries", "/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload", "/api/admin/screenshot"], ensureDatabaseReady);
 
 app.get("/api/health", (req, res) => {
   const emailProvider = getConfiguredEmailProvider();
@@ -1703,7 +1765,7 @@ app.post("/api/admin/screenshot", requireAdminAccess, async (req, res) => {
     return res.status(201).json(saved);
   } catch (err) {
     console.error("Screenshot generation failed:", err.message);
-    return res.status(422).json({
+    return res.status(err.statusCode || 422).json({
       error: err.message || "Automatic screenshot generation failed. Please upload an image manually.",
     });
   }

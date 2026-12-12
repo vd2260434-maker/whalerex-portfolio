@@ -428,13 +428,15 @@
     regenScreenshotBtn.hidden = !hasLiveUrl;
   };
 
-  const setScreenshotError = (message = "") => {
+  const setScreenshotError = (message = "", suggestManual = true) => {
     if (!message) {
       thumbErrorBox.hidden = true;
       thumbErrorText.textContent = "";
       return;
     }
-    thumbErrorText.textContent = `${message} You can retry or upload a thumbnail image manually.`;
+    thumbErrorText.textContent = suggestManual
+      ? `${message} You can retry or upload a thumbnail image manually.`
+      : message;
     thumbErrorBox.hidden = false;
   };
 
@@ -510,7 +512,9 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          throw new Error(data.error || "Automatic screenshot capture failed.");
+          const error = new Error(data.error || "Automatic screenshot capture failed.");
+          error.status = res.status;
+          throw error;
         }
 
         manualThumbUploaded = false;
@@ -522,11 +526,14 @@
             fieldSlug.value = slugify(data.pageTitle);
           }
         }
-        thumbUploadStatus.textContent = "16:9 homepage screenshot generated and saved to project storage.";
+        thumbUploadStatus.textContent = "16:9 homepage screenshot generated and saved to permanent storage.";
         return data.url;
       } catch (err) {
-        thumbUploadStatus.textContent = "Automatic screenshot could not be captured.";
-        setScreenshotError(err.message);
+        thumbUploadStatus.textContent =
+          err.status === 503
+            ? "Permanent Supabase storage must be configured before saving thumbnails on Vercel."
+            : "Automatic screenshot could not be captured.";
+        setScreenshotError(err.message, err.status !== 503);
         return null;
       } finally {
         thumbSpinner.hidden = true;
