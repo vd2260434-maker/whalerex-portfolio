@@ -1817,30 +1817,34 @@ app.post(
   }
 );
 
+app.use("/api", (req, res) => {
+  return res.status(404).json({ error: "API endpoint not found." });
+});
+
 /* ==========================================================================
    STATIC FRONTEND ROUTES (PUBLIC PORTFOLIO + PRIVATE /ADMIN)
    ========================================================================== */
 
 if (!IS_VERCEL) {
   app.use("/uploads", express.static(UPLOADS_DIR, { maxAge: "7d" }));
+
+  // Private Admin Dashboard route
+  app.use("/admin", express.static(path.join(__dirname, "admin")));
+  app.get(["/admin", "/admin/*"], (req, res) => {
+    res.sendFile(path.join(__dirname, "admin", "index.html"));
+  });
+
+  // Public Project detail deep-link route
+  app.get("/projects/:slug", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+  });
+
+  // Public Portfolio static assets
+  app.use(express.static(__dirname));
+  app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+  });
 }
-
-// Private Admin Dashboard route
-app.use("/admin", express.static(path.join(__dirname, "admin")));
-app.get(["/admin", "/admin/*"], (req, res) => {
-  res.sendFile(path.join(__dirname, "admin", "index.html"));
-});
-
-// Public Project detail deep-link route
-app.get("/projects/:slug", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
-});
-
-// Public Portfolio static assets
-app.use(express.static(__dirname));
-app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "index.html"));
-});
 
 const isDirectCli = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isDirectCli && !IS_VERCEL) {
