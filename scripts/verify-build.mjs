@@ -33,4 +33,24 @@ if (publicHtml.includes("/admin")) {
   process.exit(1);
 }
 
-console.log(`WHALEREX build verification passed (${requiredFiles.length} files checked).`);
+// Assemble clean static output directory for Vercel hosting (never expose backend/server files)
+const publicDir = path.join(rootDir, "public");
+fs.rmSync(publicDir, { recursive: true, force: true });
+fs.mkdirSync(path.join(publicDir, "admin"), { recursive: true });
+
+const staticFiles = [
+  "index.html",
+  "styles.css",
+  "main.js",
+  "admin/index.html",
+  "admin/admin.css",
+  "admin/admin.js",
+];
+
+for (const rel of staticFiles) {
+  fs.copyFileSync(path.join(rootDir, rel), path.join(publicDir, rel));
+}
+
+console.log(
+  `WHALEREX build verification passed (${requiredFiles.length} files checked, ${staticFiles.length} static assets staged in public/).`
+);
