@@ -47,11 +47,15 @@ const LOGIN_RATE_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_RATE_MAX_ATTEMPTS = 12;
 const loginAttemptsByIp = new Map();
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || "").trim();
-const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
+const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+const SUPABASE_SERVICE_ROLE_KEY = (
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.SUPABASE_SECRET_KEY ||
+  ""
+).trim();
 const SUPABASE_STORAGE_BUCKET = (process.env.SUPABASE_STORAGE_BUCKET || "project-images").trim();
 const SUPABASE_ENQUIRY_BUCKET = (process.env.SUPABASE_ENQUIRY_BUCKET || "enquiry-attachments").trim();
-const USE_SUPABASE = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
+const SUPABASE_ENV_READY = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
 
 // Email notification configuration (server-side only; never exposed to browser)
 const ADMIN_NOTIFICATION_EMAIL = (process.env.ADMIN_NOTIFICATION_EMAIL || "whalerex350@gmail.com").trim();
@@ -74,12 +78,26 @@ if (!IS_VERCEL) {
 
 let sqliteDb = null;
 let supabase = null;
+let supabaseInitError = null;
 
-if (USE_SUPABASE) {
-  supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-  });
-} else if (!IS_VERCEL) {
+if (SUPABASE_ENV_READY) {
+  try {
+    const parsedSupa = new URL(SUPABASE_URL);
+    if (parsedSupa.protocol !== "https:" && parsedSupa.protocol !== "http:") {
+      throw new Error("SUPABASE_URL must start with https://");
+    }
+    supabase = createClient(parsedSupa.toString(), SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  } catch (err) {
+    supabaseInitError = err.message || "Invalid SUPABASE_URL format.";
+    console.error("Supabase initialization error:", supabaseInitError);
+  }
+}
+
+const USE_SUPABASE = Boolean(supabase);
+
+if (!USE_SUPABASE && !IS_VERCEL) {
   const Database = require("better-sqlite3");
   sqliteDb = new Database(path.join(DATA_DIR, "whalerex.sqlite"));
   sqliteDb.pragma("journal_mode = WAL");
@@ -1501,9 +1519,15 @@ function buildCookieString(req, value, maxAgeSeconds) {
 
 function ensureDatabaseReady(req, res, next) {
   if (!USE_SUPABASE && !sqliteDb) {
+    const missing = [];
+    if (!SUPABASE_URL) missing.push("SUPABASE_URL");
+    if (!SUPABASE_SERVICE_ROLE_KEY) missing.push("SUPABASE_SERVICE_ROLE_KEY");
+    const reason = supabaseInitError
+      ? `Supabase configuration error: ${supabaseInitError}`
+      : `Database is not configured for serverless deployment. Missing: ${missing.join(", ")} in Vercel Environment Variables.`;
     return res.status(503).json({
-      error:
-        "Database is not configured for serverless deployment. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables.",
+      error: reason,
+      missingEnv: missing,
     });
   }
   return next();
@@ -1599,6 +1623,9 @@ app.get("/api/health", (req, res) => {
     adminAccessMode: ADMIN_ACCESS_MODE,
     authRequired: AUTH_REQUIRED,
     supabaseConfigured: USE_SUPABASE,
+    hasSupabaseUrl: Boolean(SUPABASE_URL),
+    hasSupabaseServiceKey: Boolean(SUPABASE_SERVICE_ROLE_KEY),
+    supabaseInitError,
     screenshotAvailable: true,
     screenshotEngine: findHeadlessBrowserBinary()
       ? "chromium"

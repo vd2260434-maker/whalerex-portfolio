@@ -241,18 +241,35 @@
         ? `Configured (${data.emailProvider}) → ${data.notificationTarget}`
         : `Not configured (${data.notificationTarget})`;
       const accessText = data.authRequired ? "Protected (Session Login)" : "Temporary Dev (Open)";
-      if (storageIndicator) storageIndicator.textContent = `DB: ${modeText}`;
+      const supaMissing = [];
+      if (!data.hasSupabaseUrl) supaMissing.push("SUPABASE_URL");
+      if (!data.hasSupabaseServiceKey) supaMissing.push("SUPABASE_SERVICE_ROLE_KEY");
+      if (storageIndicator) {
+        storageIndicator.textContent = data.databaseReady
+          ? `DB: ${modeText}`
+          : `DB: Missing ${supaMissing.join(" & ") || "Supabase Env"}`;
+      }
       if (settingsInfoGrid) {
+        const supaStatusText = data.supabaseConfigured
+          ? "Connected (Database + Storage)"
+          : data.supabaseInitError
+            ? `Invalid config (${data.supabaseInitError})`
+            : supaMissing.length
+              ? `Missing in Vercel: ${supaMissing.join(", ")}`
+              : "Using local SQLite";
         settingsInfoGrid.innerHTML = `
           <div class="setting-box"><span>Active Database</span><strong>${escapeHtml(modeText)}</strong></div>
+          <div class="setting-box"><span>Supabase Cloud Status</span><strong>${escapeHtml(supaStatusText)}</strong></div>
           <div class="setting-box"><span>Email Notification</span><strong>${escapeHtml(emailText)}</strong></div>
           <div class="setting-box"><span>Homepage Screenshot Engine</span><strong>${escapeHtml(shotText)}</strong></div>
           <div class="setting-box"><span>Admin Access Mode</span><strong>${escapeHtml(accessText)}</strong></div>
           <div class="setting-box"><span>Project Limit</span><strong>Unlimited</strong></div>
         `;
       }
+      return data;
     } catch {
       if (storageIndicator) storageIndicator.textContent = "Server unreachable";
+      return null;
     }
   };
 
@@ -264,6 +281,19 @@
       const res = await fetch("/api/admin/projects", { cache: "no-store" });
       if (res.status === 401) {
         showAuthGate();
+        return;
+      }
+      if (res.status === 503) {
+        const errData = await res.json().catch(() => ({}));
+        const msg =
+          errData.error ||
+          "Database is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables.";
+        if (overviewRecentList) {
+          overviewRecentList.innerHTML = `<div class="empty-admin-box">${escapeHtml(msg)}</div>`;
+        }
+        if (projectsListEl) {
+          projectsListEl.innerHTML = `<div class="empty-admin-box">${escapeHtml(msg)}</div>`;
+        }
         return;
       }
       if (!res.ok) throw new Error("Failed to fetch projects");
@@ -527,6 +557,7 @@
           }
         }
         thumbUploadStatus.textContent = "16:9 homepage screenshot generated and saved to permanent storage.";
+        showToast("16:9 homepage screenshot preview captured and saved.");
         return data.url;
       } catch (err) {
         thumbUploadStatus.textContent =
@@ -693,6 +724,13 @@
   });
 
   const submitProjectForm = async (forcedStatus) => {
+    const rawLiveUrl = fieldLiveUrl.value.trim();
+    if (rawLiveUrl && !isValidHttpUrl(rawLiveUrl)) {
+      showToast("Please enter a valid Live Website URL starting with http:// or https://.", true);
+      fieldLiveUrl.focus();
+      return;
+    }
+
     // If a screenshot capture is in flight, wait for it so the thumbnail attaches cleanly
     if (inFlightScreenshotPromise) {
       await inFlightScreenshotPromise;
@@ -906,6 +944,15 @@
       const res = await fetch("/api/admin/enquiries", { cache: "no-store" });
       if (res.status === 401) {
         showAuthGate();
+        return;
+      }
+      if (res.status === 503) {
+        const errData = await res.json().catch(() => ({}));
+        if (adminEnquiriesList) {
+          adminEnquiriesList.innerHTML = `<div class="empty-admin-box">${escapeHtml(
+            errData.error || "Database not configured in Vercel Environment Variables."
+          )}</div>`;
+        }
         return;
       }
       if (!res.ok) throw new Error("Failed to load enquiries");
