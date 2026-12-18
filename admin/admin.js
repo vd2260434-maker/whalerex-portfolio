@@ -525,7 +525,7 @@
 
     setScreenshotError("");
     thumbSpinner.hidden = false;
-    thumbUploadStatus.textContent = "Capturing 16:9 live homepage screenshot…";
+    thumbUploadStatus.textContent = "Fetching website preview metadata / capturing portrait preview…";
     captureScreenshotBtn.disabled = true;
     regenScreenshotBtn.disabled = true;
     retryScreenshotBtn.disabled = true;
@@ -542,7 +542,7 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          const error = new Error(data.error || "Automatic screenshot capture failed.");
+          const error = new Error(data.error || "Automatic website preview generation failed.");
           error.status = res.status;
           throw error;
         }
@@ -556,8 +556,15 @@
             fieldSlug.value = slugify(data.pageTitle);
           }
         }
-        thumbUploadStatus.textContent = "16:9 homepage screenshot generated and saved to permanent storage.";
-        showToast("16:9 homepage screenshot preview captured and saved.");
+        if (!fieldShortDesc.value.trim() && data.pageDescription) {
+          fieldShortDesc.value = data.pageDescription;
+        }
+        const previewMsg =
+          data.source === "metadata"
+            ? "Website preview image fetched from metadata and saved."
+            : "Portrait website screenshot captured and saved.";
+        thumbUploadStatus.textContent = previewMsg;
+        showToast(previewMsg);
         return data.url;
       } catch (err) {
         thumbUploadStatus.textContent =
@@ -592,7 +599,7 @@
     renderThumbPreview("");
     renderGalleryPreviews();
     thumbUploadStatus.textContent =
-      "Enter a Live Website URL above to automatically capture a 16:9 homepage screenshot, or upload an image manually.";
+      "Enter a Live Website URL above to automatically fetch metadata preview (og:image) or capture a portrait screenshot, or upload manually.";
     galleryUploadStatus.textContent = "Select one or more additional screenshots.";
     formHeading.textContent = "Add New Project";
     syncScreenshotButtons();
@@ -617,16 +624,16 @@
     fieldFeatured.checked = Boolean(project.is_featured);
     fieldStatus.value = project.status;
 
-    manualThumbUploaded = Boolean(project.thumbnail_url);
-    lastAutoCapturedUrl = project.live_url || "";
+    manualThumbUploaded = false;
+    lastAutoCapturedUrl = project.thumbnail_url ? (project.live_url || "").trim() : "";
     setScreenshotError("");
     thumbSpinner.hidden = true;
     renderThumbPreview(project.thumbnail_url || "");
     galleryUrls = Array.isArray(project.gallery_images) ? [...project.gallery_images] : [];
     renderGalleryPreviews();
     thumbUploadStatus.textContent = project.thumbnail_url
-      ? "Thumbnail attached. Upload a new file or regenerate from Live Website URL."
-      : "Optional — enter a Live Website URL to auto-capture a homepage screenshot or upload manually.";
+      ? "Preview attached. Change the Live Website URL, regenerate preview, or upload an image manually."
+      : "Enter a Live Website URL above to auto-fetch metadata / portrait preview or upload manually.";
     formHeading.textContent = `Edit Project: ${project.title}`;
     syncScreenshotButtons();
 

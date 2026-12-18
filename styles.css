@@ -947,9 +947,15 @@ body.menu-open {
   }
 }
 
-@media (min-width: 960px) {
+@media (min-width: 680px) {
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1028,11 +1034,11 @@ body.menu-open {
   color: var(--text-secondary);
 }
 
-/* Dynamic Uploaded Thumbnail Cards */
+/* Dynamic Uploaded Thumbnail Cards — Consistent Portrait Ratio */
 .project-thumb-wrap {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   overflow: hidden;
   border-bottom: 1px solid var(--hairline);
   background: #040607;
@@ -1182,8 +1188,9 @@ body.menu-open {
 
 .modal-gallery-grid img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top center;
   border-radius: 10px;
   border: 1px solid var(--hairline);
   display: block;

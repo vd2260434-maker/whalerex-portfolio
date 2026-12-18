@@ -389,7 +389,7 @@ async function runBrowserScreenshotOnce(browserBin, targetUrl) {
         "--disable-background-networking",
         "--mute-audio",
         `--user-data-dir=${tempProfileDir}`,
-        "--window-size=1280,720",
+        "--window-size=900,1200",
         "--force-device-scale-factor=1",
         "--virtual-time-budget=8000",
         `--screenshot=${tempPngPath}`,
@@ -421,54 +421,204 @@ async function runBrowserScreenshotOnce(browserBin, targetUrl) {
   }
 }
 
-function isSupportedImageBuffer(buffer) {
-  if (!Buffer.isBuffer(buffer) || buffer.length < 1024 || buffer.length > 8 * 1024 * 1024) {
-    return false;
-  }
-  const isPng = buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47;
-  const isJpeg = buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff;
-  const isWebp = buffer.slice(0, 4).toString("ascii") === "RIFF" && buffer.slice(8, 12).toString("ascii") === "WEBP";
-  const isGif = buffer.slice(0, 3).toString("ascii") === "GIF";
-  return isPng || isJpeg || isWebp || isGif;
-}
-
-async function fetchPublicWebsiteTitle(safeUrl) {
-  try {
-    let currentUrl = safeUrl;
-    let res = null;
-    for (let hop = 0; hop <= 2; hop += 1) {
-      res = await fetch(currentUrl, {
-        method: "GET",
-        redirect: "manual",
-        headers: { "User-Agent": "WHALEREX-Portfolio-Preview/1.0", Accept: "text/html" },
-        signal: AbortSignal.timeout(4000),
-      });
-      if (res.status >= 300 && res.status < 400) {
-        const nextLoc = res.headers.get("location");
-        if (!nextLoc) return null;
-        currentUrl = await validatePublicWebsiteUrl(new URL(nextLoc, currentUrl).toString());
-        continue;
-      }
-      break;
-    }
-    if (!res || !res.ok) return null;
-    const contentType = String(res.headers.get("content-type") || "").toLowerCase();
-    if (!contentType.includes("text/html")) return null;
-    const html = (await res.text()).slice(0, 65536);
-    const match = html.match(/<title[^>]*>([^<]{1,120})<\/title>/i);
-    if (!match) return null;
-    return match[1].replace(/\s+/g, " ").trim() || null;
-  } catch {
+function detectImageFormatFromBuffer(buffer, minBytes = 1024) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < minBytes || buffer.length > 8 * 1024 * 1024) {
     return null;
   }
+  if (buffer[0] === 0x89 && buffer[1] === 0x50 && buffer[2] === 0x4e && buffer[3] === 0x47) {
+    return { mime: "image/png", ext: ".png" };
+  }
+  if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff) {
+    return { mime: "image/jpeg", ext: ".jpg" };
+  }
+  if (buffer.slice(0, 4).toString("ascii") === "RIFF" && buffer.slice(8, 12).toString("ascii") === "WEBP") {
+    return { mime: "image/webp", ext: ".webp" };
+  }
+  if (buffer.slice(0, 3).toString("ascii") === "GIF") {
+    return { mime: "image/gif", ext: ".gif" };
+  }
+  return null;
+}
+
+function isSupportedImageBuffer(buffer) {
+  return Boolean(detectImageFormatFromBuffer(buffer, 1024));
+}
+
+function decodeHtmlEntities(str) {
+  return String(str || "")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .trim();
+}
+
+function parseTagAttributes(tagText) {
+  const attrs = {};
+  const attrRegex = /([a-zA-Z0-9:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/g;
+  let match;
+  while ((match = attrRegex.exec(tagText)) !== null) {
+    const key = match[1].toLowerCase();
+    const val = decodeHtmlEntities(match[2] ?? match[3] ?? match[4] ?? "");
+    attrs[key] = val;
+  }
+  return attrs;
+}
+
+async function fetchWithSafeRedirects(rawUrl, options = {}, maxHops = 3) {
+  let currentUrl = await validatePublicWebsiteUrl(rawUrl);
+  for (let hop = 0; hop <= maxHops; hop += 1) {
+    const res = await fetch(currentUrl, {
+      ...options,
+      redirect: "manual",
+    });
+    if (res.status >= 300 && res.status < 400) {
+      const nextLoc = res.headers.get("location");
+      if (!nextLoc) {
+        return { res, finalUrl: currentUrl };
+      }
+      currentUrl = await validatePublicWebsiteUrl(new URL(nextLoc, currentUrl).toString());
+      continue;
+    }
+    return { res, finalUrl: currentUrl };
+  }
+  throw new Error("Too many redirects while fetching URL.");
+}
+
+async function extractWebsiteMetadata(safeUrl) {
+  let pageTitle = null;
+  let pageDescription = null;
+  let metadataBuffer = null;
+  let metadataFormat = null;
+
+  try {
+    const { res, finalUrl } = await fetchWithSafeRedirects(
+      safeUrl,
+      {
+        method: "GET",
+        headers: {
+          "User-Agent": "WHALEREX-Portfolio-Preview/1.0 (+https://whalerex-portfolio.vercel.app)",
+          Accept: "text/html,application/xhtml+xml;q=0.9,*/*;q=0.1",
+        },
+        signal: AbortSignal.timeout(8000),
+      },
+      3
+    );
+
+    if (!res || !res.ok) {
+      return { pageTitle, pageDescription, metadataBuffer, metadataFormat };
+    }
+    const contentType = String(res.headers.get("content-type") || "").toLowerCase();
+    if (!contentType.includes("text/html") && !contentType.includes("application/xhtml")) {
+      return { pageTitle, pageDescription, metadataBuffer, metadataFormat };
+    }
+
+    const html = (await res.text()).slice(0, 262144);
+    const metaValues = {};
+    const linkImages = [];
+
+    const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+    for (const tag of metaTags) {
+      const attrs = parseTagAttributes(tag);
+      const key = (attrs.property || attrs.name || "").toLowerCase();
+      if (key && attrs.content) {
+        if (!metaValues[key]) metaValues[key] = [];
+        metaValues[key].push(attrs.content);
+      }
+    }
+
+    const linkTags = html.match(/<link\b[^>]*>/gi) || [];
+    for (const tag of linkTags) {
+      const attrs = parseTagAttributes(tag);
+      const rel = (attrs.rel || "").toLowerCase().split(/\s+/);
+      if (attrs.href && rel.includes("image_src")) {
+        linkImages.push(attrs.href);
+      }
+    }
+
+    const titleMatch = html.match(/<title[^>]*>([^<]{1,160})<\/title>/i);
+    const rawTitle =
+      metaValues["og:title"]?.[0] ||
+      metaValues["twitter:title"]?.[0] ||
+      (titleMatch ? decodeHtmlEntities(titleMatch[1]) : null);
+    pageTitle = rawTitle ? rawTitle.replace(/\s+/g, " ").trim().slice(0, 120) : null;
+
+    const rawDesc =
+      metaValues["og:description"]?.[0] ||
+      metaValues["twitter:description"]?.[0] ||
+      metaValues.description?.[0] ||
+      null;
+    pageDescription = rawDesc ? rawDesc.replace(/\s+/g, " ").trim().slice(0, 260) : null;
+
+    const candidateRawUrls = [
+      ...(metaValues["og:image:secure_url"] || []),
+      ...(metaValues["og:image:url"] || []),
+      ...(metaValues["og:image"] || []),
+      ...(metaValues["twitter:image:src"] || []),
+      ...(metaValues["twitter:image"] || []),
+      ...linkImages,
+    ];
+
+    const triedUrls = new Set();
+    for (const rawCandidate of candidateRawUrls) {
+      if (!rawCandidate || rawCandidate.startsWith("data:")) continue;
+      let resolvedUrl;
+      try {
+        resolvedUrl = new URL(rawCandidate, finalUrl).toString();
+      } catch {
+        continue;
+      }
+      if (triedUrls.has(resolvedUrl) || triedUrls.size >= 3) continue;
+      triedUrls.add(resolvedUrl);
+
+      // Skip tiny favicons/SVGs so real preview images win
+      if (/\.(ico|svg)(\?|#|$)/i.test(resolvedUrl)) continue;
+
+      try {
+        const { res: imgRes } = await fetchWithSafeRedirects(
+          resolvedUrl,
+          {
+            method: "GET",
+            headers: {
+              "User-Agent": "WHALEREX-Portfolio-Preview/1.0",
+              Accept: "image/png,image/jpeg,image/webp,image/gif,*/*;q=0.5",
+            },
+            signal: AbortSignal.timeout(10000),
+          },
+          2
+        );
+        if (!imgRes.ok) continue;
+        const imgType = String(imgRes.headers.get("content-type") || "").toLowerCase();
+        if (!imgType.startsWith("image/") || imgType.includes("svg")) continue;
+        const contentLen = Number(imgRes.headers.get("content-length") || 0);
+        if (contentLen > 8 * 1024 * 1024) continue;
+
+        const arrayBuf = await imgRes.arrayBuffer();
+        const buf = Buffer.from(arrayBuf);
+        const fmt = detectImageFormatFromBuffer(buf, 2048);
+        if (fmt) {
+          metadataBuffer = buf;
+          metadataFormat = fmt;
+          break;
+        }
+      } catch {
+        // Try next candidate or fall back to browser screenshot
+      }
+    }
+  } catch {
+    // Ignore HTML metadata parse failures cleanly and fall back to browser screenshot
+  }
+
+  return { pageTitle, pageDescription, metadataBuffer, metadataFormat };
 }
 
 async function captureViaCloudChromium(safeUrl) {
   const endpoint = new URL("https://api.microlink.io/");
   endpoint.searchParams.set("url", safeUrl);
   endpoint.searchParams.set("screenshot", "true");
-  endpoint.searchParams.set("viewport.width", "1280");
-  endpoint.searchParams.set("viewport.height", "720");
+  endpoint.searchParams.set("viewport.width", "900");
+  endpoint.searchParams.set("viewport.height", "1200");
   endpoint.searchParams.set("viewport.deviceScaleFactor", "1");
   endpoint.searchParams.set("waitUntil", "networkidle2");
 
@@ -484,7 +634,7 @@ async function captureViaCloudChromium(safeUrl) {
   const meta = await metaRes.json();
   const shotUrl = meta?.data?.screenshot?.url;
   if (!shotUrl) {
-    throw new Error("Could not capture homepage screenshot for this website.");
+    throw new Error("Could not capture website preview screenshot for this URL.");
   }
 
   const validatedShotUrl = await validatePublicWebsiteUrl(shotUrl);
@@ -507,64 +657,73 @@ async function captureViaCloudChromium(safeUrl) {
   }
 
   const pageTitle = typeof meta?.data?.title === "string" ? meta.data.title.trim().slice(0, 120) : null;
-  return { buffer, pageTitle };
+  const pageDescription =
+    typeof meta?.data?.description === "string" ? meta.data.description.trim().slice(0, 260) : null;
+  return { buffer, pageTitle, pageDescription };
 }
 
 async function captureHomepageScreenshot(rawUrl, slugHint = "website") {
   const safeUrl = await validatePublicWebsiteUrl(rawUrl);
-  const browserBin = findHeadlessBrowserBinary();
 
-  let buffer = null;
-  let pageTitle = null;
-  let lastError = null;
+  // 1. Metadata-first: extract Open Graph (og:image) / Twitter card preview image + site metadata
+  const metadata = await extractWebsiteMetadata(safeUrl);
+  let buffer = metadata.metadataBuffer;
+  let imageFormat = metadata.metadataFormat;
+  let pageTitle = metadata.pageTitle;
+  let pageDescription = metadata.pageDescription;
+  let source = buffer ? "metadata" : "screenshot";
 
-  if (browserBin) {
-    // Attempt capture with 1 automatic retry for transient page load timing
-    for (let attempt = 1; attempt <= 2; attempt += 1) {
-      try {
-        buffer = await runBrowserScreenshotOnce(browserBin, safeUrl);
-        break;
-      } catch (err) {
-        lastError = err;
+  // 2. Fallback: capture a portrait (3:4) browser screenshot when metadata image is unavailable
+  if (!buffer) {
+    const browserBin = findHeadlessBrowserBinary();
+    let lastError = null;
+
+    if (browserBin) {
+      for (let attempt = 1; attempt <= 2; attempt += 1) {
+        try {
+          buffer = await runBrowserScreenshotOnce(browserBin, safeUrl);
+          break;
+        } catch (err) {
+          lastError = err;
+        }
       }
+    } else if (process.env.SCREENSHOT_API_URL) {
+      const endpoint = new URL(await validatePublicWebsiteUrl(process.env.SCREENSHOT_API_URL));
+      endpoint.searchParams.set("url", safeUrl);
+      endpoint.searchParams.set("width", "900");
+      endpoint.searchParams.set("height", "1200");
+      const res = await fetch(endpoint.toString(), {
+        redirect: "error",
+        signal: AbortSignal.timeout(22000),
+      });
+      if (!res.ok) {
+        throw new Error(`Screenshot service returned HTTP ${res.status}.`);
+      }
+      const resType = String(res.headers.get("content-type") || "").toLowerCase();
+      if (!resType.startsWith("image/")) {
+        throw new Error("Configured screenshot service returned a non-image response.");
+      }
+      const arrayBuf = await res.arrayBuffer();
+      buffer = Buffer.from(arrayBuf);
+    } else {
+      const cloud = await captureViaCloudChromium(safeUrl);
+      buffer = cloud.buffer;
+      if (!pageTitle) pageTitle = cloud.pageTitle;
+      if (!pageDescription) pageDescription = cloud.pageDescription;
     }
-    if (buffer) {
-      pageTitle = await fetchPublicWebsiteTitle(safeUrl);
-    }
-  } else if (process.env.SCREENSHOT_API_URL) {
-    const endpoint = new URL(await validatePublicWebsiteUrl(process.env.SCREENSHOT_API_URL));
-    endpoint.searchParams.set("url", safeUrl);
-    endpoint.searchParams.set("width", "1280");
-    endpoint.searchParams.set("height", "720");
-    const res = await fetch(endpoint.toString(), {
-      redirect: "error",
-      signal: AbortSignal.timeout(22000),
-    });
-    if (!res.ok) {
-      throw new Error(`Screenshot service returned HTTP ${res.status}.`);
-    }
-    const resType = String(res.headers.get("content-type") || "").toLowerCase();
-    if (!resType.startsWith("image/")) {
-      throw new Error("Configured screenshot service returned a non-image response.");
-    }
-    const arrayBuf = await res.arrayBuffer();
-    buffer = Buffer.from(arrayBuf);
-  } else {
-    const cloud = await captureViaCloudChromium(safeUrl);
-    buffer = cloud.buffer;
-    pageTitle = cloud.pageTitle;
-  }
 
-  if (!buffer || !isSupportedImageBuffer(buffer)) {
-    throw new Error(
-      lastError?.message || "Automatic screenshot capture timed out or failed for this website."
-    );
+    imageFormat = detectImageFormatFromBuffer(buffer, 1024);
+    if (!buffer || !imageFormat) {
+      throw new Error(
+        lastError?.message || "Automatic website preview generation timed out or failed for this URL."
+      );
+    }
   }
 
   const resolvedSlug = normalizeSlug(slugHint !== "website" ? slugHint : pageTitle || new URL(safeUrl).hostname);
-  const baseName = `${resolvedSlug || "homepage"}-16x9.png`;
-  const saved = await saveImageBuffer(buffer, baseName, "image/png", ".png");
-  return { ...saved, pageTitle };
+  const baseName = `${resolvedSlug || "homepage"}-${source === "metadata" ? "og" : "portrait"}${imageFormat.ext}`;
+  const saved = await saveImageBuffer(buffer, baseName, imageFormat.mime, imageFormat.ext);
+  return { ...saved, source, pageTitle, pageDescription };
 }
 
 /* ==========================================================================

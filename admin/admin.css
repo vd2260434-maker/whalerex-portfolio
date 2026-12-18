@@ -693,9 +693,10 @@ body {
 
 .admin-item-thumb {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   border-radius: 10px;
   object-fit: cover;
+  object-position: top center;
   border: 1px solid var(--hairline);
   background: #040607;
 }
@@ -908,7 +909,7 @@ body {
   align-items: center;
   justify-content: center;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   border-radius: 10px;
   border: 1px dashed var(--hairline-strong);
   background: rgba(0, 240, 216, 0.04);
@@ -939,9 +940,9 @@ body {
 }
 
 .thumb-preview-wrap img {
-  width: min(320px, 100%);
+  width: min(210px, 100%);
   max-width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   object-position: top center;
   border-radius: 10px;
@@ -963,8 +964,9 @@ body {
 
 .gallery-thumb-card img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
+  object-position: top center;
   display: block;
 }
 

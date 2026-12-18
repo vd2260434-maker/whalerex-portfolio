@@ -190,7 +190,7 @@
             <form id="project-form" class="project-form" novalidate>
               <input type="hidden" id="field-id" />
 
-              <!-- 1. Live Website URL (triggers automatic 16:9 homepage screenshot) -->
+              <!-- 1. Live Website URL (triggers automatic metadata / portrait screenshot preview) -->
               <div class="field">
                 <label for="field-live-url">Live Website URL <span class="req">*</span></label>
                 <input
@@ -200,24 +200,24 @@
                   autocomplete="url"
                 />
                 <small class="field-hint">
-                  Enter any public HTTP/HTTPS website URL to automatically generate a 16:9 homepage thumbnail and prefill site details.
+                  Enter any public HTTP/HTTPS website URL to automatically fetch its preview metadata (og:image) or capture a portrait website preview.
                 </small>
               </div>
 
-              <!-- 2. Automatic 16:9 Website Thumbnail Preview + Manual Replacement -->
+              <!-- 2. Automatic Portrait Website Preview Thumbnail + Manual Replacement -->
               <div class="field">
-                <label for="field-thumb-file">Website Thumbnail Preview (16:9 — Auto-Generated or Manual Upload)</label>
+                <label for="field-thumb-file">Website Preview Thumbnail (Portrait 3:4 — Auto-Generated or Manual Upload)</label>
                 <div class="upload-box">
                   <div class="upload-actions-row">
                     <input type="file" id="field-thumb-file" accept="image/*" />
                     <button type="button" class="btn-mini" id="capture-screenshot-btn" hidden>
-                      Generate 16:9 Preview
+                      Generate Preview
                     </button>
                   </div>
                   <div class="upload-meta" id="thumb-upload-meta">
                     <span class="upload-spinner" id="thumb-spinner" hidden aria-hidden="true"></span>
                     <span id="thumb-upload-status">
-                      Enter a Live Website URL above to automatically capture a 16:9 homepage screenshot, or upload an image manually.
+                      Enter a Live Website URL above to automatically fetch a preview image or capture a portrait website screenshot, or upload manually.
                     </span>
                   </div>
                   <div class="thumb-error-box" id="thumb-error-box" hidden>
@@ -225,9 +225,9 @@
                     <button type="button" class="btn-mini" id="retry-screenshot-btn">Retry Capture</button>
                   </div>
                   <div class="thumb-preview-wrap" id="thumb-preview-wrap" hidden>
-                    <img id="thumb-preview-img" src="" alt="16:9 Website Thumbnail preview" />
+                    <img id="thumb-preview-img" src="" alt="Portrait website thumbnail preview" />
                     <div class="thumb-preview-actions">
-                      <button type="button" class="btn-mini" id="regen-screenshot-btn" hidden>Regenerate Thumbnail</button>
+                      <button type="button" class="btn-mini" id="regen-screenshot-btn" hidden>Regenerate Preview</button>
                       <button type="button" class="btn-danger-sm" id="remove-thumb-btn">Remove</button>
                     </div>
                   </div>

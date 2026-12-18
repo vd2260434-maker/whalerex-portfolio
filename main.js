@@ -480,7 +480,7 @@
           ${project.is_featured ? '<span class="project-featured-badge">Featured</span>' : ""}
           ${
             project.thumbnail_url
-              ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)} 16:9 website thumbnail" loading="lazy" decoding="async" />`
+              ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)} portrait website preview" loading="lazy" decoding="async" />`
               : `<div class="project-thumb-fallback"><span>${escapeHtml(project.title)}</span></div>`
           }
         </div>
