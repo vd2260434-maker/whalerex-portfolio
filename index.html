@@ -1136,6 +1136,25 @@
     </section>
     </div>
   </main>
+  <script>
+    (function () {
+      var p = window.location.pathname.replace(/\/+$/, "") || "/";
+      if (p.indexOf("/projects/") === 0 && p !== "/projects/") p = "/projects";
+      var map = { "/": "home", "/projects": "projects", "/services": "services", "/pricing": "pricing", "/skills": "skills", "/about": "about", "/contact": "contact" };
+      var key = map[p] || "home";
+      var views = document.querySelectorAll("#page-stage > [data-page-view]");
+      for (var i = 0; i < views.length; i += 1) {
+        views[i].hidden = views[i].getAttribute("data-page-view") !== key;
+      }
+      var links = document.querySelectorAll("[data-nav-section]");
+      for (var j = 0; j < links.length; j += 1) {
+        var active = links[j].getAttribute("data-nav-section") === key;
+        links[j].classList.toggle("is-active", active);
+        if (active) links[j].setAttribute("aria-current", "page");
+        else links[j].removeAttribute("aria-current");
+      }
+    })();
+  </script>
 
   <!-- Project Details Modal (Populated dynamically from published database records) -->
   <div class="project-modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-project-title" hidden>

@@ -2825,41 +2825,78 @@ body.menu-open .whatsapp-float {
   .service-card,
   .capability-card,
   .price-card {
-    padding: 1.05rem;
+    padding: 0.92rem 1rem;
+  }
+
+  .capabilities-grid {
+    gap: 0.85rem;
   }
 
   .card-top {
-    margin-bottom: 0.65rem;
+    margin-bottom: 0.5rem;
   }
 
   .card-title {
-    font-size: 1.05rem;
-    margin-bottom: 0.6rem;
+    font-size: 1.02rem;
+    margin-bottom: 0.45rem;
   }
 
   .card-list {
-    font-size: 0.85rem;
-    gap: 0.3rem;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    gap: 0.2rem;
+  }
+
+  .card-subsection-title {
+    margin: 0.7rem 0 0.3rem;
   }
 
   .pricing-category {
-    margin-top: 1.75rem;
+    margin-top: 1.35rem;
   }
 
   .pricing-category-head {
-    margin-bottom: 1rem;
-    padding-bottom: 0.65rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .pricing-grid {
+    gap: 0.75rem;
   }
 
   .price-amount {
-    margin-top: 0.45rem;
-    font-size: 1.55rem;
+    margin-top: 0.3rem;
+    font-size: 1.42rem;
   }
 
   .price-summary,
   .price-features {
-    margin: 0.65rem 0 1rem;
-    font-size: 0.86rem;
+    margin: 0.45rem 0 0.75rem;
+    font-size: 0.84rem;
+    line-height: 1.42;
+  }
+
+  .price-features {
+    gap: 0.22rem;
+  }
+
+  .price-actions {
+    gap: 0.38rem;
+  }
+
+  .portfolio-banner {
+    padding: 0.95rem 1rem;
+    gap: 0.75rem;
+  }
+
+  .pricing-notes {
+    margin-top: 1.35rem;
+    padding: 0.95rem 1rem;
+  }
+
+  .pricing-notes-list {
+    font-size: 0.82rem;
+    gap: 0.25rem;
   }
 
   .about-facts-card {
