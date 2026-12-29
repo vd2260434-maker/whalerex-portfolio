@@ -26,18 +26,39 @@
   const bridgeProgress = document.getElementById("bridge-progress");
   const charMasks = Array.from(document.querySelectorAll(".hero-char-mask"));
   const magneticButtons = Array.from(document.querySelectorAll("[data-magnetic]"));
-  const revealTargets = Array.from(
-    document.querySelectorAll("[data-reveal-group], [data-reveal-divider]")
-  );
+  const REVEAL_SELECTOR =
+    "[data-reveal-group], [data-reveal-divider], [data-card-reveal], .project-card, .home-service-tile, .capability-card, .price-card, .skill-item, .about-studio-media, .detail-spec-card, .detail-related-card";
+  const mobileDrawerLinks = Array.from(document.querySelectorAll(".mobile-nav-link"));
+  mobileDrawerLinks.forEach((link, idx) => {
+    link.style.setProperty("--nav-idx", String(idx));
+  });
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointerQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
   const canAnimatePointer = () => !reducedMotionQuery.matches && finePointerQuery.matches;
 
   /* ========================================================================
-     1. SCROLL-TRIGGERED LINE & DIVIDER REVEALS
+     1. SCROLL-TRIGGERED LINE, DIVIDER & IMAGE CARD REVEALS (MOBILE + DESKTOP)
      ======================================================================== */
+  const tagRevealElements = (root = document) => {
+    const items = Array.from(root.querySelectorAll(REVEAL_SELECTOR));
+    let stagger = 0;
+    items.forEach((el) => {
+      if (!el.hasAttribute("data-reveal-group") && !el.hasAttribute("data-reveal-divider")) {
+        el.setAttribute("data-card-reveal", "");
+        if (!el.style.getPropertyValue("--reveal-delay")) {
+          el.style.setProperty("--reveal-delay", `${(stagger % 6) * 55}ms`);
+          stagger += 1;
+        }
+      }
+    });
+    return items;
+  };
+
+  let revealTargets = tagRevealElements(document);
+
   const revealAllImmediately = () => {
+    revealTargets = tagRevealElements(document);
     revealTargets.forEach((el) => el.classList.add("is-revealed"));
   };
 
@@ -54,13 +75,28 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -6% 0px",
+        threshold: 0.06,
+        rootMargin: "0px 0px -3% 0px",
       }
     );
 
     revealTargets.forEach((target) => revealObserver.observe(target));
   }
+
+  const checkViewportReveals = () => {
+    if (reducedMotionQuery.matches) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const pending = document.querySelectorAll(
+      "[data-page-view].is-active [data-reveal-group]:not(.is-revealed), [data-page-view].is-active [data-reveal-divider]:not(.is-revealed), [data-page-view].is-active [data-card-reveal]:not(.is-revealed)"
+    );
+    pending.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh * 0.96 && rect.bottom >= -40) {
+        el.classList.add("is-revealed");
+        if (revealObserver) revealObserver.unobserve(el);
+      }
+    });
+  };
 
   /* ========================================================================
      2. CINEMATIC HERO -> INTRODUCTION SCROLL TRANSITION
@@ -74,6 +110,7 @@
     if (header) {
       header.classList.toggle("is-scrolled", scrollY > 24);
     }
+    checkViewportReveals();
 
     if (!heroSection || !heroScrollLayer) return;
 
@@ -498,15 +535,21 @@
 
   const revealVisiblePageTargets = (container) => {
     if (!container) return;
-    const targets = Array.from(container.querySelectorAll("[data-reveal-group], [data-reveal-divider]"));
+    const targets = tagRevealElements(container);
     if (reducedMotionQuery.matches || !revealObserver) {
       targets.forEach((el) => el.classList.add("is-revealed"));
       return;
     }
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    let visibleIdx = 0;
     targets.forEach((target) => {
       const rect = target.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        target.classList.add("is-revealed");
+      if (rect.top < vh * 0.96) {
+        if (!target.classList.contains("is-revealed")) {
+          const stepDelay = Math.min(visibleIdx * 55, 280);
+          visibleIdx += 1;
+          window.setTimeout(() => target.classList.add("is-revealed"), stepDelay);
+        }
         revealObserver.unobserve(target);
       } else {
         revealObserver.observe(target);
@@ -876,6 +919,7 @@
 
     serviceDetailRoot.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
     setupImageFallbacks(serviceDetailRoot);
+    revealVisiblePageTargets(serviceDetailRoot);
     serviceDetailRoot.querySelectorAll("[data-service-quote]").forEach((btn) => {
       btn.addEventListener("click", () => selectQuoteAndGo(btn.dataset.serviceQuote));
     });
@@ -1010,6 +1054,7 @@
 
     projectDetailRoot.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
     setupImageFallbacks(projectDetailRoot);
+    revealVisiblePageTargets(projectDetailRoot);
     projectDetailRoot.querySelectorAll("[data-project-quote]").forEach((btn) => {
       btn.addEventListener("click", () => {
         selectQuoteAndGo(btn.dataset.projectQuote, `Similar to project: ${project.title}`);
@@ -1029,7 +1074,7 @@
     const enterClass = animateEnter ? " project-card--entering" : "";
 
     return `
-      <article class="project-card is-revealed${enterClass} project-card--clickable" ${enterAttr} data-project-slug="${escapeHtml(project.slug)}" data-detail-href="${escapeHtml(detailHref)}" tabindex="0" aria-label="Open ${escapeHtml(project.title)} details">
+      <article class="project-card${enterClass} project-card--clickable" ${enterAttr} data-card-reveal data-project-slug="${escapeHtml(project.slug)}" data-detail-href="${escapeHtml(detailHref)}" tabindex="0" aria-label="Open ${escapeHtml(project.title)} details">
         <a href="${escapeHtml(detailHref)}" class="project-thumb-wrap" data-route-link aria-label="View ${escapeHtml(project.title)} details">
           ${project.is_featured ? '<span class="project-featured-badge">Featured</span>' : ""}
           ${
@@ -1083,6 +1128,7 @@
   const bindProjectCardInteractions = (container) => {
     container.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
     setupImageFallbacks(container);
+    revealVisiblePageTargets(container);
     container.querySelectorAll(".project-card--clickable[data-detail-href]").forEach((card) => {
       if (card.dataset.cardLinkBound === "true") return;
       card.dataset.cardLinkBound = "true";
