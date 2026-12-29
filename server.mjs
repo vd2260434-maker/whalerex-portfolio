@@ -8,6 +8,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { WHALEREX_SCHEMA_SQL } from "./supabase/schema-sql.mjs";
 
 const execFileAsync = promisify(execFile);
 
@@ -63,6 +64,14 @@ const SUPABASE_SERVICE_ROLE_KEY = (
 ).trim();
 const SUPABASE_STORAGE_BUCKET = (process.env.SUPABASE_STORAGE_BUCKET || "project-images").trim();
 const SUPABASE_ENQUIRY_BUCKET = (process.env.SUPABASE_ENQUIRY_BUCKET || "enquiry-attachments").trim();
+const SUPABASE_POSTGRES_URL = (
+  process.env.WHALEREX_SUPABASE_POSTGRES_URL_NON_POOLING ||
+  process.env.WHALEREX_SUPABASE_POSTGRES_URL ||
+  process.env.POSTGRES_URL_NON_POOLING ||
+  process.env.POSTGRES_URL ||
+  process.env.DATABASE_URL ||
+  ""
+).trim();
 const SUPABASE_ENV_READY = Boolean(SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY);
 
 // Email notification configuration (server-side only; never exposed to browser)
@@ -124,6 +133,77 @@ if (SUPABASE_ENV_READY) {
 }
 
 const USE_SUPABASE = Boolean(supabase);
+
+let schemaBootstrapPromise = null;
+let schemaBootstrapChecked = false;
+
+async function ensureSupabaseSchemaReady() {
+  if (!USE_SUPABASE) return { ready: false, error: supabaseInitError || "Supabase is not configured." };
+  if (schemaBootstrapChecked) return { ready: true, error: null };
+
+  if (!schemaBootstrapPromise) {
+    schemaBootstrapPromise = (async () => {
+      const { error: checkErr } = await supabase.from("projects").select("id").limit(1);
+      const { error: enqErr } = await supabase.from("enquiries").select("id").limit(1);
+      if (!checkErr && !enqErr) {
+        schemaBootstrapChecked = true;
+        return { ready: true, error: null };
+      }
+
+      const missingSchema =
+        (checkErr && (checkErr.code === "PGRST205" || /schema cache|does not exist/i.test(checkErr.message || ""))) ||
+        (enqErr && (enqErr.code === "PGRST205" || /schema cache|does not exist/i.test(enqErr.message || "")));
+
+      if (missingSchema && SUPABASE_POSTGRES_URL) {
+        const postgresMod = require("postgres");
+        const sql = postgresMod(SUPABASE_POSTGRES_URL, {
+          ssl: "require",
+          max: 1,
+          connect_timeout: 15,
+          idle_timeout: 5,
+        });
+        try {
+          await sql.unsafe(WHALEREX_SCHEMA_SQL);
+          // Also ensure public storage read policies exist (ignore if already owned by supabase_admin)
+          try {
+            await sql.unsafe(`
+              drop policy if exists "Public can read project images" on storage.objects;
+              create policy "Public can read project images" on storage.objects for select to public using (bucket_id = 'project-images');
+              drop policy if exists "Public can read enquiry attachments" on storage.objects;
+              create policy "Public can read enquiry attachments" on storage.objects for select to public using (bucket_id = 'enquiry-attachments');
+            `);
+          } catch {
+            // Public bucket flag is already set to true above
+          }
+        } finally {
+          await sql.end({ timeout: 5 }).catch(() => {});
+        }
+
+        // Wait briefly for PostgREST schema cache reload and verify real query
+        for (let i = 0; i < 6; i += 1) {
+          const retryProj = await supabase.from("projects").select("id").limit(1);
+          const retryEnq = await supabase.from("enquiries").select("id").limit(1);
+          if (!retryProj.error && !retryEnq.error) {
+            schemaBootstrapChecked = true;
+            return { ready: true, error: null };
+          }
+          await new Promise((r) => setTimeout(r, 400));
+        }
+      }
+
+      const finalCheck = await supabase.from("projects").select("id").limit(1);
+      if (finalCheck.error) {
+        return { ready: false, error: finalCheck.error.message || "Projects table is not initialized." };
+      }
+      schemaBootstrapChecked = true;
+      return { ready: true, error: null };
+    })().finally(() => {
+      schemaBootstrapPromise = null;
+    });
+  }
+
+  return schemaBootstrapPromise;
+}
 
 if (!USE_SUPABASE && !IS_VERCEL) {
   const Database = require("better-sqlite3");
@@ -1704,7 +1784,7 @@ function buildCookieString(req, value, maxAgeSeconds) {
   return parts.join("; ");
 }
 
-function ensureDatabaseReady(req, res, next) {
+async function ensureDatabaseReady(req, res, next) {
   if (!USE_SUPABASE && !sqliteDb) {
     const missing = [];
     if (!SUPABASE_URL) missing.push("WHALEREX_SUPABASE_SUPABASE_URL / SUPABASE_URL");
@@ -1718,6 +1798,20 @@ function ensureDatabaseReady(req, res, next) {
       error: reason,
       missingEnv: missing,
     });
+  }
+  if (USE_SUPABASE && !schemaBootstrapChecked) {
+    try {
+      const schemaState = await ensureSupabaseSchemaReady();
+      if (!schemaState.ready) {
+        return res.status(503).json({
+          error: schemaState.error || "Supabase schema is not ready.",
+        });
+      }
+    } catch (err) {
+      return res.status(503).json({
+        error: err?.message || "Failed to verify Supabase database schema.",
+      });
+    }
   }
   return next();
 }
@@ -1812,15 +1906,17 @@ app.get("/api/health", async (req, res) => {
 
   if (USE_SUPABASE) {
     try {
-      const { error: projectsErr } = await supabase
-        .from("projects")
-        .select("id", { head: true, count: "exact" })
-        .limit(1);
-      if (projectsErr) {
-        databaseError = projectsErr.message || "Supabase projects query failed.";
+      const schemaState = await ensureSupabaseSchemaReady();
+      if (!schemaState.ready) {
+        databaseError = schemaState.error || "Supabase tables are not accessible.";
       } else {
-        supabaseConnected = true;
-        databaseReady = true;
+        const { error: projectsErr } = await supabase.from("projects").select("id").limit(1);
+        if (projectsErr) {
+          databaseError = projectsErr.message || "Supabase projects query failed.";
+        } else {
+          supabaseConnected = true;
+          databaseReady = true;
+        }
       }
 
       const { error: bucketErr } = await supabase.storage.getBucket(SUPABASE_STORAGE_BUCKET);
