@@ -2399,16 +2399,13 @@ if (!IS_VERCEL) {
     res.sendFile(path.join(__dirname, "admin", "index.html"));
   });
 
-  // Public Project detail deep-link route
-  app.get("/projects/:slug", (req, res) => {
+  // Public multi-page & deep-link routes
+  app.get(["/", "/projects", "/projects/:slug", "/services", "/pricing", "/skills", "/about", "/contact"], (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
   });
 
   // Public Portfolio static assets
   app.use(express.static(__dirname));
-  app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
-  });
 }
 
 const isDirectCli = process.argv[1] && path.resolve(process.argv[1]) === __filename;

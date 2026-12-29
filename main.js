@@ -242,41 +242,87 @@
   magneticButtons.forEach(attachMagneticBehavior);
 
   /* ========================================================================
-     5. ACTIVE NAVIGATION INDICATOR & MOBILE MENU
+     5. MULTI-PAGE ROUTING (HISTORY API), ACTIVE NAV & MOBILE MENU
      ======================================================================== */
-  const navLinks = Array.from(document.querySelectorAll("[data-nav-section]"));
-  const trackedSectionIds = ["hero", "projects", "services", "pricing", "skills", "about", "contact"];
-  const trackedSections = trackedSectionIds
-    .map((id) => document.getElementById(id))
-    .filter(Boolean);
+  const ROUTES = {
+    "/": {
+      key: "home",
+      title: "WHALEREX — Freelance Web Developer & Digital Designer",
+      desc: "WHALEREX — Freelance Web Developer & Digital Designer in Tamil Nadu, India. Custom portfolios, business websites, academy platforms, e-commerce stores, and admin dashboards.",
+    },
+    "/projects": {
+      key: "projects",
+      title: "Projects — WHALEREX Portfolio",
+      desc: "Published websites, custom web platforms, and interactive digital builds by WHALEREX.",
+    },
+    "/services": {
+      key: "services",
+      title: "Services — WHALEREX Portfolio",
+      desc: "Personal portfolios, business websites, academy & educational sites, e-commerce stores, admin dashboards, and custom web apps.",
+    },
+    "/pricing": {
+      key: "pricing",
+      title: "Pricing (INR) — WHALEREX Portfolio",
+      desc: "Transparent INR web development packages for business websites, academies, e-commerce stores, and personal portfolios.",
+    },
+    "/skills": {
+      key: "skills",
+      title: "Skills & Technologies — WHALEREX Portfolio",
+      desc: "Core programming languages, UI/UX design tools, and modern web technologies used by WHALEREX.",
+    },
+    "/about": {
+      key: "about",
+      title: "About & Process — WHALEREX Portfolio",
+      desc: "About WHALEREX in Tamil Nadu, India — design philosophy, approach, and 5-step delivery process.",
+    },
+    "/contact": {
+      key: "contact",
+      title: "Contact — WHALEREX Portfolio",
+      desc: "Discuss your website or web application idea via enquiry form, email, GitHub, or WhatsApp.",
+    },
+  };
 
-  const setActiveNav = (sectionId) => {
+  const pageViews = Array.from(document.querySelectorAll("[data-page-view]"));
+  const navLinks = Array.from(document.querySelectorAll("[data-nav-section]"));
+  const footerNavLinks = Array.from(document.querySelectorAll(".site-footer a[data-route-link]"));
+  const metaDescEl = document.querySelector('meta[name="description"]');
+  const menuToggle = document.getElementById("menu-toggle");
+  const mobileDrawer = document.getElementById("mobile-nav-drawer");
+  let currentRouteKey = "home";
+
+  const normalizeRoutePath = (rawPath) => {
+    const clean = String(rawPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
+    if (clean.startsWith("/projects/")) return "/projects";
+    return ROUTES[clean] ? clean : "/";
+  };
+
+  const setActiveNav = (routeKey) => {
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.dataset.navSection === sectionId);
+      link.classList.toggle("is-active", link.dataset.navSection === routeKey);
+    });
+    footerNavLinks.forEach((link) => {
+      const targetKey = ROUTES[normalizeRoutePath(link.getAttribute("href"))]?.key;
+      link.classList.toggle("is-active", targetKey === routeKey);
     });
   };
 
-  if ("IntersectionObserver" in window && trackedSections.length) {
-    const navObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActiveNav(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: "-30% 0px -55% 0px",
-        threshold: [0.05, 0.25, 0.5],
+  const revealVisiblePageTargets = (container) => {
+    if (!container) return;
+    const targets = Array.from(container.querySelectorAll("[data-reveal-group], [data-reveal-divider]"));
+    if (reducedMotionQuery.matches || !revealObserver) {
+      targets.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+    targets.forEach((target) => {
+      const rect = target.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        target.classList.add("is-revealed");
+        revealObserver.unobserve(target);
+      } else {
+        revealObserver.observe(target);
       }
-    );
-
-    trackedSections.forEach((sec) => navObserver.observe(sec));
-  }
-
-  const menuToggle = document.getElementById("menu-toggle");
-  const mobileDrawer = document.getElementById("mobile-nav-drawer");
+    });
+  };
 
   const setMobileMenuOpen = (isOpen) => {
     if (!menuToggle || !mobileDrawer) return;
@@ -287,14 +333,80 @@
     document.body.classList.toggle("menu-open", isOpen);
   };
 
+  const navigateTo = (targetPath, { replace = false, hash = "" } = {}) => {
+    const rawStr = String(targetPath || "/");
+    const [pathPart, inlineHash] = rawStr.split("#");
+    const canonicalPath = normalizeRoutePath(pathPart || "/");
+    const route = ROUTES[canonicalPath] || ROUTES["/"];
+    const targetHash = hash || (inlineHash ? `#${inlineHash}` : "");
+
+    currentRouteKey = route.key;
+    let activeViewEl = null;
+
+    pageViews.forEach((view) => {
+      const isMatch = view.dataset.pageView === route.key;
+      view.hidden = !isMatch;
+      view.classList.toggle("is-active", isMatch);
+      if (isMatch) activeViewEl = view;
+    });
+
+    document.title = route.title;
+    if (metaDescEl) metaDescEl.setAttribute("content", route.desc);
+    setActiveNav(route.key);
+    setMobileMenuOpen(false);
+
+    if (!rawStr.startsWith("/projects/")) {
+      const urlWithHash = targetHash ? `${canonicalPath}${targetHash}` : canonicalPath;
+      if (replace) {
+        window.history.replaceState({ routeKey: route.key }, "", urlWithHash);
+      } else if (window.location.pathname !== canonicalPath || targetHash) {
+        window.history.pushState({ routeKey: route.key }, "", urlWithHash);
+      }
+    }
+
+    if (targetHash) {
+      const anchor = document.querySelector(targetHash);
+      if (anchor) {
+        anchor.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+      }
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+
+    window.requestAnimationFrame(() => {
+      revealVisiblePageTargets(activeViewEl);
+      updateScrollEffects();
+    });
+  };
+
+  document.addEventListener("click", (event) => {
+    const routeLink = event.target.closest("a[data-route-link]");
+    if (!routeLink) return;
+    if (
+      event.defaultPrevented ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      routeLink.target === "_blank"
+    ) {
+      return;
+    }
+    const href = routeLink.getAttribute("href");
+    if (!href || href.startsWith("http") || href.startsWith("mailto:")) return;
+    event.preventDefault();
+    navigateTo(href);
+  });
+
+  document.querySelector(".footer-top-btn")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
+  });
+
   if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener("click", () => {
       const currentlyOpen = menuToggle.getAttribute("aria-expanded") === "true";
       setMobileMenuOpen(!currentlyOpen);
-    });
-
-    mobileDrawer.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMobileMenuOpen(false));
     });
 
     window.addEventListener("resize", () => {
@@ -304,10 +416,30 @@
     });
   }
 
+  window.addEventListener("popstate", () => {
+    const pathname = window.location.pathname;
+    if (pathname.startsWith("/projects/")) {
+      navigateTo("/projects", { replace: true });
+      const slug = decodeURIComponent(pathname.replace(/^\/projects\//, "").replace(/\/$/, ""));
+      const target = publishedProjects.find((p) => p.slug === slug);
+      if (target) openProjectDetailsModal(target, false);
+    } else {
+      if (projectModal && !projectModal.hidden) {
+        projectModal.hidden = true;
+        document.body.classList.remove("modal-open");
+      }
+      navigateTo(pathname, { replace: true, hash: window.location.hash });
+    }
+  });
+
+  // Render initial route synchronously from window.location.pathname
+  navigateTo(window.location.pathname, { replace: true, hash: window.location.hash });
+
   /* ========================================================================
      6. CONNECTED PUBLIC PROJECTS (DATABASE-BACKED, PUBLISHED ONLY)
      ======================================================================== */
   const projectsRoot = document.getElementById("public-projects-root");
+  const homeProjectsPreviewRoot = document.getElementById("home-projects-preview-root");
   const viewMoreProjectsBtn = document.getElementById("view-more-projects-btn");
   const projectModal = document.getElementById("project-modal");
   const modalCategory = document.getElementById("modal-project-category");
@@ -429,7 +561,7 @@
     projectModal.hidden = true;
     document.body.classList.remove("modal-open");
     if (window.location.pathname.startsWith("/projects/")) {
-      window.history.replaceState(null, "", "/#projects");
+      window.history.replaceState(null, "", "/projects");
     }
     if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
       lastFocusedElement.focus();
@@ -451,10 +583,10 @@
     }
   });
 
-  const renderEmptyProjectsState = () => {
-    if (!projectsRoot) return;
-    projectsRoot.innerHTML = `
-      <div class="projects-empty-state" id="projects-empty-state">
+  const renderEmptyProjectsState = (container = projectsRoot) => {
+    if (!container) return;
+    container.innerHTML = `
+      <div class="projects-empty-state">
         <span class="empty-indicator" aria-hidden="true"></span>
         <h3 class="empty-headline">NEW PROJECTS ARE ON THE WAY.</h3>
         <p class="empty-subtext">Explore upcoming work and digital experiences.</p>
@@ -569,22 +701,38 @@
     viewMoreProjectsBtn.setAttribute("aria-expanded", String(showAllProjects));
   };
 
+  const renderHomeProjectsPreview = () => {
+    if (!homeProjectsPreviewRoot) return;
+    if (!publishedProjects.length) {
+      renderEmptyProjectsState(homeProjectsPreviewRoot);
+      return;
+    }
+    const featuredFirst = [
+      ...publishedProjects.filter((p) => p.is_featured),
+      ...publishedProjects.filter((p) => !p.is_featured),
+    ].slice(0, 2);
+
+    const cardsHtml = featuredFirst.map((project, idx) => buildProjectCardHtml(project, idx, false)).join("");
+    homeProjectsPreviewRoot.innerHTML = `<div class="projects-grid projects-grid--preview">${cardsHtml}</div>`;
+    bindProjectCardInteractions(homeProjectsPreviewRoot);
+  };
+
   const renderPublishedProjects = () => {
+    renderHomeProjectsPreview();
     if (!projectsRoot) return;
     if (!publishedProjects.length) {
       syncViewMoreButton();
-      renderEmptyProjectsState();
+      renderEmptyProjectsState(projectsRoot);
       return;
     }
 
-    const visibleList = showAllProjects
-      ? publishedProjects
-      : publishedProjects.slice(0, INITIAL_VISIBLE_PROJECTS);
+    // Projects page displays all published projects cleanly
+    showAllProjects = true;
+    syncViewMoreButton();
 
-    const cardsHtml = visibleList.map((project, idx) => buildProjectCardHtml(project, idx, false)).join("");
+    const cardsHtml = publishedProjects.map((project, idx) => buildProjectCardHtml(project, idx, false)).join("");
     projectsRoot.innerHTML = `<div class="projects-grid">${cardsHtml}</div>`;
     bindProjectCardInteractions(projectsRoot);
-    syncViewMoreButton();
   };
 
   const expandAllProjects = () => {
@@ -639,7 +787,8 @@
         }
       }
     } catch {
-      renderEmptyProjectsState();
+      renderHomeProjectsPreview();
+      renderEmptyProjectsState(projectsRoot);
     }
   };
 
@@ -675,12 +824,9 @@
       if (messageInput && !messageInput.value.trim()) {
         messageInput.value = `Interested in: ${selectedPackage}\n\nProject details:\n`;
       }
-      const contactSection = document.getElementById("contact");
-      if (contactSection) {
-        contactSection.scrollIntoView({ behavior: reducedMotionQuery.matches ? "auto" : "smooth" });
-      }
+      navigateTo("/contact", { hash: "#enquiry-form" });
       if (nameInput) {
-        setTimeout(() => nameInput.focus(), reducedMotionQuery.matches ? 0 : 450);
+        setTimeout(() => nameInput.focus(), 200);
       }
     });
   });

@@ -50,18 +50,18 @@
        ========================================================= -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#hero" class="brand-mark link-underline" aria-label="WHALEREX Home">
+      <a href="/" class="brand-mark link-underline" data-route-link data-nav-section="home" aria-label="WHALEREX Home">
         <span>WHALERE</span><span class="brand-x">X</span>
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Primary Navigation">
-        <a href="#hero" class="nav-link link-underline is-active" data-nav-section="hero">Home</a>
-        <a href="#projects" class="nav-link link-underline" data-nav-section="projects">Projects</a>
-        <a href="#services" class="nav-link link-underline" data-nav-section="services">Services</a>
-        <a href="#pricing" class="nav-link link-underline" data-nav-section="pricing">Pricing</a>
-        <a href="#skills" class="nav-link link-underline" data-nav-section="skills">Skills</a>
-        <a href="#about" class="nav-link link-underline" data-nav-section="about">About</a>
-        <a href="#contact" class="nav-link link-underline" data-nav-section="contact">Contact</a>
+        <a href="/" class="nav-link link-underline is-active" data-route-link data-nav-section="home">Home</a>
+        <a href="/projects" class="nav-link link-underline" data-route-link data-nav-section="projects">Projects</a>
+        <a href="/services" class="nav-link link-underline" data-route-link data-nav-section="services">Services</a>
+        <a href="/pricing" class="nav-link link-underline" data-route-link data-nav-section="pricing">Pricing</a>
+        <a href="/skills" class="nav-link link-underline" data-route-link data-nav-section="skills">Skills</a>
+        <a href="/about" class="nav-link link-underline" data-route-link data-nav-section="about">About</a>
+        <a href="/contact" class="nav-link link-underline" data-route-link data-nav-section="contact">Contact</a>
       </nav>
 
       <button
@@ -81,13 +81,13 @@
   <!-- Mobile Navigation Drawer -->
   <div class="mobile-nav-drawer" id="mobile-nav-drawer" aria-hidden="true">
     <nav class="mobile-nav-links" aria-label="Mobile Navigation">
-      <a href="#hero" class="mobile-nav-link" data-nav-section="hero">Home</a>
-      <a href="#projects" class="mobile-nav-link" data-nav-section="projects">Projects</a>
-      <a href="#services" class="mobile-nav-link" data-nav-section="services">Services</a>
-      <a href="#pricing" class="mobile-nav-link" data-nav-section="pricing">Pricing</a>
-      <a href="#skills" class="mobile-nav-link" data-nav-section="skills">Skills</a>
-      <a href="#about" class="mobile-nav-link" data-nav-section="about">About</a>
-      <a href="#contact" class="mobile-nav-link" data-nav-section="contact">Contact</a>
+      <a href="/" class="mobile-nav-link is-active" data-route-link data-nav-section="home">Home</a>
+      <a href="/projects" class="mobile-nav-link" data-route-link data-nav-section="projects">Projects</a>
+      <a href="/services" class="mobile-nav-link" data-route-link data-nav-section="services">Services</a>
+      <a href="/pricing" class="mobile-nav-link" data-route-link data-nav-section="pricing">Pricing</a>
+      <a href="/skills" class="mobile-nav-link" data-route-link data-nav-section="skills">Skills</a>
+      <a href="/about" class="mobile-nav-link" data-route-link data-nav-section="about">About</a>
+      <a href="/contact" class="mobile-nav-link" data-route-link data-nav-section="contact">Contact</a>
     </nav>
     <div class="mobile-nav-meta">
       <p>Tamil Nadu, India</p>
@@ -95,271 +95,330 @@
     </div>
   </div>
 
-  <main>
+  <main id="page-stage">
     <!-- =========================================================
-         SECTION 1: HERO — KINETIC TYPOGRAPHY + SCROLL STAGE
+         PAGE 1: HOME (/) — HERO, INTRO, FEATURED PREVIEW & SERVICES PREVIEW
          ========================================================= -->
-    <section id="hero" class="hero-section" aria-label="Hero">
-      <div class="hero-sticky">
-        <div class="hero-ambient-grid" aria-hidden="true"></div>
-        <div class="hero-cursor-glow" id="hero-cursor-glow" aria-hidden="true"></div>
+    <div class="page-view is-active" data-page-view="home">
+      <section id="hero" class="hero-section" aria-label="Hero">
+        <div class="hero-sticky">
+          <div class="hero-ambient-grid" aria-hidden="true"></div>
+          <div class="hero-cursor-glow" id="hero-cursor-glow" aria-hidden="true"></div>
 
-        <div class="container hero-stage-inner">
-          <div class="hero-meta">
-            <span class="meta-dot" aria-hidden="true"></span>
-            <span class="meta-label">FREELANCE WEB DEVELOPER &amp; DIGITAL DESIGNER · TAMIL NADU, INDIA</span>
-          </div>
-
-          <div class="hero-scroll-layer" id="hero-scroll-layer">
-            <div class="hero-parallax-layer" id="hero-parallax-layer">
-              <h1 class="hero-wordmark" aria-label="WHALEREX">
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 0;" data-depth="0.55">W</span>
-                </span>
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 1;" data-depth="0.75">H</span>
-                </span>
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 2;" data-depth="0.95">A</span>
-                </span>
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 3;" data-depth="1.05">L</span>
-                </span>
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 4;" data-depth="1.05">E</span>
-                </span>
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 5;" data-depth="0.95">R</span>
-                </span>
-                <span class="hero-char-mask" aria-hidden="true">
-                  <span class="hero-char" style="--char-index: 6;" data-depth="0.75">E</span>
-                </span>
-                <span class="hero-char-mask hero-char-mask--x" aria-hidden="true">
-                  <span class="hero-char hero-char--x" style="--char-index: 7;" data-depth="1.35">X</span>
-                </span>
-              </h1>
+          <div class="container hero-stage-inner">
+            <div class="hero-meta">
+              <span class="meta-dot" aria-hidden="true"></span>
+              <span class="meta-label">FREELANCE WEB DEVELOPER &amp; DIGITAL DESIGNER · TAMIL NADU, INDIA</span>
             </div>
 
-            <div class="hero-bottom-bar">
-              <p class="hero-tagline">
-                Crafting modern, responsive websites and practical digital systems built on obsidian contrast, kinetic form, and electric teal precision.
-              </p>
+            <div class="hero-scroll-layer" id="hero-scroll-layer">
+              <div class="hero-parallax-layer" id="hero-parallax-layer">
+                <h1 class="hero-wordmark" aria-label="WHALEREX">
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 0;" data-depth="0.55">W</span>
+                  </span>
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 1;" data-depth="0.75">H</span>
+                  </span>
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 2;" data-depth="0.95">A</span>
+                  </span>
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 3;" data-depth="1.05">L</span>
+                  </span>
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 4;" data-depth="1.05">E</span>
+                  </span>
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 5;" data-depth="0.95">R</span>
+                  </span>
+                  <span class="hero-char-mask" aria-hidden="true">
+                    <span class="hero-char" style="--char-index: 6;" data-depth="0.75">E</span>
+                  </span>
+                  <span class="hero-char-mask hero-char-mask--x" aria-hidden="true">
+                    <span class="hero-char hero-char--x" style="--char-index: 7;" data-depth="1.35">X</span>
+                  </span>
+                </h1>
+              </div>
 
-              <div class="hero-cta-group">
-                <a href="#projects" class="btn-magnetic" data-magnetic>
-                  <span class="btn-magnetic-content">
-                    <span class="btn-label">Selected Projects</span>
-                    <span class="btn-arrow" aria-hidden="true">↓</span>
-                  </span>
-                </a>
-                <a href="#contact" class="btn-magnetic btn-magnetic--ghost" data-magnetic>
-                  <span class="btn-magnetic-content">
-                    <span class="btn-label">Discuss a Project</span>
-                    <span class="btn-arrow" aria-hidden="true">→</span>
-                  </span>
-                </a>
+              <div class="hero-bottom-bar">
+                <p class="hero-tagline">
+                  Crafting modern, responsive websites and practical digital systems built on obsidian contrast, kinetic form, and electric teal precision.
+                </p>
+
+                <div class="hero-cta-group">
+                  <a href="/projects" class="btn-magnetic" data-magnetic data-route-link>
+                    <span class="btn-magnetic-content">
+                      <span class="btn-label">View All Projects</span>
+                      <span class="btn-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                  <a href="/contact" class="btn-magnetic btn-magnetic--ghost" data-magnetic data-route-link>
+                    <span class="btn-magnetic-content">
+                      <span class="btn-label">Discuss a Project</span>
+                      <span class="btn-arrow" aria-hidden="true">→</span>
+                    </span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="hero-scroll-bridge" aria-hidden="true">
-            <span class="bridge-label">SCROLL</span>
-            <span class="bridge-track">
-              <span class="bridge-progress" id="bridge-progress"></span>
-            </span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 2: INTRODUCTION — CREATIVE TEXT REVEAL & PHILOSOPHY
-         ========================================================= -->
-    <section id="introduction" class="intro-section" aria-labelledby="intro-heading">
-      <div class="container">
-        <div class="editorial-divider" data-reveal-divider></div>
-
-        <div class="intro-grid">
-          <div class="intro-aside">
-            <span class="section-index">01 / INTRODUCTION</span>
-          </div>
-
-          <div class="intro-main">
-            <h2 id="intro-heading" class="intro-headline" data-reveal-group>
-              <span class="reveal-line">
-                <span class="reveal-line-inner" style="--line-index: 0;">Designing digital</span>
+            <div class="hero-scroll-bridge" aria-hidden="true">
+              <span class="bridge-label">SCROLL</span>
+              <span class="bridge-track">
+                <span class="bridge-progress" id="bridge-progress"></span>
               </span>
-              <span class="reveal-line">
-                <span class="reveal-line-inner" style="--line-index: 1;">experiences shaped by</span>
-              </span>
-              <span class="reveal-line">
-                <span class="reveal-line-inner text-teal" style="--line-index: 2;">kinetic precision.</span>
-              </span>
-            </h2>
-
-            <p class="intro-lead" data-reveal-group>
-              <span class="reveal-line">
-                <span class="reveal-line-inner" style="--line-index: 3;">
-                  Every surface begins in stillness—calibrated contrast, deliberate
-                </span>
-              </span>
-              <span class="reveal-line">
-                <span class="reveal-line-inner" style="--line-index: 4;">
-                  typography, and motion that serves real business clarity.
-                </span>
-              </span>
-            </p>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div class="editorial-divider editorial-divider--spaced" data-reveal-divider></div>
+      <!-- Home Short Introduction & Philosophy Statement -->
+      <section id="introduction" class="intro-section intro-section--compact" aria-labelledby="intro-heading">
+        <div class="container">
+          <div class="editorial-divider" data-reveal-divider></div>
 
-        <div id="philosophy" class="philosophy-block">
           <div class="intro-grid">
             <div class="intro-aside">
-              <span class="section-index">02 / PHILOSOPHY</span>
+              <span class="section-index">01 / INTRODUCTION</span>
             </div>
 
-            <div class="philosophy-content">
-              <blockquote class="philosophy-statement" data-reveal-group>
+            <div class="intro-main">
+              <h2 id="intro-heading" class="intro-headline" data-reveal-group>
                 <span class="reveal-line">
-                  <span class="reveal-line-inner" style="--line-index: 0;">
-                    "Motion is never ornament. It is the quiet architecture
+                  <span class="reveal-line-inner" style="--line-index: 0;">Designing digital</span>
+                </span>
+                <span class="reveal-line">
+                  <span class="reveal-line-inner" style="--line-index: 1;">experiences shaped by</span>
+                </span>
+                <span class="reveal-line">
+                  <span class="reveal-line-inner text-teal" style="--line-index: 2;">kinetic precision.</span>
+                </span>
+              </h2>
+
+              <p class="intro-lead" data-reveal-group>
+                <span class="reveal-line">
+                  <span class="reveal-line-inner" style="--line-index: 3;">
+                    Every surface begins in stillness—calibrated contrast, deliberate
                   </span>
                 </span>
                 <span class="reveal-line">
-                  <span class="reveal-line-inner" style="--line-index: 1;">
-                    that connects typographic presence to felt interaction."
+                  <span class="reveal-line-inner" style="--line-index: 4;">
+                    typography, and motion that serves real business clarity.
+                  </span>
+                </span>
+              </p>
+
+              <blockquote class="philosophy-statement philosophy-statement--home" data-reveal-group>
+                <span class="reveal-line">
+                  <span class="reveal-line-inner" style="--line-index: 0;">
+                    "Motion is never ornament. It is the quiet architecture connecting typographic presence to felt interaction."
                   </span>
                 </span>
               </blockquote>
-
-              <div class="philosophy-pillars" role="list">
-                <article class="pillar-item" role="listitem" data-reveal-group>
-                  <div class="editorial-divider" data-reveal-divider></div>
-                  <div class="pillar-row">
-                    <span class="pillar-num">01</span>
-                    <h3 class="pillar-title">Intentional Restraint</h3>
-                    <p class="pillar-copy">
-                      Dark negative space frames every typographic gesture, letting light and contrast direct focus without visual noise.
-                    </p>
-                  </div>
-                </article>
-
-                <article class="pillar-item" role="listitem" data-reveal-group>
-                  <div class="editorial-divider" data-reveal-divider></div>
-                  <div class="pillar-row">
-                    <span class="pillar-num">02</span>
-                    <h3 class="pillar-title">Fluid Continuity</h3>
-                    <p class="pillar-copy">
-                      Scroll transitions and micro-interactions link sections into one continuous spatial narrative rather than isolated screens.
-                    </p>
-                  </div>
-                </article>
-
-                <article class="pillar-item" role="listitem" data-reveal-group>
-                  <div class="editorial-divider" data-reveal-divider></div>
-                  <div class="pillar-row">
-                    <span class="pillar-num">03</span>
-                    <h3 class="pillar-title">Tactile Responsiveness</h3>
-                    <p class="pillar-copy">
-                      Lightweight transforms honor pointer nuance on desktop while staying effortless, calm, and accessible across every device.
-                    </p>
-                  </div>
-                  <div class="editorial-divider" data-reveal-divider></div>
-                </article>
-              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <!-- Home Compact Featured Projects Preview -->
+      <section id="home-projects-preview" class="section-block section-surface" aria-labelledby="home-projects-heading">
+        <div class="container">
+          <div class="editorial-divider" data-reveal-divider></div>
+
+          <div class="section-header-grid">
+            <div>
+              <span class="section-index">02 / FEATURED PREVIEW</span>
+            </div>
+            <div class="projects-header-row">
+              <div>
+                <h2 id="home-projects-heading" class="section-heading" data-reveal-group>
+                  <span class="reveal-line">
+                    <span class="reveal-line-inner" style="--line-index: 0;">Featured</span>
+                  </span>
+                  <span class="reveal-line">
+                    <span class="reveal-line-inner text-teal" style="--line-index: 1;">projects.</span>
+                  </span>
+                </h2>
+                <p class="section-subtitle">
+                  A preview of live client websites and custom web solutions published in the WHALEREX archive.
+                </p>
+              </div>
+              <a href="/projects" class="btn-magnetic btn-magnetic--ghost projects-view-more-btn" data-magnetic data-route-link>
+                <span class="btn-magnetic-content">
+                  <span class="btn-label">View All Projects</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div id="home-projects-preview-root" class="public-projects-root" aria-live="polite">
+            <div class="projects-empty-state">
+              <span class="empty-indicator" aria-hidden="true"></span>
+              <h3 class="empty-headline">NEW PROJECTS ARE ON THE WAY.</h3>
+              <p class="empty-subtext">Explore upcoming work and digital experiences.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Home Compact Services Preview -->
+      <section id="home-services-preview" class="section-block" aria-labelledby="home-services-heading">
+        <div class="container">
+          <div class="editorial-divider" data-reveal-divider></div>
+
+          <div class="section-header-grid">
+            <div>
+              <span class="section-index">03 / SERVICES OVERVIEW</span>
+            </div>
+            <div class="projects-header-row">
+              <div>
+                <h2 id="home-services-heading" class="section-heading" data-reveal-group>
+                  <span class="reveal-line">
+                    <span class="reveal-line-inner" style="--line-index: 0;">What I Can</span>
+                  </span>
+                  <span class="reveal-line">
+                    <span class="reveal-line-inner text-teal" style="--line-index: 1;">build for you.</span>
+                  </span>
+                </h2>
+                <p class="section-subtitle">
+                  Websites, stores, educational platforms, and admin dashboards tailored to business goals.
+                </p>
+              </div>
+              <a href="/services" class="btn-magnetic btn-magnetic--ghost projects-view-more-btn" data-magnetic data-route-link>
+                <span class="btn-magnetic-content">
+                  <span class="btn-label">Explore Services</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="home-services-preview-grid">
+            <a href="/services" class="home-service-tile" data-route-link>
+              <span class="card-letter">A</span>
+              <h3>Personal Portfolios</h3>
+              <p>Freelancer, developer &amp; designer branding sites.</p>
+            </a>
+            <a href="/services" class="home-service-tile" data-route-link>
+              <span class="card-letter">B</span>
+              <h3>Business Websites</h3>
+              <p>Company, startup, corporate &amp; service websites.</p>
+            </a>
+            <a href="/services" class="home-service-tile" data-route-link>
+              <span class="card-letter">C</span>
+              <h3>Academy &amp; Tuition</h3>
+              <p>Courses, enquiries, student records &amp; fee portals.</p>
+            </a>
+            <a href="/services" class="home-service-tile" data-route-link>
+              <span class="card-letter">D</span>
+              <h3>E-commerce Stores</h3>
+              <p>Product catalogues, cart flows &amp; order tracking.</p>
+            </a>
+            <a href="/services" class="home-service-tile" data-route-link>
+              <span class="card-letter">E</span>
+              <h3>Admin Dashboards</h3>
+              <p>Secure login, records, reports &amp; data filtering.</p>
+            </a>
+            <a href="/services" class="home-service-tile" data-route-link>
+              <span class="card-letter">F</span>
+              <h3>Custom Web Apps</h3>
+              <p>Booking platforms &amp; bespoke business software.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- =========================================================
-         SECTION 3: SELECTED PROJECTS (COMPLETED WORK ONLY)
+         PAGE 2: PROJECTS (/projects)
          ========================================================= -->
-    <section id="projects" class="section-block" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="editorial-divider" data-reveal-divider></div>
+    <div class="page-view" data-page-view="projects" hidden>
+      <section id="projects" class="section-block page-top-section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="editorial-divider" data-reveal-divider></div>
 
-        <div class="section-header-grid">
-          <div>
-            <span class="section-index">03 / SELECTED PROJECTS</span>
-          </div>
-          <div class="projects-header-row">
+          <div class="section-header-grid">
             <div>
-              <h2 id="projects-heading" class="section-heading" data-reveal-group>
+              <span class="section-index">01 / SELECTED PROJECTS</span>
+            </div>
+            <div class="projects-header-row">
+              <div>
+                <h1 id="projects-heading" class="section-heading" data-reveal-group>
+                  <span class="reveal-line">
+                    <span class="reveal-line-inner" style="--line-index: 0;">Selected</span>
+                  </span>
+                  <span class="reveal-line">
+                    <span class="reveal-line-inner text-teal" style="--line-index: 1;">projects.</span>
+                  </span>
+                </h1>
+                <p class="section-subtitle">
+                  Published client work and digital builds managed directly through the WHALEREX studio archive.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="view-more-projects-btn"
+                class="btn-magnetic btn-magnetic--ghost projects-view-more-btn"
+                data-magnetic
+                aria-expanded="false"
+                hidden
+              >
+                <span class="btn-magnetic-content">
+                  <span class="btn-label">VIEW MORE PROJECTS</span>
+                  <span class="btn-arrow" aria-hidden="true">↓</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div id="public-projects-root" class="public-projects-root" aria-live="polite">
+            <div class="projects-empty-state" id="projects-empty-state">
+              <span class="empty-indicator" aria-hidden="true"></span>
+              <h2 class="empty-headline">NEW PROJECTS ARE ON THE WAY.</h2>
+              <p class="empty-subtext">Explore upcoming work and digital experiences.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PAGE 3: SERVICES (/services)
+         ========================================================= -->
+    <div class="page-view" data-page-view="services" hidden>
+      <section id="services" class="section-block page-top-section" aria-labelledby="capabilities-heading">
+        <div class="container">
+          <div class="editorial-divider" data-reveal-divider></div>
+
+          <div class="section-header-grid">
+            <div>
+              <span class="section-index">01 / WHAT I CAN BUILD</span>
+            </div>
+            <div>
+              <h1 id="capabilities-heading" class="section-heading" data-reveal-group>
                 <span class="reveal-line">
-                  <span class="reveal-line-inner" style="--line-index: 0;">Selected</span>
+                  <span class="reveal-line-inner" style="--line-index: 0;">What I Can Build</span>
                 </span>
                 <span class="reveal-line">
-                  <span class="reveal-line-inner text-teal" style="--line-index: 1;">projects.</span>
+                  <span class="reveal-line-inner text-teal" style="--line-index: 1;">for your brand.</span>
                 </span>
-              </h2>
+              </h1>
               <p class="section-subtitle">
-                Published client work and digital builds managed directly through the WHALEREX studio archive.
+                Every project is designed around the client's actual requirements, business goals, and preferred experience.
               </p>
             </div>
-            <button
-              type="button"
-              id="view-more-projects-btn"
-              class="btn-magnetic btn-magnetic--ghost projects-view-more-btn"
-              data-magnetic
-              aria-expanded="false"
-              hidden
-            >
-              <span class="btn-magnetic-content">
-                <span class="btn-label">VIEW MORE PROJECTS</span>
-                <span class="btn-arrow" aria-hidden="true">↓</span>
-              </span>
-            </button>
           </div>
-        </div>
 
-        <div id="public-projects-root" class="public-projects-root" aria-live="polite">
-          <div class="projects-empty-state" id="projects-empty-state">
-            <span class="empty-indicator" aria-hidden="true"></span>
-            <h3 class="empty-headline">NEW PROJECTS ARE ON THE WAY.</h3>
-            <p class="empty-subtext">Explore upcoming work and digital experiences.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 4: WHAT I CAN BUILD (CLIENT CAPABILITIES)
-         ========================================================= -->
-    <section id="services" class="section-block section-surface" aria-labelledby="capabilities-heading">
-      <div class="container">
-        <div class="editorial-divider" data-reveal-divider></div>
-
-        <div class="section-header-grid">
-          <div>
-            <span class="section-index">04 / WHAT I CAN BUILD</span>
-          </div>
-          <div>
-            <h2 id="capabilities-heading" class="section-heading" data-reveal-group>
-              <span class="reveal-line">
-                <span class="reveal-line-inner" style="--line-index: 0;">What I Can Build</span>
-              </span>
-              <span class="reveal-line">
-                <span class="reveal-line-inner text-teal" style="--line-index: 1;">for your brand.</span>
-              </span>
-            </h2>
-            <p class="section-subtitle">
-              Every project is designed around the client's actual requirements, business goals, and preferred experience.
+          <div class="scope-notice">
+            <span class="scope-badge">SCOPE NOTICE</span>
+            <p>
+              The capabilities listed below represent project categories and possible features that can be built. Final included features depend on the selected package and agreed project scope.
             </p>
           </div>
-        </div>
 
-        <div class="scope-notice">
-          <span class="scope-badge">SCOPE NOTICE</span>
-          <p>
-            The capabilities listed below represent project categories and possible features that can be built. Final included features depend on the selected package and agreed project scope.
-          </p>
-        </div>
-
-        <div class="capabilities-grid">
+          <div class="capabilities-grid">
           <!-- A. Personal Portfolio Websites -->
           <article class="capability-card" data-reveal-group>
             <div class="card-top">
@@ -462,29 +521,43 @@
             </ul>
           </article>
         </div>
+
+        <div class="page-cta-strip">
+          <p>Ready to choose a package or scope your build?</p>
+          <div class="page-cta-actions">
+            <a href="/pricing" class="btn-magnetic btn-magnetic--sm" data-magnetic data-route-link>
+              <span class="btn-magnetic-content"><span class="btn-label">View Pricing</span><span class="btn-arrow" aria-hidden="true">→</span></span>
+            </a>
+            <a href="/contact" class="btn-magnetic btn-magnetic--sm btn-magnetic--ghost" data-magnetic data-route-link>
+              <span class="btn-magnetic-content"><span class="btn-label">Discuss a Project</span></span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
+    </div>
 
     <!-- =========================================================
-         SECTION 6: PRICING (INR PACKAGES & TRANSPARENT TERMS)
+         PAGE 4: PRICING (/pricing)
          ========================================================= -->
-    <section id="pricing" class="section-block section-surface" aria-labelledby="pricing-heading">
+    <div class="page-view" data-page-view="pricing" hidden>
+    <section id="pricing" class="section-block page-top-section" aria-labelledby="pricing-heading">
       <div class="container">
         <div class="editorial-divider" data-reveal-divider></div>
 
         <div class="section-header-grid">
           <div>
-            <span class="section-index">06 / PRICING (INR)</span>
+            <span class="section-index">01 / PRICING (INR)</span>
           </div>
           <div>
-            <h2 id="pricing-heading" class="section-heading" data-reveal-group>
+            <h1 id="pricing-heading" class="section-heading" data-reveal-group>
               <span class="reveal-line">
                 <span class="reveal-line-inner" style="--line-index: 0;">Transparent packages</span>
               </span>
               <span class="reveal-line">
                 <span class="reveal-line-inner text-teal" style="--line-index: 1;">by website category.</span>
               </span>
-            </h2>
+            </h1>
             <p class="section-subtitle">
               All package prices are listed in Indian Rupees (INR). Domain, hosting, and third-party service charges are separate, and custom requirements may change the final quotation.
             </p>
@@ -703,27 +776,29 @@
         </div>
       </div>
     </section>
+    </div>
 
     <!-- =========================================================
-         SECTION 7: SKILLS & TECHNOLOGIES
+         PAGE 5: SKILLS (/skills)
          ========================================================= -->
-    <section id="skills" class="section-block" aria-labelledby="skills-heading">
+    <div class="page-view" data-page-view="skills" hidden>
+    <section id="skills" class="section-block page-top-section" aria-labelledby="skills-heading">
       <div class="container">
         <div class="editorial-divider" data-reveal-divider></div>
 
         <div class="section-header-grid">
           <div>
-            <span class="section-index">07 / SKILLS &amp; TECHNOLOGIES</span>
+            <span class="section-index">01 / SKILLS &amp; TECHNOLOGIES</span>
           </div>
           <div>
-            <h2 id="skills-heading" class="section-heading" data-reveal-group>
+            <h1 id="skills-heading" class="section-heading" data-reveal-group>
               <span class="reveal-line">
                 <span class="reveal-line-inner" style="--line-index: 0;">Core tools and</span>
               </span>
               <span class="reveal-line">
                 <span class="reveal-line-inner text-teal" style="--line-index: 1;">design disciplines.</span>
               </span>
-            </h2>
+            </h1>
           </div>
         </div>
 
@@ -742,17 +817,19 @@
         </ul>
       </div>
     </section>
+    </div>
 
     <!-- =========================================================
-         SECTION 8: ABOUT ME & APPROACH
+         PAGE 6: ABOUT (/about)
          ========================================================= -->
-    <section id="about" class="section-block section-surface" aria-labelledby="about-heading">
+    <div class="page-view" data-page-view="about" hidden>
+    <section id="about" class="section-block page-top-section" aria-labelledby="about-heading">
       <div class="container">
         <div class="editorial-divider" data-reveal-divider></div>
 
         <div class="intro-grid">
           <div class="intro-aside">
-            <span class="section-index">08 / ABOUT ME</span>
+            <span class="section-index">01 / ABOUT ME</span>
             <div class="about-facts-card">
               <div class="fact-row">
                 <span class="fact-label">Brand</span>
@@ -774,14 +851,14 @@
           </div>
 
           <div class="about-main">
-            <h2 id="about-heading" class="section-heading" data-reveal-group>
+            <h1 id="about-heading" class="section-heading" data-reveal-group>
               <span class="reveal-line">
                 <span class="reveal-line-inner" style="--line-index: 0;">Building practical,</span>
               </span>
               <span class="reveal-line">
                 <span class="reveal-line-inner text-teal" style="--line-index: 1;">purpose-driven web work.</span>
               </span>
-            </h2>
+            </h1>
 
             <div class="about-copy" data-reveal-group>
               <p>
@@ -814,13 +891,13 @@
     <!-- =========================================================
          SECTION 9: MY WORK PROCESS
          ========================================================= -->
-    <section id="process" class="section-block" aria-labelledby="process-heading">
+    <section id="process" class="section-block section-surface" aria-labelledby="process-heading">
       <div class="container">
         <div class="editorial-divider" data-reveal-divider></div>
 
         <div class="section-header-grid">
           <div>
-            <span class="section-index">09 / MY WORK PROCESS</span>
+            <span class="section-index">02 / MY WORK PROCESS</span>
           </div>
           <div>
             <h2 id="process-heading" class="section-heading" data-reveal-group>
@@ -874,25 +951,27 @@
         </ol>
       </div>
     </section>
+    </div>
 
     <!-- =========================================================
-         SECTION 10: CONTACT
+         PAGE 7: CONTACT (/contact)
          ========================================================= -->
-    <section id="contact" class="section-block section-surface" aria-labelledby="contact-heading">
+    <div class="page-view" data-page-view="contact" hidden>
+    <section id="contact" class="section-block page-top-section" aria-labelledby="contact-heading">
       <div class="container">
         <div class="editorial-divider" data-reveal-divider></div>
 
         <div class="contact-layout">
           <div class="contact-info">
-            <span class="section-index">10 / CONTACT</span>
-            <h2 id="contact-heading" class="contact-headline" data-reveal-group>
+            <span class="section-index">01 / CONTACT</span>
+            <h1 id="contact-heading" class="contact-headline" data-reveal-group>
               <span class="reveal-line">
                 <span class="reveal-line-inner" style="--line-index: 0;">HAVE A PROJECT</span>
               </span>
               <span class="reveal-line">
                 <span class="reveal-line-inner text-teal" style="--line-index: 1;">IN MIND?</span>
               </span>
-            </h2>
+            </h1>
             <p class="contact-support">
               Let's discuss your idea and turn it into a professional digital experience.
             </p>
@@ -1055,6 +1134,7 @@
         </div>
       </div>
     </section>
+    </div>
   </main>
 
   <!-- Project Details Modal (Populated dynamically from published database records) -->
@@ -1113,17 +1193,49 @@
     </div>
   </div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand-group">
-        <span class="footer-brand">WHALERE<span class="brand-x">X</span></span>
-        <span class="footer-location">Freelance Web Developer &amp; Digital Designer · Tamil Nadu, India</span>
+  <footer class="site-footer" id="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <a href="/" class="footer-brand link-underline" data-route-link>WHALERE<span class="brand-x">X</span></a>
+        <p class="footer-summary">
+          Freelance Web Developer &amp; Digital Designer creating modern, responsive websites and custom digital solutions in Tamil Nadu, India.
+        </p>
       </div>
-      <div class="footer-links">
-        <a href="mailto:whalerex350@gmail.com" class="footer-link link-underline">whalerex350@gmail.com</a>
-        <a href="https://github.com/vd2260434-maker" target="_blank" rel="noopener noreferrer" class="footer-link link-underline">GitHub</a>
-        <a href="#hero" class="footer-link link-underline">Back to Top</a>
+
+      <div class="footer-col">
+        <span class="footer-col-title">Pages</span>
+        <nav class="footer-nav-list" aria-label="Footer Navigation">
+          <a href="/" class="footer-link link-underline" data-route-link>Home</a>
+          <a href="/projects" class="footer-link link-underline" data-route-link>Projects</a>
+          <a href="/services" class="footer-link link-underline" data-route-link>Services</a>
+          <a href="/pricing" class="footer-link link-underline" data-route-link>Pricing</a>
+          <a href="/skills" class="footer-link link-underline" data-route-link>Skills</a>
+          <a href="/about" class="footer-link link-underline" data-route-link>About</a>
+          <a href="/contact" class="footer-link link-underline" data-route-link>Contact</a>
+        </nav>
       </div>
+
+      <div class="footer-col">
+        <span class="footer-col-title">Connect</span>
+        <div class="footer-nav-list">
+          <a href="mailto:whalerex350@gmail.com" class="footer-link link-underline">whalerex350@gmail.com</a>
+          <a href="https://github.com/vd2260434-maker" target="_blank" rel="noopener noreferrer" class="footer-link link-underline">GitHub ↗</a>
+          <a
+            href="https://wa.me/917010987918?text=Hello%20WHALEREX%2C%20I%27m%20interested%20in%20your%20web%20development%20services.%20I%27d%20like%20to%20discuss%20a%20project."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link link-underline"
+          >
+            WhatsApp ↗
+          </a>
+          <span class="footer-location">Tamil Nadu, India</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p class="footer-copyright">© 2026 WHALEREX. All rights reserved.</p>
+      <a href="#page-stage" class="footer-link link-underline footer-top-btn">Back to Top ↑</a>
     </div>
   </footer>
 
