@@ -234,29 +234,24 @@
         data.storageMode === "supabase"
           ? "Supabase Cloud"
           : data.storageMode === "sqlite"
-            ? "SQLite + Local Uploads"
-            : "Unconfigured (Set Supabase Env)";
+            ? "Local Storage"
+            : "Standby";
       const shotText = data.screenshotAvailable ? "Active (Headless Browser)" : "Manual Upload (or SCREENSHOT_API_URL)";
       const emailText = data.emailConfigured
         ? `Configured (${data.emailProvider}) → ${data.notificationTarget}`
         : `Not configured (${data.notificationTarget})`;
       const accessText = data.authRequired ? "Protected (Session Login)" : "Temporary Dev (Open)";
-      const supaMissing = [];
-      if (!data.hasSupabaseUrl) supaMissing.push("SUPABASE_URL");
-      if (!data.hasSupabaseServiceKey) supaMissing.push("SUPABASE_SERVICE_ROLE_KEY");
       if (storageIndicator) {
-        storageIndicator.textContent = data.databaseReady
-          ? `DB: ${modeText}`
-          : `DB: Missing ${supaMissing.join(" & ") || "Supabase Env"}`;
+        storageIndicator.textContent = `DB: ${modeText}`;
       }
       if (settingsInfoGrid) {
         const supaStatusText = data.supabaseConfigured
           ? "Connected (Database + Storage)"
           : data.supabaseInitError
-            ? `Invalid config (${data.supabaseInitError})`
-            : supaMissing.length
-              ? `Missing in Vercel: ${supaMissing.join(", ")}`
-              : "Using local SQLite";
+            ? data.supabaseInitError
+            : data.storageMode === "sqlite"
+              ? "Using local SQLite"
+              : "Configuration required";
         settingsInfoGrid.innerHTML = `
           <div class="setting-box"><span>Active Database</span><strong>${escapeHtml(modeText)}</strong></div>
           <div class="setting-box"><span>Supabase Cloud Status</span><strong>${escapeHtml(supaStatusText)}</strong></div>
@@ -284,16 +279,12 @@
         return;
       }
       if (res.status === 503) {
-        const errData = await res.json().catch(() => ({}));
-        const msg =
-          errData.error ||
-          "Database is not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables.";
-        if (overviewRecentList) {
-          overviewRecentList.innerHTML = `<div class="empty-admin-box">${escapeHtml(msg)}</div>`;
-        }
-        if (projectsListEl) {
-          projectsListEl.innerHTML = `<div class="empty-admin-box">${escapeHtml(msg)}</div>`;
-        }
+        allProjects = [];
+        if (statTotal) statTotal.textContent = "0";
+        if (statPublished) statPublished.textContent = "0";
+        if (statDraft) statDraft.textContent = "0";
+        renderOverviewRecent();
+        renderProjectsList();
         return;
       }
       if (!res.ok) throw new Error("Failed to fetch projects");
@@ -862,7 +853,8 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ orderedIds: reordered.map((p) => p.id) }),
       });
-      if (!res.ok) throw new Error("Failed to save project order.");
+      const errData = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(errData.error || "Failed to save project order.");
       await loadProjects();
       showToast("Project display order updated.");
     } catch (err) {
@@ -954,12 +946,11 @@
         return;
       }
       if (res.status === 503) {
-        const errData = await res.json().catch(() => ({}));
-        if (adminEnquiriesList) {
-          adminEnquiriesList.innerHTML = `<div class="empty-admin-box">${escapeHtml(
-            errData.error || "Database not configured in Vercel Environment Variables."
-          )}</div>`;
-        }
+        allEnquiries = [];
+        if (statEnquiries) statEnquiries.textContent = "0";
+        if (statEnquiriesNew) statEnquiriesNew.textContent = "0 new";
+        if (navEnquiriesBadge) navEnquiriesBadge.hidden = true;
+        renderEnquiriesList();
         return;
       }
       if (!res.ok) throw new Error("Failed to load enquiries");

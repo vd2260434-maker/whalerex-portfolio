@@ -80,17 +80,37 @@ let sqliteDb = null;
 let supabase = null;
 let supabaseInitError = null;
 
+function isPublishableOrAnonSupabaseKey(key) {
+  const val = String(key || "").trim();
+  if (!val) return false;
+  if (val.startsWith("sb_publishable_")) return true;
+  if (val.split(".").length === 3) {
+    try {
+      const payload = JSON.parse(Buffer.from(val.split(".")[1], "base64url").toString("utf8"));
+      if (payload && payload.role === "anon") return true;
+    } catch {
+      // Ignore non-JWT secret format
+    }
+  }
+  return false;
+}
+
 if (SUPABASE_ENV_READY) {
   try {
     const parsedSupa = new URL(SUPABASE_URL);
     if (parsedSupa.protocol !== "https:" && parsedSupa.protocol !== "http:") {
       throw new Error("SUPABASE_URL must start with https://");
     }
+    if (isPublishableOrAnonSupabaseKey(SUPABASE_SERVICE_ROLE_KEY)) {
+      throw new Error(
+        "A publishable/anon key was supplied. Server-side admin operations require a Supabase Secret / service_role key."
+      );
+    }
     supabase = createClient(parsedSupa.toString(), SUPABASE_SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   } catch (err) {
-    supabaseInitError = err.message || "Invalid SUPABASE_URL format.";
+    supabaseInitError = err.message || "Invalid Supabase configuration.";
     console.error("Supabase initialization error:", supabaseInitError);
   }
 }
@@ -1682,8 +1702,8 @@ function ensureDatabaseReady(req, res, next) {
     if (!SUPABASE_URL) missing.push("SUPABASE_URL");
     if (!SUPABASE_SERVICE_ROLE_KEY) missing.push("SUPABASE_SERVICE_ROLE_KEY");
     const reason = supabaseInitError
-      ? `Supabase configuration error: ${supabaseInitError}`
-      : `Database is not configured for serverless deployment. Missing: ${missing.join(", ")} in Vercel Environment Variables.`;
+      ? `Database configuration issue: ${supabaseInitError}`
+      : "Cloud database is not connected yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables and redeploy.";
     return res.status(503).json({
       error: reason,
       missingEnv: missing,
