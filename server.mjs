@@ -47,8 +47,16 @@ const LOGIN_RATE_WINDOW_MS = 15 * 60 * 1000;
 const LOGIN_RATE_MAX_ATTEMPTS = 12;
 const loginAttemptsByIp = new Map();
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || "").trim();
+const SUPABASE_URL = (
+  process.env.WHALEREX_SUPABASE_SUPABASE_URL ||
+  process.env.NEXT_PUBLIC_WHALEREX_SUPABASE_SUPABASE_URL ||
+  process.env.SUPABASE_URL ||
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||
+  ""
+).trim();
 const SUPABASE_SERVICE_ROLE_KEY = (
+  process.env.WHALEREX_SUPABASE_SUPABASE_SERVICE_ROLE_KEY ||
+  process.env.WHALEREX_SUPABASE_SUPABASE_SECRET_KEY ||
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.SUPABASE_SECRET_KEY ||
   ""
@@ -1699,11 +1707,13 @@ function buildCookieString(req, value, maxAgeSeconds) {
 function ensureDatabaseReady(req, res, next) {
   if (!USE_SUPABASE && !sqliteDb) {
     const missing = [];
-    if (!SUPABASE_URL) missing.push("SUPABASE_URL");
-    if (!SUPABASE_SERVICE_ROLE_KEY) missing.push("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SUPABASE_URL) missing.push("WHALEREX_SUPABASE_SUPABASE_URL / SUPABASE_URL");
+    if (!SUPABASE_SERVICE_ROLE_KEY) {
+      missing.push("WHALEREX_SUPABASE_SUPABASE_SERVICE_ROLE_KEY / SUPABASE_SERVICE_ROLE_KEY");
+    }
     const reason = supabaseInitError
       ? `Database configuration issue: ${supabaseInitError}`
-      : "Cloud database is not connected yet. Add SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables and redeploy.";
+      : "Cloud database is not connected yet. Configure WHALEREX_SUPABASE_SUPABASE_URL and WHALEREX_SUPABASE_SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables and redeploy.";
     return res.status(503).json({
       error: reason,
       missingEnv: missing,
@@ -1793,18 +1803,67 @@ app.post("/api/admin/logout", (req, res) => {
 app.use(["/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload", "/api/admin/screenshot"], requireAdminAccess);
 app.use(["/api/projects", "/api/enquiries", "/api/admin/projects", "/api/admin/enquiries", "/api/admin/upload", "/api/admin/screenshot"], ensureDatabaseReady);
 
-app.get("/api/health", (req, res) => {
+app.get("/api/health", async (req, res) => {
   const emailProvider = getConfiguredEmailProvider();
+  let databaseReady = false;
+  let supabaseConnected = false;
+  let storageBucketReady = false;
+  let databaseError = supabaseInitError || null;
+
+  if (USE_SUPABASE) {
+    try {
+      const { error: projectsErr } = await supabase
+        .from("projects")
+        .select("id", { head: true, count: "exact" })
+        .limit(1);
+      if (projectsErr) {
+        databaseError = projectsErr.message || "Supabase projects query failed.";
+      } else {
+        supabaseConnected = true;
+        databaseReady = true;
+      }
+
+      const { error: bucketErr } = await supabase.storage.getBucket(SUPABASE_STORAGE_BUCKET);
+      if (!bucketErr) {
+        storageBucketReady = true;
+      } else if (
+        supabaseConnected &&
+        /not found|does not exist/i.test(bucketErr.message || "")
+      ) {
+        const { error: createErr } = await supabase.storage.createBucket(SUPABASE_STORAGE_BUCKET, {
+          public: true,
+          fileSizeLimit: 8 * 1024 * 1024,
+        });
+        storageBucketReady = !createErr || /already exists/i.test(createErr.message || "");
+      }
+    } catch (err) {
+      databaseError = err?.message || "Failed to query Supabase database.";
+    }
+  } else if (sqliteDb) {
+    try {
+      sqliteDb.prepare("SELECT 1 AS ok").get();
+      databaseReady = true;
+      storageBucketReady = true;
+    } catch (err) {
+      databaseError = err?.message || "SQLite health check failed.";
+    }
+  }
+
+  const storageMode = databaseReady ? (USE_SUPABASE ? "supabase" : "sqlite") : "unconfigured";
+
   res.json({
-    ok: true,
-    databaseReady: Boolean(USE_SUPABASE || sqliteDb),
-    storageMode: USE_SUPABASE ? "supabase" : IS_VERCEL ? "unconfigured" : "sqlite",
+    ok: databaseReady || !IS_VERCEL,
+    databaseReady,
+    storageMode,
     adminAccessMode: ADMIN_ACCESS_MODE,
     authRequired: AUTH_REQUIRED,
     supabaseConfigured: USE_SUPABASE,
+    supabaseConnected,
+    storageBucketReady,
     hasSupabaseUrl: Boolean(SUPABASE_URL),
     hasSupabaseServiceKey: Boolean(SUPABASE_SERVICE_ROLE_KEY),
     supabaseInitError,
+    databaseError,
     screenshotAvailable: true,
     screenshotEngine: findHeadlessBrowserBinary()
       ? "chromium"

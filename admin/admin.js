@@ -122,6 +122,7 @@
 
   // Track automatic screenshot state
   let manualThumbUploaded = false;
+  let thumbExplicitlyRemoved = false;
   let lastAutoCapturedUrl = "";
   let inFlightScreenshotPromise = null;
   let liveUrlDebounceTimer = null;
@@ -245,10 +246,12 @@
         storageIndicator.textContent = `DB: ${modeText}`;
       }
       if (settingsInfoGrid) {
-        const supaStatusText = data.supabaseConfigured
-          ? "Connected (Database + Storage)"
-          : data.supabaseInitError
-            ? data.supabaseInitError
+        const supaStatusText = data.supabaseConnected
+          ? data.storageBucketReady
+            ? "Connected (Database + Storage)"
+            : "Connected (Check project-images bucket)"
+          : data.databaseError
+            ? data.databaseError
             : data.storageMode === "sqlite"
               ? "Using local SQLite"
               : "Configuration required";
@@ -539,6 +542,7 @@
         }
 
         manualThumbUploaded = false;
+        thumbExplicitlyRemoved = false;
         lastAutoCapturedUrl = url;
         renderThumbPreview(data.url);
         if (!fieldTitle.value.trim() && data.pageTitle) {
@@ -583,6 +587,7 @@
     slugManuallyEdited = false;
     clearTimeout(liveUrlDebounceTimer);
     manualThumbUploaded = false;
+    thumbExplicitlyRemoved = false;
     lastAutoCapturedUrl = "";
     fieldOrder.value = String(allProjects.length + 1);
     setScreenshotError("");
@@ -616,6 +621,7 @@
     fieldStatus.value = project.status;
 
     manualThumbUploaded = false;
+    thumbExplicitlyRemoved = false;
     lastAutoCapturedUrl = project.thumbnail_url ? (project.live_url || "").trim() : "";
     setScreenshotError("");
     thumbSpinner.hidden = true;
@@ -648,6 +654,7 @@
     const raw = fieldLiveUrl.value.trim();
     if (!isValidHttpUrl(raw)) return;
     if (manualThumbUploaded) return;
+    thumbExplicitlyRemoved = false;
     liveUrlDebounceTimer = setTimeout(() => {
       triggerScreenshotCapture({ force: false });
     }, delayMs);
@@ -685,6 +692,7 @@
     try {
       const url = await uploadImageFile(file);
       manualThumbUploaded = true;
+      thumbExplicitlyRemoved = false;
       renderThumbPreview(url);
       thumbUploadStatus.textContent = `Uploaded manually: ${file.name}`;
     } catch (err) {
@@ -697,9 +705,10 @@
 
   removeThumbBtn.addEventListener("click", () => {
     manualThumbUploaded = false;
+    thumbExplicitlyRemoved = true;
     lastAutoCapturedUrl = "";
     renderThumbPreview("");
-    thumbUploadStatus.textContent = "Thumbnail removed. Auto-capture from Live Website URL or upload manually.";
+    thumbUploadStatus.textContent = "Thumbnail removed. Click Generate Preview or upload an image manually.";
   });
 
   fieldGalleryFiles.addEventListener("change", async () => {
@@ -734,8 +743,8 @@
       await inFlightScreenshotPromise;
     }
 
-    // If no thumbnail yet and a valid Live URL was provided, attempt auto-capture once before save
-    if (!fieldThumbUrl.value.trim() && isValidHttpUrl(fieldLiveUrl.value) && !manualThumbUploaded) {
+    // If no thumbnail yet and a valid Live URL was provided (and not explicitly removed), attempt auto-capture once before save
+    if (!fieldThumbUrl.value.trim() && isValidHttpUrl(fieldLiveUrl.value) && !manualThumbUploaded && !thumbExplicitlyRemoved) {
       await triggerScreenshotCapture({ force: false });
     }
 
