@@ -5,6 +5,17 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, "..");
 
+const imageAssets = [
+  "assets/images/hero-waves.jpg",
+  "assets/images/service-portfolio.jpg",
+  "assets/images/service-business.jpg",
+  "assets/images/service-academy.jpg",
+  "assets/images/service-ecommerce.jpg",
+  "assets/images/service-dashboard.jpg",
+  "assets/images/service-custom.jpg",
+  "assets/images/about-studio.jpg",
+];
+
 const requiredFiles = [
   "index.html",
   "styles.css",
@@ -17,6 +28,7 @@ const requiredFiles = [
   "admin/admin.css",
   "admin/admin.js",
   "supabase/schema.sql",
+  ...imageAssets,
 ];
 
 for (const rel of requiredFiles) {
@@ -37,6 +49,7 @@ if (publicHtml.includes("/admin")) {
 const publicDir = path.join(rootDir, "public");
 fs.rmSync(publicDir, { recursive: true, force: true });
 fs.mkdirSync(path.join(publicDir, "admin"), { recursive: true });
+fs.mkdirSync(path.join(publicDir, "assets", "images"), { recursive: true });
 
 const staticFiles = [
   "index.html",
@@ -45,6 +58,7 @@ const staticFiles = [
   "admin/index.html",
   "admin/admin.css",
   "admin/admin.js",
+  ...imageAssets,
 ];
 
 for (const rel of staticFiles) {

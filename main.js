@@ -247,40 +247,174 @@
   const ROUTES = {
     "/": {
       key: "home",
+      navKey: "home",
       title: "WHALEREX — Freelance Web Developer & Digital Designer",
       desc: "WHALEREX — Freelance Web Developer & Digital Designer in Tamil Nadu, India. Custom portfolios, business websites, academy platforms, e-commerce stores, and admin dashboards.",
     },
     "/projects": {
       key: "projects",
+      navKey: "projects",
       title: "Projects — WHALEREX Portfolio",
       desc: "Published websites, custom web platforms, and interactive digital builds by WHALEREX.",
     },
     "/services": {
       key: "services",
+      navKey: "services",
       title: "Services — WHALEREX Portfolio",
       desc: "Personal portfolios, business websites, academy & educational sites, e-commerce stores, admin dashboards, and custom web apps.",
     },
     "/pricing": {
       key: "pricing",
+      navKey: "pricing",
       title: "Pricing (INR) — WHALEREX Portfolio",
       desc: "Transparent INR web development packages for business websites, academies, e-commerce stores, and personal portfolios.",
     },
     "/skills": {
       key: "skills",
+      navKey: "skills",
       title: "Skills & Technologies — WHALEREX Portfolio",
       desc: "Core programming languages, UI/UX design tools, and modern web technologies used by WHALEREX.",
     },
     "/about": {
       key: "about",
+      navKey: "about",
       title: "About & Process — WHALEREX Portfolio",
       desc: "About WHALEREX in Tamil Nadu, India — design philosophy, approach, and 5-step delivery process.",
     },
     "/contact": {
       key: "contact",
+      navKey: "contact",
       title: "Contact — WHALEREX Portfolio",
       desc: "Discuss your website or web application idea via enquiry form, email, GitHub, or WhatsApp.",
     },
   };
+
+  const SERVICES_CATALOG = [
+    {
+      slug: "personal-portfolio-websites",
+      letter: "A",
+      kicker: "Category 01",
+      title: "Personal Portfolio Websites",
+      summary: "Refined personal websites engineered for freelancers, developers, designers, and independent professionals.",
+      image: "/assets/images/service-portfolio.jpg",
+      imageAlt: "Minimalist desk workspace representing personal portfolio websites",
+      idealFor: [
+        "Freelancer portfolios",
+        "Developer portfolios",
+        "Designer portfolios",
+        "Professional personal websites",
+        "Personal branding websites",
+      ],
+      scopeNote: "Every personal portfolio is designed around layout structure, interactive direction, and your individual brand narrative.",
+      pricingHref: "/pricing#pricing-portfolio",
+      pricingLabel: "View Portfolio Pricing Guide",
+      quoteSelect: "Personal Portfolio Website (Custom Quote)",
+    },
+    {
+      slug: "business-websites",
+      letter: "B",
+      kicker: "Category 02",
+      title: "Business Websites",
+      summary: "Clean, credible digital storefronts for local companies, service firms, corporate teams, and growing startups.",
+      image: "/assets/images/service-business.jpg",
+      imageAlt: "Architectural stationery and dark monolith blocks representing corporate business websites",
+      idealFor: [
+        "Small business websites",
+        "Company websites",
+        "Corporate websites",
+        "Service-based business websites",
+        "Startup websites & landing pages",
+      ],
+      scopeNote: "Available across Basic (₹2,999), Standard (₹4,999), Professional (₹6,999), and Advanced (Starting ₹9,999+) packages.",
+      pricingHref: "/pricing#pricing-business",
+      pricingLabel: "View Business Packages",
+      quoteSelect: "Business Website — Standard (₹4,999)",
+    },
+    {
+      slug: "academy-educational-websites",
+      letter: "C",
+      kicker: "Category 03",
+      title: "Academy & Educational Websites",
+      summary: "Purpose-built websites and student portals for tuition centres, coaching academies, and computer training institutes.",
+      image: "/assets/images/service-academy.jpg",
+      imageAlt: "Structured tablet and study workspace representing academy and educational websites",
+      idealFor: [
+        "Tuition centre, coaching & academy websites",
+        "Computer training & educational institution sites",
+      ],
+      possibleFeatures: [
+        "Course information & student admission enquiry",
+        "Teacher profiles & student information management",
+        "Admin dashboard, attendance & fee records when included in the agreed package",
+      ],
+      scopeNote: "Available across Basic (₹4,000), Standard (₹6,000), and Premium (₹12,000). Automatic WhatsApp API integration is quoted separately.",
+      pricingHref: "/pricing#pricing-academy",
+      pricingLabel: "View Academy Packages",
+      quoteSelect: "Tuition / Academy Website — Standard (₹6,000)",
+    },
+    {
+      slug: "ecommerce-websites",
+      letter: "D",
+      kicker: "Category 04",
+      title: "E-commerce Websites",
+      summary: "Conversion-focused online storefronts for bakeries, clothing labels, grocery stores, and independent product brands.",
+      image: "/assets/images/service-ecommerce.jpg",
+      imageAlt: "Studio packaging composition representing e-commerce storefront websites",
+      idealFor: [
+        "Bakery, clothing & grocery store websites",
+        "Product-selling websites & online shopping platforms",
+      ],
+      possibleFeatures: [
+        "Product catalogue, categories & shopping cart",
+        "Order management & customer information",
+        "Online payment integration when separately configured; Cash on Delivery where required",
+      ],
+      scopeNote: "Starting packages at Basic (₹4,999), Professional (₹7,999), and Premium (₹11,999). Domain, hosting & payment gateway fees are separate.",
+      pricingHref: "/pricing#pricing-ecommerce",
+      pricingLabel: "View E-commerce Packages",
+      quoteSelect: "E-commerce Website — Professional (₹7,999)",
+    },
+    {
+      slug: "dashboard-systems",
+      letter: "E",
+      kicker: "Category 05",
+      title: "Admin Dashboard & Management Systems",
+      summary: "Protected management workspaces for managing students, teachers, courses, orders, fees, enquiries, and structured reports.",
+      image: "/assets/images/service-dashboard.jpg",
+      imageAlt: "Dark-mode desktop display representing admin dashboard management systems",
+      idealFor: [
+        "Admin login & protected operational control",
+        "Student, teacher & course management",
+        "Enquiry management & fee records",
+        "Order management workflows",
+        "Reports and multi-criteria filtering",
+      ],
+      scopeNote: "Scoped independently or paired with Academy, E-commerce, or Advanced Business builds depending on database requirements.",
+      pricingHref: "/pricing",
+      pricingLabel: "Explore All Packages",
+      quoteSelect: "Admin Dashboard & Management System",
+    },
+    {
+      slug: "custom-web-applications",
+      letter: "F",
+      kicker: "Category 06",
+      title: "Custom Websites & Web Applications",
+      summary: "Tailored digital tools engineered from scratch for booking systems, niche service platforms, and bespoke business workflows.",
+      image: "/assets/images/service-custom.jpg",
+      imageAlt: "Interlocking glass and titanium blocks representing custom web applications",
+      idealFor: [
+        "Custom business solutions",
+        "Booking websites",
+        "Service platforms",
+        "Custom dashboards",
+        "Other project-specific web applications",
+      ],
+      scopeNote: "Final architecture, database schema, and feature scope are planned together after reviewing your exact business workflow.",
+      pricingHref: "/contact",
+      pricingLabel: "Discuss Custom Requirements",
+      quoteSelect: "Custom Website / Web Application",
+    },
+  ];
 
   const pageViews = Array.from(document.querySelectorAll("[data-page-view]"));
   const navLinks = Array.from(document.querySelectorAll("[data-nav-section]"));
@@ -288,21 +422,77 @@
   const metaDescEl = document.querySelector('meta[name="description"]');
   const menuToggle = document.getElementById("menu-toggle");
   const mobileDrawer = document.getElementById("mobile-nav-drawer");
-  let currentRouteKey = "home";
+  const projectDetailRoot = document.getElementById("project-detail-root");
+  const serviceDetailRoot = document.getElementById("service-detail-root");
 
-  const normalizeRoutePath = (rawPath) => {
+  let activeDetailSlug = null;
+  let hasLoadedProjects = false;
+
+  const parseRoute = (rawPath) => {
     const clean = String(rawPath || "/").split("?")[0].split("#")[0].replace(/\/+$/, "") || "/";
-    if (clean.startsWith("/projects/")) return "/projects";
-    return ROUTES[clean] ? clean : "/";
+    if (clean.startsWith("/projects/")) {
+      const slug = decodeURIComponent(clean.slice("/projects/".length));
+      if (slug) {
+        return {
+          path: `/projects/${encodeURIComponent(slug)}`,
+          key: "project-detail",
+          navKey: "projects",
+          slug,
+          title: "Project Details — WHALEREX Portfolio",
+          desc: "Detailed project overview, preview imagery, and links from the WHALEREX portfolio archive.",
+        };
+      }
+    }
+    if (clean.startsWith("/services/")) {
+      const slug = decodeURIComponent(clean.slice("/services/".length));
+      const service = SERVICES_CATALOG.find((s) => s.slug === slug);
+      if (service) {
+        return {
+          path: `/services/${service.slug}`,
+          key: "service-detail",
+          navKey: "services",
+          service,
+          title: `${service.title} — WHALEREX Services`,
+          desc: service.summary,
+        };
+      }
+      return { path: "/services", ...ROUTES["/services"] };
+    }
+    const exact = ROUTES[clean] || ROUTES["/"];
+    return { path: ROUTES[clean] ? clean : "/", ...exact };
   };
 
-  const setActiveNav = (routeKey) => {
+  const setActiveNav = (navKey) => {
     navLinks.forEach((link) => {
-      link.classList.toggle("is-active", link.dataset.navSection === routeKey);
+      const isMatch = link.dataset.navSection === navKey;
+      link.classList.toggle("is-active", isMatch);
+      if (isMatch) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
     });
     footerNavLinks.forEach((link) => {
-      const targetKey = ROUTES[normalizeRoutePath(link.getAttribute("href"))]?.key;
-      link.classList.toggle("is-active", targetKey === routeKey);
+      const parsed = parseRoute(link.getAttribute("href"));
+      link.classList.toggle("is-active", parsed.navKey === navKey);
+    });
+  };
+
+  const setupImageFallbacks = (root = document) => {
+    root.querySelectorAll("img").forEach((img) => {
+      if (img.dataset.fallbackBound === "true") return;
+      img.dataset.fallbackBound = "true";
+      img.addEventListener("error", () => {
+        if (img.hasAttribute("data-fallback-hide")) {
+          img.hidden = true;
+          return;
+        }
+        const wrap = img.closest(".project-thumb-wrap, .service-tile-media, .capability-media, .detail-hero-media, .about-studio-media");
+        img.hidden = true;
+        if (wrap && !wrap.querySelector(".media-fallback-box")) {
+          const fallback = document.createElement("div");
+          fallback.className = "media-fallback-box";
+          fallback.textContent = img.getAttribute("alt") || "WHALEREX";
+          wrap.appendChild(fallback);
+        }
+      });
     });
   };
 
@@ -336,11 +526,10 @@
   const navigateTo = (targetPath, { replace = false, hash = "" } = {}) => {
     const rawStr = String(targetPath || "/");
     const [pathPart, inlineHash] = rawStr.split("#");
-    const canonicalPath = normalizeRoutePath(pathPart || "/");
-    const route = ROUTES[canonicalPath] || ROUTES["/"];
+    const route = parseRoute(pathPart || "/");
     const targetHash = hash || (inlineHash ? `#${inlineHash}` : "");
 
-    currentRouteKey = route.key;
+    activeDetailSlug = route.key === "project-detail" ? route.slug : null;
     let activeViewEl = null;
 
     pageViews.forEach((view) => {
@@ -350,18 +539,23 @@
       if (isMatch) activeViewEl = view;
     });
 
+    if (route.key === "service-detail" && route.service) {
+      renderServiceDetailPage(route.service);
+    } else if (route.key === "project-detail" && route.slug) {
+      const matchedTitle = renderProjectDetailPage(route.slug);
+      if (matchedTitle) route.title = `${matchedTitle} — WHALEREX Projects`;
+    }
+
     document.title = route.title;
     if (metaDescEl) metaDescEl.setAttribute("content", route.desc);
-    setActiveNav(route.key);
+    setActiveNav(route.navKey);
     setMobileMenuOpen(false);
 
-    if (!rawStr.startsWith("/projects/")) {
-      const urlWithHash = targetHash ? `${canonicalPath}${targetHash}` : canonicalPath;
-      if (replace) {
-        window.history.replaceState({ routeKey: route.key }, "", urlWithHash);
-      } else if (window.location.pathname !== canonicalPath || targetHash) {
-        window.history.pushState({ routeKey: route.key }, "", urlWithHash);
-      }
+    const urlWithHash = targetHash ? `${route.path}${targetHash}` : route.path;
+    if (replace) {
+      window.history.replaceState({ routeKey: route.key }, "", urlWithHash);
+    } else if (window.location.pathname !== route.path || targetHash) {
+      window.history.pushState({ routeKey: route.key }, "", urlWithHash);
     }
 
     if (targetHash) {
@@ -375,6 +569,7 @@
 
     window.requestAnimationFrame(() => {
       revealVisiblePageTargets(activeViewEl);
+      setupImageFallbacks(activeViewEl || document);
       updateScrollEffects();
     });
   };
@@ -417,23 +612,14 @@
   }
 
   window.addEventListener("popstate", () => {
-    const pathname = window.location.pathname;
-    if (pathname.startsWith("/projects/")) {
-      navigateTo("/projects", { replace: true });
-      const slug = decodeURIComponent(pathname.replace(/^\/projects\//, "").replace(/\/$/, ""));
-      const target = publishedProjects.find((p) => p.slug === slug);
-      if (target) openProjectDetailsModal(target, false);
-    } else {
-      if (projectModal && !projectModal.hidden) {
-        projectModal.hidden = true;
-        document.body.classList.remove("modal-open");
-      }
-      navigateTo(pathname, { replace: true, hash: window.location.hash });
+    if (projectModal && !projectModal.hidden) {
+      projectModal.hidden = true;
+      document.body.classList.remove("modal-open");
     }
+    navigateTo(window.location.pathname, { replace: true, hash: window.location.hash });
   });
 
-  // Render initial route synchronously from window.location.pathname
-  navigateTo(window.location.pathname, { replace: true, hash: window.location.hash });
+  setupImageFallbacks(document);
 
   /* ========================================================================
      6. CONNECTED PUBLIC PROJECTS (DATABASE-BACKED, PUBLISHED ONLY)
@@ -594,35 +780,273 @@
     `;
   };
 
+  const renderServiceDetailPage = (service) => {
+    if (!serviceDetailRoot || !service) return;
+    const related = SERVICES_CATALOG.filter((s) => s.slug !== service.slug).slice(0, 3);
+
+    serviceDetailRoot.innerHTML = `
+      <div class="editorial-divider is-revealed"></div>
+      <div class="detail-hero-grid">
+        <div class="detail-hero-copy">
+          <div class="detail-meta-row">
+            <span class="card-letter">${escapeHtml(service.letter)}</span>
+            <span class="section-index">${escapeHtml(service.kicker)}</span>
+          </div>
+          <h1 id="service-detail-title" class="section-heading">${escapeHtml(service.title)}</h1>
+          <p class="section-subtitle">${escapeHtml(service.summary)}</p>
+
+          <div class="detail-actions">
+            <button
+              type="button"
+              class="btn-magnetic"
+              data-magnetic
+              data-service-quote="${escapeHtml(service.quoteSelect)}"
+            >
+              <span class="btn-magnetic-content">
+                <span class="btn-label">Request a Quote</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+            <a href="${escapeHtml(service.pricingHref)}" class="btn-magnetic btn-magnetic--ghost" data-magnetic data-route-link>
+              <span class="btn-magnetic-content">
+                <span class="btn-label">${escapeHtml(service.pricingLabel)}</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="detail-hero-media detail-hero-media--wide">
+          <img src="${escapeHtml(service.image)}" alt="${escapeHtml(service.imageAlt)}" loading="eager" decoding="async" />
+        </figure>
+      </div>
+
+      <div class="detail-spec-grid">
+        <div class="detail-spec-card">
+          <span class="modal-sublabel">What Can Be Built</span>
+          <ul class="card-list">
+            ${service.idealFor.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+          </ul>
+        </div>
+
+        ${
+          Array.isArray(service.possibleFeatures) && service.possibleFeatures.length
+            ? `<div class="detail-spec-card">
+                <span class="modal-sublabel">Possible Features (Scope-Dependent)</span>
+                <ul class="card-list">
+                  ${service.possibleFeatures.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                </ul>
+              </div>`
+            : `<div class="detail-spec-card">
+                <span class="modal-sublabel">Scope &amp; Architecture</span>
+                <p class="detail-spec-note">${escapeHtml(service.scopeNote)}</p>
+              </div>`
+        }
+      </div>
+
+      ${
+        Array.isArray(service.possibleFeatures) && service.possibleFeatures.length
+          ? `<div class="scope-notice">
+              <span class="scope-badge">SCOPE NOTICE</span>
+              <p>${escapeHtml(service.scopeNote)}</p>
+            </div>`
+          : ""
+      }
+
+      <div class="detail-related-section">
+        <span class="section-index">OTHER SERVICES</span>
+        <div class="detail-related-grid">
+          ${related
+            .map(
+              (item) => `
+              <a href="/services/${escapeHtml(item.slug)}" class="detail-related-card" data-route-link>
+                <div class="detail-related-thumb">
+                  <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt)}" loading="lazy" decoding="async" />
+                </div>
+                <div class="detail-related-body">
+                  <span class="card-kicker">${escapeHtml(item.kicker)}</span>
+                  <h3>${escapeHtml(item.title)}</h3>
+                </div>
+              </a>`
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    serviceDetailRoot.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
+    setupImageFallbacks(serviceDetailRoot);
+    serviceDetailRoot.querySelectorAll("[data-service-quote]").forEach((btn) => {
+      btn.addEventListener("click", () => selectQuoteAndGo(btn.dataset.serviceQuote));
+    });
+  };
+
+  const renderProjectDetailPage = (slug) => {
+    if (!projectDetailRoot) return null;
+    const project = publishedProjects.find((p) => p.slug === slug);
+
+    if (!project) {
+      if (!hasLoadedProjects) {
+        projectDetailRoot.innerHTML = `
+          <div class="projects-empty-state">
+            <span class="empty-indicator" aria-hidden="true"></span>
+            <h1 id="detail-project-title" class="empty-headline">LOADING PROJECT…</h1>
+            <p class="empty-subtext">Fetching published project details from the studio archive.</p>
+          </div>
+        `;
+        return null;
+      }
+      projectDetailRoot.innerHTML = `
+        <div class="projects-empty-state">
+          <span class="empty-indicator" aria-hidden="true"></span>
+          <h1 id="detail-project-title" class="empty-headline">PROJECT NOT FOUND.</h1>
+          <p class="empty-subtext">This project may have been moved or is not currently published.</p>
+          <a href="/projects" class="btn-magnetic btn-magnetic--sm" data-magnetic data-route-link style="margin-top:1.25rem;">
+            <span class="btn-magnetic-content"><span class="btn-label">Browse All Projects</span><span class="btn-arrow" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      `;
+      projectDetailRoot.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
+      return null;
+    }
+
+    const techs = Array.isArray(project.technologies) ? project.technologies.filter(Boolean) : [];
+    const gallery = Array.isArray(project.gallery_images) ? project.gallery_images.filter(Boolean) : [];
+    const hasLiveUrl = isSafeHttpUrl(project.live_url);
+    const hasGithubUrl = isSafeHttpUrl(project.github_url);
+
+    projectDetailRoot.innerHTML = `
+      <div class="editorial-divider is-revealed"></div>
+      <div class="detail-hero-grid">
+        <div class="detail-hero-copy">
+          <div class="detail-meta-row">
+            <span class="project-tag">${escapeHtml(project.category)}</span>
+            ${project.is_featured ? '<span class="scope-badge">FEATURED</span>' : ""}
+            ${project.completion_date ? `<span class="card-kicker">${escapeHtml(project.completion_date)}</span>` : ""}
+          </div>
+          <h1 id="detail-project-title" class="section-heading">${escapeHtml(project.title)}</h1>
+          <p class="section-subtitle">${escapeHtml(project.short_description)}</p>
+
+          <div class="detail-actions">
+            ${
+              hasLiveUrl
+                ? `<a href="${escapeHtml(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn-magnetic" data-magnetic>
+                    <span class="btn-magnetic-content">
+                      <span class="btn-label">Visit Live Website</span>
+                      <span class="btn-arrow" aria-hidden="true">↗</span>
+                    </span>
+                  </a>`
+                : ""
+            }
+            ${
+              hasGithubUrl
+                ? `<a href="${escapeHtml(project.github_url)}" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-magnetic--ghost" data-magnetic>
+                    <span class="btn-magnetic-content">
+                      <span class="btn-label">GitHub Repository</span>
+                      <span class="btn-arrow" aria-hidden="true">↗</span>
+                    </span>
+                  </a>`
+                : ""
+            }
+            <button
+              type="button"
+              class="btn-magnetic btn-magnetic--ghost"
+              data-magnetic
+              data-project-quote="${escapeHtml(project.category || "Custom Website / Web Application")}"
+            >
+              <span class="btn-magnetic-content">
+                <span class="btn-label">Request Similar Build</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <figure class="detail-hero-media detail-hero-media--portrait">
+          ${
+            project.thumbnail_url
+              ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)} website preview" loading="eager" decoding="async" />`
+              : `<div class="media-fallback-box">${escapeHtml(project.title)}</div>`
+          }
+        </figure>
+      </div>
+
+      ${
+        project.full_description
+          ? `<div class="detail-spec-card">
+              <span class="modal-sublabel">Project Overview</span>
+              <p class="modal-full-desc">${escapeHtml(project.full_description)}</p>
+            </div>`
+          : ""
+      }
+
+      ${
+        techs.length
+          ? `<div class="detail-spec-card">
+              <span class="modal-sublabel">Technologies Used</span>
+              <ul class="project-tech-list">
+                ${techs.map((t) => `<li class="project-tech-pill">${escapeHtml(t)}</li>`).join("")}
+              </ul>
+            </div>`
+          : ""
+      }
+
+      ${
+        gallery.length
+          ? `<div class="detail-spec-card">
+              <span class="modal-sublabel">Project Gallery</span>
+              <div class="modal-gallery-grid">
+                ${gallery
+                  .map(
+                    (src, idx) =>
+                      `<img src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} screenshot ${idx + 1}" loading="lazy" decoding="async" />`
+                  )
+                  .join("")}
+              </div>
+            </div>`
+          : ""
+      }
+    `;
+
+    projectDetailRoot.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
+    setupImageFallbacks(projectDetailRoot);
+    projectDetailRoot.querySelectorAll("[data-project-quote]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectQuoteAndGo(btn.dataset.projectQuote, `Similar to project: ${project.title}`);
+      });
+    });
+
+    return project.title;
+  };
+
   const buildProjectCardHtml = (project, idx, animateEnter = false) => {
     const techs = Array.isArray(project.technologies) ? project.technologies.filter(Boolean) : [];
     const hasLiveUrl = isSafeHttpUrl(project.live_url);
+    const detailHref = `/projects/${encodeURIComponent(project.slug)}`;
     const enterAttr = animateEnter
       ? `style="--enter-index: ${Math.max(0, idx - INITIAL_VISIBLE_PROJECTS)};"`
       : "";
     const enterClass = animateEnter ? " project-card--entering" : "";
-    const clickableClass = hasLiveUrl ? " project-card--clickable" : "";
-    const liveCardAttrs = hasLiveUrl
-      ? `data-live-url="${escapeHtml(project.live_url)}" tabindex="0" aria-label="Open ${escapeHtml(project.title)} live website"`
-      : "";
 
     return `
-      <article class="project-card is-revealed${enterClass}${clickableClass}" ${enterAttr} data-project-slug="${escapeHtml(project.slug)}" ${liveCardAttrs}>
-        <div class="project-thumb-wrap">
+      <article class="project-card is-revealed${enterClass} project-card--clickable" ${enterAttr} data-project-slug="${escapeHtml(project.slug)}" data-detail-href="${escapeHtml(detailHref)}" tabindex="0" aria-label="Open ${escapeHtml(project.title)} details">
+        <a href="${escapeHtml(detailHref)}" class="project-thumb-wrap" data-route-link aria-label="View ${escapeHtml(project.title)} details">
           ${project.is_featured ? '<span class="project-featured-badge">Featured</span>' : ""}
           ${
             project.thumbnail_url
               ? `<img src="${escapeHtml(project.thumbnail_url)}" alt="${escapeHtml(project.title)} portrait website preview" loading="lazy" decoding="async" />`
               : `<div class="project-thumb-fallback"><span>${escapeHtml(project.title)}</span></div>`
           }
-        </div>
+        </a>
 
         <div class="project-body">
           <div class="project-meta-row">
             <span class="project-index">PROJECT ${String(idx + 1).padStart(2, "0")}</span>
             <span class="project-tag">${escapeHtml(project.category)}</span>
           </div>
-          <h3 class="project-title">${escapeHtml(project.title)}</h3>
+          <h3 class="project-title">
+            <a href="${escapeHtml(detailHref)}" class="project-title-link" data-route-link>${escapeHtml(project.title)}</a>
+          </h3>
           <p class="project-description">${escapeHtml(project.short_description)}</p>
 
           ${
@@ -634,27 +1058,22 @@
           }
 
           <div class="project-actions">
+            <a href="${escapeHtml(detailHref)}" class="btn-magnetic btn-magnetic--sm" data-magnetic data-route-link>
+              <span class="btn-magnetic-content">
+                <span class="btn-label">View Details</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
             ${
               hasLiveUrl
-                ? `<a href="${escapeHtml(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn-magnetic" data-magnetic>
+                ? `<a href="${escapeHtml(project.live_url)}" target="_blank" rel="noopener noreferrer" class="btn-magnetic btn-magnetic--sm btn-magnetic--ghost" data-magnetic>
                     <span class="btn-magnetic-content">
-                      <span class="btn-label">View Project</span>
+                      <span class="btn-label">Live Site</span>
                       <span class="btn-arrow" aria-hidden="true">↗</span>
                     </span>
                   </a>`
                 : ""
             }
-            <button
-              type="button"
-              class="btn-magnetic ${hasLiveUrl ? "btn-magnetic--ghost" : ""}"
-              data-magnetic
-              data-view-details="${escapeHtml(project.slug)}"
-            >
-              <span class="btn-magnetic-content">
-                <span class="btn-label">View Details</span>
-                <span class="btn-arrow" aria-hidden="true">+</span>
-              </span>
-            </button>
           </div>
         </div>
       </article>
@@ -663,33 +1082,24 @@
 
   const bindProjectCardInteractions = (container) => {
     container.querySelectorAll("[data-magnetic]").forEach(attachMagneticBehavior);
-    container.querySelectorAll(".project-card--clickable[data-live-url]").forEach((card) => {
+    setupImageFallbacks(container);
+    container.querySelectorAll(".project-card--clickable[data-detail-href]").forEach((card) => {
       if (card.dataset.cardLinkBound === "true") return;
       card.dataset.cardLinkBound = "true";
-      const openLiveSite = () => {
-        const target = card.dataset.liveUrl;
-        if (isSafeHttpUrl(target)) {
-          window.open(target, "_blank", "noopener,noreferrer");
-        }
+      const openDetails = () => {
+        const href = card.dataset.detailHref;
+        if (href) navigateTo(href);
       };
       card.addEventListener("click", (event) => {
         if (event.target.closest("a, button")) return;
-        openLiveSite();
+        openDetails();
       });
       card.addEventListener("keydown", (event) => {
         if (event.target !== card) return;
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          openLiveSite();
+          openDetails();
         }
-      });
-    });
-    container.querySelectorAll("[data-view-details]").forEach((btn) => {
-      if (btn.dataset.detailsBound === "true") return;
-      btn.dataset.detailsBound = "true";
-      btn.addEventListener("click", () => {
-        const match = publishedProjects.find((p) => p.slug === btn.dataset.viewDetails);
-        if (match) openProjectDetailsModal(match);
       });
     });
   };
@@ -710,7 +1120,7 @@
     const featuredFirst = [
       ...publishedProjects.filter((p) => p.is_featured),
       ...publishedProjects.filter((p) => !p.is_featured),
-    ].slice(0, 2);
+    ].slice(0, 3);
 
     const cardsHtml = featuredFirst.map((project, idx) => buildProjectCardHtml(project, idx, false)).join("");
     homeProjectsPreviewRoot.innerHTML = `<div class="projects-grid projects-grid--preview">${cardsHtml}</div>`;
@@ -774,25 +1184,23 @@
       const data = await response.json();
       const raw = Array.isArray(data.projects) ? data.projects : [];
       publishedProjects = raw.filter((p) => p && p.status === "published");
+      hasLoadedProjects = true;
       renderPublishedProjects();
 
-      // Open project details modal automatically if visitor landed on /projects/:slug
-      if (window.location.pathname.startsWith("/projects/")) {
-        const requestedSlug = decodeURIComponent(
-          window.location.pathname.replace(/^\/projects\//, "").replace(/\/$/, "")
-        );
-        const target = publishedProjects.find((p) => p.slug === requestedSlug);
-        if (target) {
-          openProjectDetailsModal(target, false);
-        }
+      if (activeDetailSlug) {
+        const matchedTitle = renderProjectDetailPage(activeDetailSlug);
+        if (matchedTitle) document.title = `${matchedTitle} — WHALEREX Projects`;
       }
     } catch {
+      hasLoadedProjects = true;
       renderHomeProjectsPreview();
       renderEmptyProjectsState(projectsRoot);
+      if (activeDetailSlug) renderProjectDetailPage(activeDetailSlug);
     }
   };
 
   loadPublishedProjects();
+  navigateTo(window.location.pathname, { replace: true, hash: window.location.hash });
 
   /* ========================================================================
      7. PRICING QUOTE PRE-FILL & CONTACT ENQUIRY HANDLING
@@ -812,22 +1220,31 @@
   const copyEmailBtn = document.getElementById("copy-email-btn");
   let isSubmittingEnquiry = false;
 
+  const selectQuoteAndGo = (selectedPackage, notePrefix = "") => {
+    if (typeSelect && selectedPackage) {
+      const exactMatch = Array.from(typeSelect.options).find((opt) => opt.value === selectedPackage);
+      const fuzzyMatch = Array.from(typeSelect.options).find((opt) =>
+        opt.value.toLowerCase().includes(String(selectedPackage).toLowerCase().split(" ")[0])
+      );
+      if (exactMatch) {
+        typeSelect.value = selectedPackage;
+      } else if (fuzzyMatch) {
+        typeSelect.value = fuzzyMatch.value;
+      }
+    }
+    if (messageInput && !messageInput.value.trim()) {
+      const introLine = notePrefix || `Interested in: ${selectedPackage}`;
+      messageInput.value = `${introLine}\n\nProject details:\n`;
+    }
+    navigateTo("/contact", { hash: "#enquiry-form" });
+    if (nameInput) {
+      setTimeout(() => nameInput.focus(), 200);
+    }
+  };
+
   document.querySelectorAll("[data-quote-select]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const selectedPackage = btn.dataset.quoteSelect;
-      if (typeSelect && selectedPackage) {
-        const match = Array.from(typeSelect.options).find((opt) => opt.value === selectedPackage);
-        if (match) {
-          typeSelect.value = selectedPackage;
-        }
-      }
-      if (messageInput && !messageInput.value.trim()) {
-        messageInput.value = `Interested in: ${selectedPackage}\n\nProject details:\n`;
-      }
-      navigateTo("/contact", { hash: "#enquiry-form" });
-      if (nameInput) {
-        setTimeout(() => nameInput.focus(), 200);
-      }
+      selectQuoteAndGo(btn.dataset.quoteSelect);
     });
   });
 

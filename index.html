@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#050708" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050708'/%3E%3Cpath d='M18 18L46 46M46 18L18 46' stroke='%2300f0d8' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
   <title>WHALEREX — Freelance Web Developer &amp; Digital Designer</title>
   <meta
     name="description"
@@ -102,6 +103,9 @@
     <div class="page-view is-active" data-page-view="home">
       <section id="hero" class="hero-section" aria-label="Hero">
         <div class="hero-sticky">
+          <div class="hero-backdrop-art" aria-hidden="true">
+            <img src="/assets/images/hero-waves.jpg" alt="" loading="eager" decoding="async" data-fallback-hide />
+          </div>
           <div class="hero-ambient-grid" aria-hidden="true"></div>
           <div class="hero-cursor-glow" id="hero-cursor-glow" aria-hidden="true"></div>
 
@@ -296,35 +300,65 @@
           </div>
 
           <div class="home-services-preview-grid">
-            <a href="/services" class="home-service-tile" data-route-link>
-              <span class="card-letter">A</span>
-              <h3>Personal Portfolios</h3>
-              <p>Freelancer, developer &amp; designer branding sites.</p>
+            <a href="/services/personal-portfolio-websites" class="home-service-tile" data-route-link>
+              <div class="service-tile-media">
+                <img src="/assets/images/service-portfolio.jpg" alt="Minimalist desk setup representing personal portfolio websites" loading="eager" decoding="async" />
+              </div>
+              <div class="service-tile-body">
+                <span class="card-letter">A</span>
+                <h3>Personal Portfolios</h3>
+                <p>Freelancer, developer &amp; designer branding sites.</p>
+              </div>
             </a>
-            <a href="/services" class="home-service-tile" data-route-link>
-              <span class="card-letter">B</span>
-              <h3>Business Websites</h3>
-              <p>Company, startup, corporate &amp; service websites.</p>
+            <a href="/services/business-websites" class="home-service-tile" data-route-link>
+              <div class="service-tile-media">
+                <img src="/assets/images/service-business.jpg" alt="Minimalist stationery and monolith blocks representing corporate business websites" loading="eager" decoding="async" />
+              </div>
+              <div class="service-tile-body">
+                <span class="card-letter">B</span>
+                <h3>Business Websites</h3>
+                <p>Company, startup, corporate &amp; service websites.</p>
+              </div>
             </a>
-            <a href="/services" class="home-service-tile" data-route-link>
-              <span class="card-letter">C</span>
-              <h3>Academy &amp; Tuition</h3>
-              <p>Courses, enquiries, student records &amp; fee portals.</p>
+            <a href="/services/academy-educational-websites" class="home-service-tile" data-route-link>
+              <div class="service-tile-media">
+                <img src="/assets/images/service-academy.jpg" alt="Structured digital tablet and study notes representing academy websites" loading="eager" decoding="async" />
+              </div>
+              <div class="service-tile-body">
+                <span class="card-letter">C</span>
+                <h3>Academy &amp; Tuition</h3>
+                <p>Courses, enquiries, student records &amp; fee portals.</p>
+              </div>
             </a>
-            <a href="/services" class="home-service-tile" data-route-link>
-              <span class="card-letter">D</span>
-              <h3>E-commerce Stores</h3>
-              <p>Product catalogues, cart flows &amp; order tracking.</p>
+            <a href="/services/ecommerce-websites" class="home-service-tile" data-route-link>
+              <div class="service-tile-media">
+                <img src="/assets/images/service-ecommerce.jpg" alt="Minimalist product packaging composition representing e-commerce websites" loading="eager" decoding="async" />
+              </div>
+              <div class="service-tile-body">
+                <span class="card-letter">D</span>
+                <h3>E-commerce Stores</h3>
+                <p>Product catalogues, cart flows &amp; order tracking.</p>
+              </div>
             </a>
-            <a href="/services" class="home-service-tile" data-route-link>
-              <span class="card-letter">E</span>
-              <h3>Admin Dashboards</h3>
-              <p>Secure login, records, reports &amp; data filtering.</p>
+            <a href="/services/dashboard-systems" class="home-service-tile" data-route-link>
+              <div class="service-tile-media">
+                <img src="/assets/images/service-dashboard.jpg" alt="Dark interface display representing admin dashboards and management systems" loading="eager" decoding="async" />
+              </div>
+              <div class="service-tile-body">
+                <span class="card-letter">E</span>
+                <h3>Admin Dashboards</h3>
+                <p>Secure login, records, reports &amp; data filtering.</p>
+              </div>
             </a>
-            <a href="/services" class="home-service-tile" data-route-link>
-              <span class="card-letter">F</span>
-              <h3>Custom Web Apps</h3>
-              <p>Booking platforms &amp; bespoke business software.</p>
+            <a href="/services/custom-web-applications" class="home-service-tile" data-route-link>
+              <div class="service-tile-media">
+                <img src="/assets/images/service-custom.jpg" alt="Modular geometric glass and titanium blocks representing custom web applications" loading="eager" decoding="async" />
+              </div>
+              <div class="service-tile-body">
+                <span class="card-letter">F</span>
+                <h3>Custom Web Apps</h3>
+                <p>Booking platforms &amp; bespoke business software.</p>
+              </div>
             </a>
           </div>
         </div>
@@ -354,7 +388,7 @@
                   </span>
                 </h1>
                 <p class="section-subtitle">
-                  Published client work and digital builds managed directly through the WHALEREX studio archive.
+                  Published client work and digital builds managed directly through the WHALEREX studio archive. Select any project to open its full case overview.
                 </p>
               </div>
               <button
@@ -385,6 +419,22 @@
     </div>
 
     <!-- =========================================================
+         PAGE 2B: PROJECT DETAIL PAGE (/projects/:slug)
+         ========================================================= -->
+    <div class="page-view" data-page-view="project-detail" hidden>
+      <section class="section-block page-top-section" aria-labelledby="detail-project-title">
+        <div class="container">
+          <div class="detail-breadcrumb-row">
+            <a href="/projects" class="btn-link-inline link-underline detail-back-link" data-route-link>
+              ← Back to All Projects
+            </a>
+          </div>
+          <div id="project-detail-root" class="detail-page-shell" aria-live="polite"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
          PAGE 3: SERVICES (/services)
          ========================================================= -->
     <div class="page-view" data-page-view="services" hidden>
@@ -406,7 +456,7 @@
                 </span>
               </h1>
               <p class="section-subtitle">
-                Every project is designed around the client's actual requirements, business goals, and preferred experience.
+                Every project is designed around the client's actual requirements, business goals, and preferred experience. Select any service category to view complete capabilities.
               </p>
             </div>
           </div>
@@ -418,123 +468,133 @@
             </p>
           </div>
 
-          <div class="capabilities-grid">
-          <!-- A. Personal Portfolio Websites -->
-          <article class="capability-card" data-reveal-group>
-            <div class="card-top">
-              <span class="card-letter">A</span>
-              <span class="card-kicker">Category 01</span>
-            </div>
-            <h3 class="card-title">Personal Portfolio Websites</h3>
-            <ul class="card-list">
-              <li>Freelancer portfolios</li>
-              <li>Developer portfolios</li>
-              <li>Designer portfolios</li>
-              <li>Professional personal websites</li>
-              <li>Personal branding websites</li>
-            </ul>
-          </article>
-
-          <!-- B. Business Websites -->
-          <article class="capability-card" data-reveal-group>
-            <div class="card-top">
-              <span class="card-letter">B</span>
-              <span class="card-kicker">Category 02</span>
-            </div>
-            <h3 class="card-title">Business Websites</h3>
-            <ul class="card-list">
-              <li>Small business websites</li>
-              <li>Company websites</li>
-              <li>Corporate websites</li>
-              <li>Service-based business websites</li>
-              <li>Startup websites &amp; landing pages</li>
-            </ul>
-          </article>
-
-          <!-- C. Academy & Educational Websites -->
-          <article class="capability-card" data-reveal-group>
-            <div class="card-top">
-              <span class="card-letter">C</span>
-              <span class="card-kicker">Category 03</span>
-            </div>
-            <h3 class="card-title">Academy &amp; Educational Websites</h3>
-            <ul class="card-list">
-              <li>Tuition centre, coaching &amp; academy websites</li>
-              <li>Computer training &amp; educational institution sites</li>
-            </ul>
-            <p class="card-sublabel">Possible features (package-dependent):</p>
-            <ul class="card-list card-list--muted">
-              <li>Course information &amp; student admission enquiry</li>
-              <li>Teacher profiles &amp; student information management</li>
-              <li>Admin dashboard, attendance &amp; fee records when included in the agreed package</li>
-            </ul>
-          </article>
-
-          <!-- D. E-commerce Websites -->
-          <article class="capability-card" data-reveal-group>
-            <div class="card-top">
-              <span class="card-letter">D</span>
-              <span class="card-kicker">Category 04</span>
-            </div>
-            <h3 class="card-title">E-commerce Websites</h3>
-            <ul class="card-list">
-              <li>Bakery, clothing &amp; grocery store websites</li>
-              <li>Product-selling websites &amp; online shopping platforms</li>
-            </ul>
-            <p class="card-sublabel">Possible features (scope-dependent):</p>
-            <ul class="card-list card-list--muted">
-              <li>Product catalogue, categories &amp; shopping cart</li>
-              <li>Order management &amp; customer information</li>
-              <li>Online payment integration when separately configured; Cash on Delivery where required</li>
-            </ul>
-          </article>
-
-          <!-- E. Admin Dashboard & Management Systems -->
-          <article class="capability-card" data-reveal-group>
-            <div class="card-top">
-              <span class="card-letter">E</span>
-              <span class="card-kicker">Category 05</span>
-            </div>
-            <h3 class="card-title">Admin Dashboard &amp; Management Systems</h3>
-            <ul class="card-list">
-              <li>Admin login</li>
-              <li>Student, teacher &amp; course management</li>
-              <li>Enquiry management &amp; fee records</li>
-              <li>Order management</li>
-              <li>Reports and filtering</li>
-            </ul>
-          </article>
-
-          <!-- F. Custom Websites & Web Applications -->
-          <article class="capability-card" data-reveal-group>
-            <div class="card-top">
-              <span class="card-letter">F</span>
-              <span class="card-kicker">Category 06</span>
-            </div>
-            <h3 class="card-title">Custom Websites &amp; Web Applications</h3>
-            <ul class="card-list">
-              <li>Custom business solutions</li>
-              <li>Booking websites</li>
-              <li>Service platforms</li>
-              <li>Custom dashboards</li>
-              <li>Other project-specific web applications</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="page-cta-strip">
-          <p>Ready to choose a package or scope your build?</p>
-          <div class="page-cta-actions">
-            <a href="/pricing" class="btn-magnetic btn-magnetic--sm" data-magnetic data-route-link>
-              <span class="btn-magnetic-content"><span class="btn-label">View Pricing</span><span class="btn-arrow" aria-hidden="true">→</span></span>
+          <div class="capabilities-grid capabilities-grid--visual">
+            <!-- A. Personal Portfolio Websites -->
+            <a href="/services/personal-portfolio-websites" class="capability-card capability-card--visual" data-route-link data-reveal-group>
+              <div class="capability-media">
+                <img src="/assets/images/service-portfolio.jpg" alt="Personal portfolio website workspace preview" loading="eager" decoding="async" />
+              </div>
+              <div class="capability-card-body">
+                <div class="card-top">
+                  <span class="card-letter">A</span>
+                  <span class="card-kicker">Category 01</span>
+                </div>
+                <h2 class="card-title">Personal Portfolio Websites</h2>
+                <p class="capability-card-desc">Freelancer, developer, designer, and executive personal branding websites built for clarity and presence.</p>
+                <span class="card-explore-link">Explore Service →</span>
+              </div>
             </a>
-            <a href="/contact" class="btn-magnetic btn-magnetic--sm btn-magnetic--ghost" data-magnetic data-route-link>
-              <span class="btn-magnetic-content"><span class="btn-label">Discuss a Project</span></span>
+
+            <!-- B. Business Websites -->
+            <a href="/services/business-websites" class="capability-card capability-card--visual" data-route-link data-reveal-group>
+              <div class="capability-media">
+                <img src="/assets/images/service-business.jpg" alt="Corporate and small business website visual" loading="eager" decoding="async" />
+              </div>
+              <div class="capability-card-body">
+                <div class="card-top">
+                  <span class="card-letter">B</span>
+                  <span class="card-kicker">Category 02</span>
+                </div>
+                <h2 class="card-title">Business Websites</h2>
+                <p class="capability-card-desc">Small business, company, corporate, startup websites, and focused landing pages.</p>
+                <span class="card-explore-link">Explore Service →</span>
+              </div>
+            </a>
+
+            <!-- C. Academy & Educational Websites -->
+            <a href="/services/academy-educational-websites" class="capability-card capability-card--visual" data-route-link data-reveal-group>
+              <div class="capability-media">
+                <img src="/assets/images/service-academy.jpg" alt="Academy and educational platform workspace visual" loading="eager" decoding="async" />
+              </div>
+              <div class="capability-card-body">
+                <div class="card-top">
+                  <span class="card-letter">C</span>
+                  <span class="card-kicker">Category 03</span>
+                </div>
+                <h2 class="card-title">Academy &amp; Educational Websites</h2>
+                <p class="capability-card-desc">Tuition centres, coaching institutes, course showcases, admission enquiry &amp; optional student/fee records.</p>
+                <span class="card-explore-link">Explore Service →</span>
+              </div>
+            </a>
+
+            <!-- D. E-commerce Websites -->
+            <a href="/services/ecommerce-websites" class="capability-card capability-card--visual" data-route-link data-reveal-group>
+              <div class="capability-media">
+                <img src="/assets/images/service-ecommerce.jpg" alt="E-commerce storefront and product brand still-life visual" loading="eager" decoding="async" />
+              </div>
+              <div class="capability-card-body">
+                <div class="card-top">
+                  <span class="card-letter">D</span>
+                  <span class="card-kicker">Category 04</span>
+                </div>
+                <h2 class="card-title">E-commerce Websites</h2>
+                <p class="capability-card-desc">Bakery, clothing, grocery, and product stores with catalogues, shopping carts, COD &amp; order management.</p>
+                <span class="card-explore-link">Explore Service →</span>
+              </div>
+            </a>
+
+            <!-- E. Admin Dashboard & Management Systems -->
+            <a href="/services/dashboard-systems" class="capability-card capability-card--visual" data-route-link data-reveal-group>
+              <div class="capability-media">
+                <img src="/assets/images/service-dashboard.jpg" alt="Admin dashboard and management interface visual" loading="eager" decoding="async" />
+              </div>
+              <div class="capability-card-body">
+                <div class="card-top">
+                  <span class="card-letter">E</span>
+                  <span class="card-kicker">Category 05</span>
+                </div>
+                <h2 class="card-title">Admin Dashboard &amp; Management Systems</h2>
+                <p class="capability-card-desc">Secure login, student/teacher/course/order records, fee tracking, enquiries, reports &amp; filtering.</p>
+                <span class="card-explore-link">Explore Service →</span>
+              </div>
+            </a>
+
+            <!-- F. Custom Websites & Web Applications -->
+            <a href="/services/custom-web-applications" class="capability-card capability-card--visual" data-route-link data-reveal-group>
+              <div class="capability-media">
+                <img src="/assets/images/service-custom.jpg" alt="Custom web application modular architecture visual" loading="eager" decoding="async" />
+              </div>
+              <div class="capability-card-body">
+                <div class="card-top">
+                  <span class="card-letter">F</span>
+                  <span class="card-kicker">Category 06</span>
+                </div>
+                <h2 class="card-title">Custom Websites &amp; Web Applications</h2>
+                <p class="capability-card-desc">Tailored booking websites, service platforms, custom dashboards, and workflow-specific software.</p>
+                <span class="card-explore-link">Explore Service →</span>
+              </div>
             </a>
           </div>
+
+          <div class="page-cta-strip">
+            <p>Ready to choose a package or scope your build?</p>
+            <div class="page-cta-actions">
+              <a href="/pricing" class="btn-magnetic btn-magnetic--sm" data-magnetic data-route-link>
+                <span class="btn-magnetic-content"><span class="btn-label">View Pricing</span><span class="btn-arrow" aria-hidden="true">→</span></span>
+              </a>
+              <a href="/contact" class="btn-magnetic btn-magnetic--sm btn-magnetic--ghost" data-magnetic data-route-link>
+                <span class="btn-magnetic-content"><span class="btn-label">Discuss a Project</span></span>
+              </a>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         PAGE 3B: SERVICE DETAIL PAGE (/services/:slug)
+         ========================================================= -->
+    <div class="page-view" data-page-view="service-detail" hidden>
+      <section class="section-block page-top-section" aria-labelledby="service-detail-title">
+        <div class="container">
+          <div class="detail-breadcrumb-row">
+            <a href="/services" class="btn-link-inline link-underline detail-back-link" data-route-link>
+              ← Back to All Services
+            </a>
+          </div>
+          <div id="service-detail-root" class="detail-page-shell" aria-live="polite"></div>
+        </div>
+      </section>
     </div>
 
     <!-- =========================================================
@@ -830,6 +890,9 @@
         <div class="intro-grid">
           <div class="intro-aside">
             <span class="section-index">01 / ABOUT ME</span>
+            <figure class="about-studio-media">
+              <img src="/assets/images/about-studio.jpg" alt="Minimalist WHALEREX web design and development workspace in Tamil Nadu" loading="eager" decoding="async" />
+            </figure>
             <div class="about-facts-card">
               <div class="fact-row">
                 <span class="fact-label">Brand</span>
@@ -1139,16 +1202,26 @@
   <script>
     (function () {
       var p = window.location.pathname.replace(/\/+$/, "") || "/";
-      if (p.indexOf("/projects/") === 0 && p !== "/projects/") p = "/projects";
-      var map = { "/": "home", "/projects": "projects", "/services": "services", "/pricing": "pricing", "/skills": "skills", "/about": "about", "/contact": "contact" };
-      var key = map[p] || "home";
+      var key = "home";
+      var navKey = "home";
+      if (p.indexOf("/projects/") === 0 && p.length > "/projects/".length) {
+        key = "project-detail";
+        navKey = "projects";
+      } else if (p.indexOf("/services/") === 0 && p.length > "/services/".length) {
+        key = "service-detail";
+        navKey = "services";
+      } else {
+        var map = { "/": "home", "/projects": "projects", "/services": "services", "/pricing": "pricing", "/skills": "skills", "/about": "about", "/contact": "contact" };
+        key = map[p] || "home";
+        navKey = key;
+      }
       var views = document.querySelectorAll("#page-stage > [data-page-view]");
       for (var i = 0; i < views.length; i += 1) {
         views[i].hidden = views[i].getAttribute("data-page-view") !== key;
       }
       var links = document.querySelectorAll("[data-nav-section]");
       for (var j = 0; j < links.length; j += 1) {
-        var active = links[j].getAttribute("data-nav-section") === key;
+        var active = links[j].getAttribute("data-nav-section") === navKey;
         links[j].classList.toggle("is-active", active);
         if (active) links[j].setAttribute("aria-current", "page");
         else links[j].removeAttribute("aria-current");

@@ -10,6 +10,7 @@
     { "source": "/projects", "destination": "/index.html" },
     { "source": "/projects/(.*)", "destination": "/index.html" },
     { "source": "/services", "destination": "/index.html" },
+    { "source": "/services/(.*)", "destination": "/index.html" },
     { "source": "/pricing", "destination": "/index.html" },
     { "source": "/skills", "destination": "/index.html" },
     { "source": "/about", "destination": "/index.html" },

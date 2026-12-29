@@ -2400,7 +2400,7 @@ if (!IS_VERCEL) {
   });
 
   // Public multi-page & deep-link routes
-  app.get(["/", "/projects", "/projects/:slug", "/services", "/pricing", "/skills", "/about", "/contact"], (req, res) => {
+  app.get(["/", "/projects", "/projects/:slug", "/services", "/services/:slug", "/pricing", "/skills", "/about", "/contact"], (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
   });
 
